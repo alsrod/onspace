@@ -133,20 +133,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .note{display:none;font-family:"Paperlogy","Noto Sans KR",system-ui,sans-serif;font-size:13px;line-height:1.5;color:#000;background:#E6C76A;padding:6px 10px;margin-top:12px;max-width:62ch;grid-column:1/-1;justify-self:start}
 .review .note{display:block}
 
-/* 3. photography */
-.tabs{display:flex;flex-wrap:wrap;gap:8px 28px;padding:0 var(--pad) 36px}
-.tab{position:relative;padding:8px 0;font-size:18px;color:var(--mid);transition:color .3s var(--ease)}
-.tab[aria-selected="true"]{color:var(--white)}
-.tab::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--k);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
-.tab[aria-selected="true"]::after{transform:scaleX(1)}
-.tab sup{font-size:11px;margin-left:5px;color:var(--mid);font-variant-numeric:tabular-nums}
-.wall{columns:3;column-gap:14px;padding:0 var(--pad)}
-.ph{position:relative;display:block;width:100%;margin-bottom:14px;break-inside:avoid;overflow:hidden;background:#111;aspect-ratio:var(--ar)}
+/* photographs inside a project */
+.grid{columns:2;column-gap:12px}
+.ph{position:relative;display:block;width:100%;margin-bottom:12px;break-inside:avoid;overflow:hidden;background:#111;aspect-ratio:var(--ar)}
 .ph img{width:100%;height:100%;object-fit:cover}
-.ph:nth-child(5n+2){margin-top:5vh}
-.sets{padding:40px var(--pad) 0;display:grid;gap:0;max-width:1100px}
-.sets li{display:grid;grid-template-columns:1.2fr 1fr auto;gap:6px 28px;padding:16px 0;border-top:1px solid var(--line);font-size:15px;align-items:baseline}
-.sets li span{color:var(--light)}
 
 /* 4. about */
 .about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:8vw;padding:0 var(--pad);align-items:start}
@@ -197,6 +187,8 @@ dialog[open]{animation:rise .45s var(--ease)}
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:40px 56px;padding:92px var(--pad) 72px;min-height:100%;align-items:start}
 .case.tall{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .stage{position:sticky;top:92px}
+.case.photo .stage{position:static}
+.case.photo .ph img{max-height:none}
 .stage video,.stage img{width:100%;max-height:calc(100vh - 190px);background:#0b0b0b;object-fit:contain}
 .stage .still{position:relative}
 .stage .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:14px;font-size:15px;color:var(--light)}
@@ -235,7 +227,6 @@ dialog[open]{animation:rise .45s var(--ease)}
   .case,.case.tall{grid-template-columns:1fr;padding-top:76px}
   .stage{position:static}
   .about,.close{grid-template-columns:1fr}
-  .wall{columns:2}
 }
 @media (max-width:760px){
   :root{--pad:20px}
@@ -260,10 +251,8 @@ dialog[open]{animation:rise .45s var(--ease)}
   .rows{margin-top:10vh}
   .row{grid-template-columns:44px 1fr;padding:22px 0}
   .row .role,.row .cat{grid-column:2}
-  .wall{column-gap:8px}
+  .grid{column-gap:8px}
   .ph{margin-bottom:8px}
-  .ph:nth-child(5n+2){margin-top:0}
-  .sets li{grid-template-columns:1fr}
   .close{margin-top:15vh}
   .x{top:14px}
   .lb .pic{padding:60px 0 8px}
@@ -288,8 +277,7 @@ dialog[open]{animation:rise .45s var(--ease)}
   <a class="brand" href="#hero">Kyung Jo Min</a>
   <nav aria-label="Sections"><ul>
     <li><a class="link" href="#work">Work</a></li>
-    <li><a class="link" href="#photography">Photography</a></li>
-    <li class="opt"><a class="link" href="#about">About</a></li>
+    <li><a class="link" href="#about">About</a></li>
     <li><a class="link" href="#contact">Contact</a></li>
   </ul></nav>
 </header>
@@ -308,7 +296,6 @@ dialog[open]{animation:rise .45s var(--ease)}
         <div class="acts">
           <a class="btn" id="reelBtn" href="https://youtube.com/playlist?list=PLzCYVTiv1wF4hMPZVNRIDEE5q3BUYDDr-" target="_blank" rel="noopener">Watch Showreel <span aria-hidden="true">&rarr;</span></a>
           <a class="link" href="#work">Selected Work</a>
-          <a class="link" href="#photography">Photography</a>
           <a class="link" href="#contact">Contact</a>
         </div>
       </div>
@@ -316,16 +303,9 @@ dialog[open]{animation:rise .45s var(--ease)}
   </section>
 
   <section id="work" aria-labelledby="workH">
-    <div class="sec-head focusable"><h2 id="workH">Selected Work</h2><p>Open a project to watch the film in its original colour, with my role on it.</p></div>
+    <div class="sec-head focusable"><h2 id="workH">Selected Work</h2><p>Films and photographs. Open a project to see it in its original colour, with my role on it.</p></div>
     <div class="flow" id="flow"></div>
     <div class="rows" id="rows"></div>
-  </section>
-
-  <section id="photography" aria-labelledby="photoH">
-    <div class="sec-head focusable"><h2 id="photoH">Photography</h2><p>Photographs I took myself. Nothing here is a frame from a film.</p></div>
-    <div class="tabs" role="tablist" aria-label="Photography categories" id="tabs"></div>
-    <div class="wall" id="wall"></div>
-    <ul class="sets" id="sets"></ul>
   </section>
 
   <section id="about" aria-labelledby="aboutH">
@@ -408,7 +388,7 @@ dialog[open]{animation:rise .45s var(--ease)}
     const sizes = shape === 'full' ? '100vw' : tall ? '(max-width:760px) 72vw, 34vw' : '(max-width:760px) 92vw, 58vw';
     return `<button class="shot focusable ${shape}${tall ? ' tall' : ''}" data-id="${p.id}" style="--ar:${p.ratio[0]}/${p.ratio[1]}" aria-label="${esc(p.title)}. ${esc(p.roles)}. Open project">
       <span class="frame"><img src="${A}${p.thumbnail}-800.webp" srcset="${A}${p.thumbnail}-800.webp 800w, ${A}${p.thumbnail}.webp 1600w" sizes="${sizes}" width="${p.ratio[0]}" height="${p.ratio[1]}" alt="" loading="lazy" decoding="async">
-      <span class="play">${p.film ? '<i></i>Watch film' : 'Open project'}</span></span>
+      <span class="play">${p.film ? '<i></i>Watch film' : p.gallery ? p.gallery.length + ' photographs' : 'Open project'}</span></span>
       <span class="meta"><span class="n">${num(p)}</span><span class="h3"><u>${esc(p.title)}</u></span><span class="role">${esc(p.roles)}</span><span class="cat">${esc(line(p))}</span></span>
     </button>`;
   }).join('');
@@ -426,11 +406,12 @@ dialog[open]{animation:rise .45s var(--ease)}
     const tall = p.ratio[1] > p.ratio[0];
     const media = p.film
       ? `<video controls playsinline preload="none" poster="${A}${p.thumbnail}.webp" src="${A}${p.film}" style="aspect-ratio:${p.filmRatio[0]}/${p.filmRatio[1]}" aria-label="${esc(p.title)}, film"></video>`
+      : p.gallery ? `<div class="grid">${p.gallery.map((g, n) => { const z = size(g); return `<button class="ph" data-ph="${n}" data-of="${p.id}" style="--ar:${z.w}/${z.h}" aria-label="Open photograph ${n + 1} of ${p.gallery.length}"><img src="${A}${g}-800.webp" width="${z.w}" height="${z.h}" alt="" loading="lazy" decoding="async"></button>`; }).join('')}</div>`
       : p.thumbnail ? `<div class="still"><img src="${A}${p.thumbnail}.webp" width="${p.ratio[0]}" height="${p.ratio[1]}" alt="Film still from ${esc(p.title)}"></div>`
       : `<div class="empty"><p>Film and stills to follow.</p></div>`;
-    const still = !p.film && p.thumbnail ? '<span>Film still</span>' : '';
+    const still = p.gallery ? `<span>${p.gallery.length} photographs</span>` : !p.film && p.thumbnail ? '<span>Film still</span>' : '';
     const rows = [['Client', p.client], ['Year', p.year], ['Category', p.category], ['Location', p.location]].filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('');
-    caseBody.innerHTML = `<article class="case${tall ? ' tall' : ''}">
+    caseBody.innerHTML = `<article class="case${tall ? ' tall' : ''}${p.gallery ? ' photo' : ''}">
       <div class="stage">${media}<p class="cap"><b>${esc(p.roles)}</b>${still}</p></div>
       <div class="info">
         <p class="eyebrow">${num(p)} / ${String(projects.length).padStart(2, '0')}</p>
@@ -444,11 +425,12 @@ dialog[open]{animation:rise .45s var(--ease)}
         <p class="pager"><button class="link" data-go="${prev.id}"><span aria-hidden="true">&larr;</span> ${esc(prev.title)}</button><button class="link" data-go="${next.id}" style="text-align:right">${esc(next.title)} <span aria-hidden="true">&rarr;</span></button></p>
       </div></article>`;
     if (!caseDlg.open) { lastFocus = document.activeElement; caseDlg.showModal(); document.body.classList.add('lock'); }
+    for (const el of caseBody.querySelectorAll('.ph')) colour(el, el.querySelector('img'));
     caseDlg.scrollTop = 0;
     if (push) try { history.replaceState(null, '', '#' + id); } catch (e) {}
   }
   function closed(dlg) {
-    document.body.classList.remove('lock');
+    document.body.classList.toggle('lock', caseDlg.open);
     for (const v of dlg.querySelectorAll('video')) v.pause();
     if (dlg === caseDlg) { caseBody.innerHTML = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
@@ -462,30 +444,18 @@ dialog[open]{animation:rise .45s var(--ease)}
     const g = e.target.closest('[data-go]'); if (g) openCase(g.dataset.go);
   });
 
-  /* photography */
-  const cats = D.photoCategories.filter(c => D.photos.some(p => p.cat === c[0]));
-  let cat = cats[0] && cats[0][0], shown = [], at = 0;
-  const wall = $('#wall'), tabs = $('#tabs'), sets = $('#sets');
-  function drawPhotos() {
-    shown = D.photos.filter(p => p.cat === cat);
-    tabs.innerHTML = cats.map(c => `<button class="tab" role="tab" aria-selected="${c[0] === cat}" data-cat="${c[0]}">${c[1]}<sup>${D.photos.filter(p => p.cat === c[0]).length}</sup></button>`).join('');
-    wall.innerHTML = shown.map((p, i) => { const s = D.photoSets[p.set];
-      return `<button class="ph" data-ph="${i}" style="--ar:${p.w}/${p.h}" aria-label="${esc((p.still ? 'Film still. ' : '') + s.title)}. Open photograph ${i + 1} of ${shown.length}"><img src="${A}${p.src}-800.webp" width="${p.w}" height="${p.h}" alt="" loading="lazy" decoding="async"></button>`; }).join('');
-    const used = [...new Set(shown.map(p => p.set))];
-    sets.innerHTML = used.map(k => { const s = D.photoSets[k];
-      return `<li><b style="font-weight:500;font-variation-settings:'wght' 500">${esc(s.title)}</b><span>${esc([s.place, s.date].filter(Boolean).join(', '))}</span><span>${esc(s.credit)}${s.link ? ` · <a class="link ext" href="${esc(s.link[1])}" target="_blank" rel="noopener" style="color:#fff">${esc(s.link[0])} <span class="r" aria-hidden="true">&nearr;</span></a>` : ''}</span></li>`; }).join('');
-    for (const el of wall.children) colour(el, el.querySelector('img'));
-  }
-  tabs.addEventListener('click', e => { const t = e.target.closest('[data-cat]'); if (t) { cat = t.dataset.cat; drawPhotos(); tabs.querySelector('[aria-selected="true"]').focus(); } });
+  /* photographs: opened from a project's gallery */
+  const size = g => D.photos.find(x => x.src === g) || { w: 3, h: 2 };
+  let shown = [], at = 0, lbP = null;
   const lbDlg = $('#lbDlg'), lbImg = $('#lbImg');
   function showPhoto(i) {
-    at = (i + shown.length) % shown.length; const p = shown[at], s = D.photoSets[p.set];
-    lbImg.src = A + p.src + '.webp'; lbImg.width = p.w; lbImg.height = p.h; lbImg.alt = (p.still ? 'Film still, ' : 'Photograph, ') + s.title;
-    $('#lbCap').innerHTML = `<b>${esc(s.title)}</b><span>${esc([p.still ? 'Film still' : '', s.place, s.date, s.credit].filter(Boolean).join(' · '))}</span>`;
+    at = (i + shown.length) % shown.length; const g = shown[at], p = size(g);
+    lbImg.src = A + g + '.webp'; lbImg.width = p.w; lbImg.height = p.h; lbImg.alt = (p.still ? 'Film still, ' : 'Photograph, ') + lbP.title;
+    $('#lbCap').innerHTML = `<b>${esc(lbP.title)}</b><span>${esc([p.still ? 'Film still' : '', lbP.location, lbP.year, lbP.roles].filter(Boolean).join(' · '))}</span>`;
     $('#lbN').textContent = (at + 1) + ' / ' + shown.length;
-    const n = shown[(at + 1) % shown.length]; new Image().src = A + n.src + '.webp';
+    new Image().src = A + shown[(at + 1) % shown.length] + '.webp';
   }
-  wall.addEventListener('click', e => { const b = e.target.closest('[data-ph]'); if (!b) return; lastFocus = b; showPhoto(+b.dataset.ph); lbDlg.showModal(); document.body.classList.add('lock'); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-ph]'); if (!b) return; lbP = projects.find(x => x.id === b.dataset.of); shown = lbP.gallery; showPhoto(+b.dataset.ph); lbDlg.showModal(); document.body.classList.add('lock'); });
   $('#lbPrev').onclick = lbDlg.querySelector('.zone.prev').onclick = () => showPhoto(at - 1);
   $('#lbNext').onclick = lbDlg.querySelector('.zone.next').onclick = () => showPhoto(at + 1);
   lbDlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showPhoto(at - 1); if (e.key === 'ArrowRight') showPhoto(at + 1); });
@@ -508,7 +478,6 @@ dialog[open]{animation:rise .45s var(--ease)}
   const top = $('#top'), hero = $('#hero'), pic = hero.querySelector('.pic'), heroImg = pic.querySelector('img'), reel = hero.querySelector('.reel');
   colour(hero, heroImg);
   const shots = $$('.shot'); for (const s of shots) colour(s, s.querySelector('img'));
-  drawPhotos();
   const items = $$('.focusable');
   let ticking = false;
   function frame() {

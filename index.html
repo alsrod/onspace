@@ -6,6 +6,9 @@
 <title>onSpace Collective</title>
 <meta name="description" content="onSpace Collective is a Creative Project Group working across borders. London. Seoul. Everywhere in between.">
 <link rel="canonical" href="https://www.onspace.uk/">
+<link rel="alternate" hreflang="en" href="https://www.onspace.uk/">
+<link rel="alternate" hreflang="ko" href="https://www.onspace.uk/ko">
+<link rel="alternate" hreflang="x-default" href="https://www.onspace.uk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="onSpace Collective">
 <meta property="og:title" content="onSpace Collective">
@@ -16,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23000%27/%3E%3C/svg%3E">
-<link rel="preload" href="assets/site/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/site/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* Fractul is served by the existing Adobe Fonts web project (kit apf2qwt, the one www.onspace.uk already uses).
    It is asked for on onspace.uk, its Vercel previews and a local preview; anywhere else the page goes straight to Outfit, with no request and no wait. */
@@ -29,7 +32,7 @@
 })(document);
 </script>
 <style>
-@font-face{font-family:"Outfit";src:url("assets/site/outfit.woff2") format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Outfit";src:url("/assets/site/outfit.woff2") format("woff2");font-weight:400 600;font-display:swap}
 @property --fr{syntax:"<length>";inherits:true;initial-value:0px}
 :root{
   --black:#000;--white:#fff;--ground:#373737;--dark:#484848;--mid:#A8A9A9;--light:#CACCCC;
@@ -90,6 +93,25 @@ ul{list-style:none}
 [data-nav="visions"],.sheet a[href="#visions"]{--k:var(--cyan)}[data-nav="encounters"],.sheet a[href="#encounters"]{--k:var(--violet)}[data-nav="insights"],.sheet a[href="#insights"]{--k:var(--yellow)}
 .top nav .link,.sheet a{transition:color .3s var(--ease)}
 .top nav .link[data-nav="visions"]:is(:hover,:focus-visible,[aria-current="page"]),.top nav .link[data-nav="encounters"]:is(:hover,:focus-visible,[aria-current="page"]),.top nav .link[data-nav="insights"]:is(:hover,:focus-visible,[aria-current="page"]),.sheet a:is([href="#visions"],[href="#encounters"],[href="#insights"]):is(:hover,:focus-visible,:active){color:var(--k)}
+/* language: chosen on the first screen, and from the menu on every other screen */
+.langs{display:flex;gap:14px;align-items:baseline;margin-top:28px;font-size:18px}
+.langs a{position:relative;padding:6px 0;color:var(--light);transition:color .3s var(--ease)}
+.langs a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.langs a[aria-current="true"],.langs a:hover,.langs a:focus-visible{color:#fff}
+.langs a[aria-current="true"]::after,.langs a:hover::after,.langs a:focus-visible::after{transform:scaleX(1)}
+.langs i{font-style:normal;color:var(--mid)}
+.lang-sw{display:flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.06em}
+.lang-sw a{padding:8px 0;opacity:.55;transition:opacity .3s var(--ease)}
+.lang-sw a[aria-current="true"],.lang-sw a:hover,.lang-sw a:focus-visible{opacity:1}
+.lang-sw i{font-style:normal;opacity:.4}
+.langs{transform-origin:0 100%;transition:transform .8s var(--ease)}
+.stage[data-focus="lang"] .lead-in{filter:blur(8px);opacity:.45}
+.stage[data-focus="lang"] .langs{transform:scale(1.3)}
+.stage[data-focus="lang"] .langs a{color:#fff}
+@media (prefers-reduced-motion:reduce){.langs{transition:none}}
+.sheet .lang-sw{margin-top:20px;font-size:16px;gap:12px}
+.sheet .lang-sw a{display:inline;font-size:16px;font-weight:400;font-variation-settings:"wght" 400;padding:8px 0}
+@media (max-width:760px){.langs{margin-top:20px;font-size:16px}}
 .sheet{position:fixed;inset:0;background:var(--black);z-index:55;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 48px;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
 .sheet.open{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
 .sheet a{display:block;font-size:40px;line-height:1.15;font-weight:600;font-variation-settings:"wght" 600;padding:8px 0}
@@ -120,7 +142,7 @@ main.pull{filter:blur(14px);opacity:0}
 /* the showreel behind the tape: a loop of stills and film, no client names */
 .work-bg,.work-bg i,.reel,.reel .shot{position:absolute;inset:0}
 .work-bg{opacity:0}
-.work-bg .soft{background:url("assets/site/studio-blur.jpg") center/cover;filter:grayscale(1);z-index:2}
+.work-bg .soft{background:url("/assets/site/studio-blur.jpg") center/cover;filter:grayscale(1);z-index:2}
 .reel .shot{opacity:0;transform:scale(1.08);overflow:hidden;
   transition:opacity .7s var(--ease),filter .7s var(--ease),transform var(--dur,4200ms) linear;filter:blur(14px)}
 .reel .shot > *{position:absolute;inset:-2%;width:104%;height:104%;max-width:none;object-fit:cover;object-position:var(--ox,50%) var(--oy,50%);
@@ -150,9 +172,9 @@ main.pull{filter:blur(14px);opacity:0}
 .plate{position:absolute;left:50%;top:50%;width:max(104vw,calc(104vh * 1.8018));aspect-ratio:2600/1443;
   transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:46% 34%;will-change:transform,opacity}
 .plate i{position:absolute;inset:0;background-size:100% 100%}
-.plate .soft{background-image:url("assets/site/tape-blur.jpg")}
+.plate .soft{background-image:url("/assets/site/tape-blur.jpg")}
 .plate .soft::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2)}
-.plate .crisp{background:var(--ground) url("assets/site/tape.webp") 0 0/100% 100%;
+.plate .crisp{background:var(--ground) url("/assets/site/tape.webp") 0 0/100% 100%;
   -webkit-mask-image:radial-gradient(circle var(--fr) at var(--fx) var(--fy),#000 0,#000 38%,transparent 100%);
           mask-image:radial-gradient(circle var(--fr) at var(--fx) var(--fy),#000 0,#000 38%,transparent 100%)}
 .breath{position:absolute;inset:0;animation:breath 16s ease-in-out infinite alternate}
@@ -542,6 +564,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   .l-col,.l-pic,.l-hero-in,.l-reel{transition:none}
 }
 .shot-all .l-hero{height:800px}.shot-all .l-shot.full .l-frame{height:700px}.shot-all .l-values{padding-block:160px}.shot-all .l-flow{gap:120px;padding-bottom:160px}
+@font-face{font-family:"Paperlogy";src:url("/assets/site/paperlogy-lang.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+AC00-D7A3}
 </style>
 </head>
 <body>
@@ -560,18 +583,20 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
 <a class="skip" href="#content">Skip to content</a>
 
 <header class="top">
-  <a class="brand" href="#home"><img src="assets/site/logo-white.png" width="566" height="163" alt="onspace collective, home"></a>
+  <a class="brand" href="#home"><img src="/assets/site/logo-white.png" width="566" height="163" alt="onspace collective, home"></a>
   <nav aria-label="Main"><ul>
     <li><a class="link" data-nav="about" href="#about">About</a></li>
     <li><a class="link" data-nav="visions" href="#visions">Visions</a></li>
     <li><a class="link" data-nav="encounters" href="#encounters">Encounters</a></li>
     <li><a class="link" data-nav="insights" href="#insights">Insights</a></li>
     <li><a class="link" data-nav="contact" href="#contact">Contact</a></li>
+    <li class="lang-sw"><a aria-current="true" data-lang="/" href="/" lang="en" hreflang="en" aria-label="English">EN</a><i aria-hidden="true">|</i><a data-lang="/ko/" href="/ko/" lang="ko" hreflang="ko" aria-label="한국어">KO</a></li>
   </ul></nav>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
 </header>
 <div class="sheet" id="sheet">
   <a href="#home">Home</a><a href="#about">About</a><a href="#visions">Visions</a><a href="#encounters">Encounters</a><a href="#insights">Insights</a><a href="#contact">Contact</a>
+  <p class="lang-sw"><a aria-current="true" data-lang="/" href="/" lang="en" hreflang="en">English</a><i aria-hidden="true">|</i><a data-lang="/ko/" href="/ko/" lang="ko" hreflang="ko">한국어</a></p>
 </div>
 
 <main id="content">
@@ -583,7 +608,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
       <div class="plate" id="plate" aria-hidden="true"><div class="breath"><i class="soft"></i><i class="crisp" id="crisp"></i></div></div>
       <div class="scrim" aria-hidden="true"></div>
     <div class="l-hero gate-in" data-hero="visions" style="--k:var(--cyan)">
-      <div class="l-pic" aria-hidden="true" style="--tiny:url('assets/site/lab/visions/hero-tiny.webp')"><img src="assets/site/lab/visions/hero-800.webp" srcset="assets/site/lab/visions/hero-800.webp 800w, assets/site/lab/visions/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="l-reel" aria-hidden="true" data-clips="[{&quot;src&quot;: &quot;c01.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 536}, {&quot;src&quot;: &quot;c02.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c03.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c04.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 684}, {&quot;src&quot;: &quot;c05.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 536}, {&quot;src&quot;: &quot;c06.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c07.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c08.mp4&quot;, &quot;w&quot;: 864, &quot;h&quot;: 1080}, {&quot;src&quot;: &quot;c09.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c10.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 866}, {&quot;src&quot;: &quot;c11.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c13.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 680}]"><canvas width="32" height="18"></canvas><video muted playsinline preload="none"></video><video muted playsinline preload="none"></video></div>
+      <div class="l-pic" aria-hidden="true" style="--tiny:url('/assets/site/lab/visions/hero-tiny.webp')"><img src="/assets/site/lab/visions/hero-800.webp" srcset="/assets/site/lab/visions/hero-800.webp 800w, /assets/site/lab/visions/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="l-reel" aria-hidden="true" data-clips="[{&quot;src&quot;: &quot;c01.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 536}, {&quot;src&quot;: &quot;c02.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c03.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c04.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 684}, {&quot;src&quot;: &quot;c05.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 536}, {&quot;src&quot;: &quot;c06.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c07.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c08.mp4&quot;, &quot;w&quot;: 864, &quot;h&quot;: 1080}, {&quot;src&quot;: &quot;c09.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c10.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 866}, {&quot;src&quot;: &quot;c11.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c13.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 680}]"><canvas width="32" height="18"></canvas><video muted playsinline preload="none"></video><video muted playsinline preload="none"></video></div>
       <div class="l-hero-in">
         <h2><svg viewBox="0 0 489.22 50.8" role="img" aria-label="onSpace Visions" style="--ar:9.63;color:var(--cyan)"><use href="#lg-visions"/></svg></h2>
         <p>Commercials, fashion films, social content and AI film, from concept to final cut.</p>
@@ -593,24 +618,26 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
         <h1><span>where vision</span><span>is LIVED</span></h1>
         <p>A Creative Project Group working across borders</p>
         <p>London. Seoul. Everywhere in between.</p>
-      </div></div>
+      </div>
+      <p class="langs"><a aria-current="true" data-lang="/" href="/" lang="en" hreflang="en">English</a><i aria-hidden="true">/</i><a data-lang="/ko/" href="/ko/" lang="ko" hreflang="ko">한국어</a></p>
+      </div>
       <div class="hint t-label" id="hint" aria-hidden="true"><b></b>Scroll</div>
     </section>
   </div>
 
-  <section class="lab" id="lab-visions" data-lab="visions" data-base="assets/site/lab/visions/" style="--k:var(--cyan)" aria-label="onSpace Visions">
+  <section class="lab" id="lab-visions" data-lab="visions" data-base="/assets/site/lab/visions/" style="--k:var(--cyan)" aria-label="onSpace Visions">
     <div class="l-values">
       <p class="l-foc">Technology moves on.</p><p class="l-foc">Trends change.</p><p class="l-foc">The idea is still what matters.</p>
     </div>
     <div class="l-flow">
-    <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/visions/f1-800.webp" srcset="assets/site/lab/visions/f1-800.webp 800w, assets/site/lab/visions/f1.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy" style="object-position:50% 30%"></div><figcaption>Sport</figcaption></figure>
-    <figure class="l-shot left l-foc"><div class="l-frame"><img src="assets/site/lab/visions/f2-800.webp" srcset="assets/site/lab/visions/f2-800.webp 800w, assets/site/lab/visions/f2.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="2400" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>On set</figcaption></figure>
-    <figure class="l-shot right l-foc"><div class="l-frame"><img src="assets/site/lab/visions/f3-800.webp" srcset="assets/site/lab/visions/f3-800.webp 800w, assets/site/lab/visions/f3.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="900" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Live</figcaption></figure>
-    <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/visions/f4-800.webp" srcset="assets/site/lab/visions/f4-800.webp 800w, assets/site/lab/visions/f4.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" style="object-position:50% 40%"></div><figcaption>Broadcast</figcaption></figure>
+    <figure class="l-shot full l-foc"><div class="l-frame"><img src="/assets/site/lab/visions/f1-800.webp" srcset="/assets/site/lab/visions/f1-800.webp 800w, /assets/site/lab/visions/f1.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy" style="object-position:50% 30%"></div><figcaption>Sport</figcaption></figure>
+    <figure class="l-shot left l-foc"><div class="l-frame"><img src="/assets/site/lab/visions/f2-800.webp" srcset="/assets/site/lab/visions/f2-800.webp 800w, /assets/site/lab/visions/f2.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="2400" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>On set</figcaption></figure>
+    <figure class="l-shot right l-foc"><div class="l-frame"><img src="/assets/site/lab/visions/f3-800.webp" srcset="/assets/site/lab/visions/f3-800.webp 800w, /assets/site/lab/visions/f3.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="900" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Live</figcaption></figure>
+    <figure class="l-shot full l-foc"><div class="l-frame"><img src="/assets/site/lab/visions/f4-800.webp" srcset="/assets/site/lab/visions/f4-800.webp 800w, /assets/site/lab/visions/f4.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" style="object-position:50% 40%"></div><figcaption>Broadcast</figcaption></figure>
     </div>
   </section>
 
-  <section class="lab" id="lab-encounters" data-lab="encounters" data-base="assets/site/lab/encounters/" style="--k:var(--violet)" aria-label="onSpace Encounters">
+  <section class="lab" id="lab-encounters" data-lab="encounters" data-base="/assets/site/lab/encounters/" style="--k:var(--violet)" aria-label="onSpace Encounters">
     <div class="gate"><div class="pin">
     <div class="gate-out" style="--k:var(--cyan)">
     <div class="l-close">
@@ -619,7 +646,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
     </div>
     </div>
     <div class="l-hero gate-in" data-hero="encounters" style="--k:var(--violet)">
-      <div class="l-pic" aria-hidden="true" style="--tiny:url('assets/site/lab/encounters/hero-tiny.webp')"><img src="assets/site/lab/encounters/hero-800.webp" srcset="assets/site/lab/encounters/hero-800.webp 800w, assets/site/lab/encounters/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="l-reel" aria-hidden="true" data-clips="[{&quot;src&quot;: &quot;c01.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c02.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c03.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c04.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c05.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c06.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c07.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}]"><canvas width="32" height="18"></canvas><video muted playsinline preload="none"></video><video muted playsinline preload="none"></video></div>
+      <div class="l-pic" aria-hidden="true" style="--tiny:url('/assets/site/lab/encounters/hero-tiny.webp')"><img src="/assets/site/lab/encounters/hero-800.webp" srcset="/assets/site/lab/encounters/hero-800.webp 800w, /assets/site/lab/encounters/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="l-reel" aria-hidden="true" data-clips="[{&quot;src&quot;: &quot;c01.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c02.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c03.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c04.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c05.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c06.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c07.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}]"><canvas width="32" height="18"></canvas><video muted playsinline preload="none"></video><video muted playsinline preload="none"></video></div>
       <div class="l-hero-in">
         <h2><svg viewBox="0 0 604.04 50.8" role="img" aria-label="onSpace Encounters" style="--ar:11.891;color:var(--violet)"><use href="#lg-encounters"/></svg></h2>
         <p>Exhibitions, theatre, musicals and classical concerts, developed for audiences in the UK and Korea.</p>
@@ -630,14 +657,14 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
       <p class="l-foc">What is familiar to me</p><p class="l-foc">becomes inspiration to someone else,</p><p class="l-foc">and the material for something new.</p>
     </div>
     <div class="l-flow">
-    <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/encounters/f1-800.webp" srcset="assets/site/lab/encounters/f1-800.webp 800w, assets/site/lab/encounters/f1.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy" style="object-position:50% 40%"></div><figcaption>Stage</figcaption></figure>
-    <figure class="l-shot left l-foc"><div class="l-frame"><img src="assets/site/lab/encounters/f2-800.webp" srcset="assets/site/lab/encounters/f2-800.webp 800w, assets/site/lab/encounters/f2.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Gallery</figcaption></figure>
-    <figure class="l-shot right l-foc"><div class="l-frame"><img src="assets/site/lab/encounters/f3-800.webp" srcset="assets/site/lab/encounters/f3-800.webp 800w, assets/site/lab/encounters/f3.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1060" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Music</figcaption></figure>
-    <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/encounters/f4-800.webp" srcset="assets/site/lab/encounters/f4-800.webp 800w, assets/site/lab/encounters/f4.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy" style="object-position:50% 45%"></div><figcaption>Showcase</figcaption></figure>
+    <figure class="l-shot full l-foc"><div class="l-frame"><img src="/assets/site/lab/encounters/f1-800.webp" srcset="/assets/site/lab/encounters/f1-800.webp 800w, /assets/site/lab/encounters/f1.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy" style="object-position:50% 40%"></div><figcaption>Stage</figcaption></figure>
+    <figure class="l-shot left l-foc"><div class="l-frame"><img src="/assets/site/lab/encounters/f2-800.webp" srcset="/assets/site/lab/encounters/f2-800.webp 800w, /assets/site/lab/encounters/f2.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Gallery</figcaption></figure>
+    <figure class="l-shot right l-foc"><div class="l-frame"><img src="/assets/site/lab/encounters/f3-800.webp" srcset="/assets/site/lab/encounters/f3-800.webp 800w, /assets/site/lab/encounters/f3.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1060" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Music</figcaption></figure>
+    <figure class="l-shot full l-foc"><div class="l-frame"><img src="/assets/site/lab/encounters/f4-800.webp" srcset="/assets/site/lab/encounters/f4-800.webp 800w, /assets/site/lab/encounters/f4.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy" style="object-position:50% 45%"></div><figcaption>Showcase</figcaption></figure>
     </div>
   </section>
 
-  <section class="lab" id="lab-insights" data-lab="insights" data-base="assets/site/lab/insights/" style="--k:var(--yellow)" aria-label="onSpace Insights">
+  <section class="lab" id="lab-insights" data-lab="insights" data-base="/assets/site/lab/insights/" style="--k:var(--yellow)" aria-label="onSpace Insights">
     <div class="gate"><div class="pin">
     <div class="gate-out" style="--k:var(--violet)">
     <div class="l-close">
@@ -646,7 +673,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
     </div>
     </div>
     <div class="l-hero gate-in" data-hero="insights" style="--k:var(--yellow)">
-      <div class="l-pic" aria-hidden="true" style="--tiny:url('assets/site/lab/insights/hero-tiny.webp')"><img src="assets/site/lab/insights/hero-800.webp" srcset="assets/site/lab/insights/hero-800.webp 800w, assets/site/lab/insights/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div>
+      <div class="l-pic" aria-hidden="true" style="--tiny:url('/assets/site/lab/insights/hero-tiny.webp')"><img src="/assets/site/lab/insights/hero-800.webp" srcset="/assets/site/lab/insights/hero-800.webp 800w, /assets/site/lab/insights/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div>
       <div class="l-hero-in">
         <h2><svg viewBox="0 0 512.06 50.8" role="img" aria-label="onSpace Insights" style="--ar:10.08;color:var(--yellow)"><use href="#lg-insights"/></svg></h2>
         <p>Training and consulting in content strategy and production, for companies and creators.</p>
@@ -657,10 +684,10 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
       <p class="l-foc">You have the idea.</p><p class="l-foc">You are not sure where to start.</p><p class="l-foc">That is where we come in.</p>
     </div>
     <div class="l-flow">
-    <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/insights/f1-800.webp" srcset="assets/site/lab/insights/f1-800.webp 800w, assets/site/lab/insights/f1.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Tools</figcaption></figure>
-    <figure class="l-shot left l-foc"><div class="l-frame"><img src="assets/site/lab/insights/f2-800.webp" srcset="assets/site/lab/insights/f2-800.webp 800w, assets/site/lab/insights/f2.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1060" alt="" loading="lazy" style="object-position:40% 50%"></div><figcaption>Practice</figcaption></figure>
-    <figure class="l-shot right l-foc"><div class="l-frame"><img src="assets/site/lab/insights/f3-800.webp" srcset="assets/site/lab/insights/f3-800.webp 800w, assets/site/lab/insights/f3.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Craft</figcaption></figure>
-    <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/insights/f4-800.webp" srcset="assets/site/lab/insights/f4-800.webp 800w, assets/site/lab/insights/f4.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 60%"></div><figcaption>Start</figcaption></figure>
+    <figure class="l-shot full l-foc"><div class="l-frame"><img src="/assets/site/lab/insights/f1-800.webp" srcset="/assets/site/lab/insights/f1-800.webp 800w, /assets/site/lab/insights/f1.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Tools</figcaption></figure>
+    <figure class="l-shot left l-foc"><div class="l-frame"><img src="/assets/site/lab/insights/f2-800.webp" srcset="/assets/site/lab/insights/f2-800.webp 800w, /assets/site/lab/insights/f2.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1060" alt="" loading="lazy" style="object-position:40% 50%"></div><figcaption>Practice</figcaption></figure>
+    <figure class="l-shot right l-foc"><div class="l-frame"><img src="/assets/site/lab/insights/f3-800.webp" srcset="/assets/site/lab/insights/f3-800.webp 800w, /assets/site/lab/insights/f3.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Craft</figcaption></figure>
+    <figure class="l-shot full l-foc"><div class="l-frame"><img src="/assets/site/lab/insights/f4-800.webp" srcset="/assets/site/lab/insights/f4-800.webp 800w, /assets/site/lab/insights/f4.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 60%"></div><figcaption>Start</figcaption></figure>
     </div>
     <div class="l-close">
       <p class="t-display">Start with a conversation.</p>
@@ -801,7 +828,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
     if (h === 'collective') return { view: 'about' };            // an address from the earlier site
     return { view: ['home', 'about', 'contact'].includes(h) ? h : 'home' };
   }
-  const bar = $('.top');
+  const bar = $('.top'), MENU = menuBtn.textContent;
   function tone() {                                     // the header takes a backing once content can pass under it, in the colour of what is behind
     const solid = current === 'home' ? run.getBoundingClientRect().bottom < 96 : scrollY > 16;
     const under = document.elementsFromPoint(innerWidth / 2, 32).find(e => !bar.contains(e) && !sheet.contains(e));
@@ -832,27 +859,36 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
     const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute('href') !== location.hash) return;
     const h = location.hash.slice(1); if (current === 'home' && (h === 'home' || LABKEYS.includes(h))) { toAnchor(LABKEYS.includes(h) ? h : '', true); sheet.classList.remove('open'); bar.classList.remove('sheet-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu'; }
   });
+  /* the other language opens on the screen being read, not back at the top of Home */
+  const remember = v => { try { localStorage.setItem('onspace-lang', v); } catch (e) {} };
+  $$('a[data-lang]').forEach(a => a.addEventListener('click', e => {
+    remember(a.lang);
+    if (a.getAttribute('aria-current')) { e.preventDefault(); endChoose(); sheet.classList.remove('open'); bar.classList.remove('sheet-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = MENU; return; }
+    const lab = current === 'home' && $('.top nav [aria-current="page"]');
+    a.href = a.dataset.lang + (current !== 'home' ? '#' + current : lab ? '#' + lab.dataset.nav : '');
+  }));
   menuBtn.addEventListener('click', () => { const o = sheet.classList.toggle('open'); bar.classList.toggle('sheet-open', o); menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.textContent = o ? 'Close' : 'Menu'; });
 
   /* ---------- first screen: focus on the tape follows the pointer, rests on the words ---------- */
   const stage = $('#stage'), run = $('#run'), plate = $('#plate'), crisp = $('#crisp');
   const lead = $('#lead'), hint = $('#hint');
   const f = { x: innerWidth * .62, y: innerHeight * .4, tx: innerWidth * .62, ty: innerHeight * .4, r: 0, tr: 0 };
-  let restTimer = 0, p = 0, through = false;
+  let restTimer = 0, p = 0, through = false, choosing = false;
   const maxR = () => Math.max(innerWidth, innerHeight) * (innerWidth < 760 ? .4 : .28);
   function focusTape(x, y, hold) {
-    if (p > .12) return;
+    if (choosing || p > .12) return;
     f.tx = x; f.ty = y; f.tr = maxR(); stage.dataset.focus = 'tape';
     clearTimeout(restTimer); restTimer = setTimeout(focusWords, hold);
   }
-  function focusWords() { f.tr = 0; stage.dataset.focus = 'words'; }
+  function focusWords() { if (choosing) return; f.tr = 0; stage.dataset.focus = 'words'; }
+  function endChoose() { if (!choosing) return; choosing = false; focusWords(); idle(2600); }
   /* left alone, the lens keeps working: it racks from the words to a mark on the tape, drifts, and comes back */
   const SPOTS = [[.68, .38], [.5, .64], [.82, .6]];
   let idleT = 0, driftT = 0, spot = 0;
   function idle(wait) {
     clearTimeout(idleT); clearTimeout(driftT); if (reduce) return;
     idleT = setTimeout(() => {
-      if (current === 'home' && p <= .12 && !document.hidden) {
+      if (current === 'home' && !choosing && p <= .12 && !document.hidden) {
         const [x, y] = SPOTS[spot++ % SPOTS.length];
         focusTape(innerWidth * x, innerHeight * y, 2800);
         driftT = setTimeout(() => { f.tx += innerWidth * .09; f.ty -= innerHeight * .05; }, 500);
@@ -867,6 +903,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   }
   function onScroll() {
     tone();
+    if (choosing && scrollY > 8) endChoose();
     if (current !== 'home') { labs.forEach(L => L.setLive && L.setLive(false)); $$('[data-nav]').forEach(a => LABKEYS.includes(a.dataset.nav) && a.removeAttribute('aria-current')); return; }
     const total = run.offsetHeight - innerHeight;
     const raw = clamp(-run.getBoundingClientRect().top / total);
@@ -925,6 +962,11 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   if (shot === 'all') document.documentElement.classList.add('shot-all');
   if (reduce) { f.tx = f.x = innerWidth * .7; f.ty = f.y = innerHeight * .4; f.tr = f.r = maxR() * .8; }   // no movement: one mark on the tape simply stays sharp
   else if (!shot) idle(1500);
+  {
+    let stored = null; try { stored = localStorage.getItem('onspace-lang'); } catch (e) {}
+    if (document.documentElement.lang === 'ko') remember('ko');
+    else if (!stored && !shot && !q.get('v') && (!location.hash || location.hash === '#home')) { choosing = true; f.tr = 0; stage.dataset.focus = 'lang'; }
+  }
 
   /* ---------- the three labels on Home (from label-pages/scroll-v3) ----------
      Each label: a first screen whose cuts play one after another in their own shape, black and white at rest,

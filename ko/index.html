@@ -112,7 +112,8 @@ ul{list-style:none}
 .stage[data-focus="lang"] .lead-in{filter:blur(8px);opacity:.45}
 footer{padding-bottom:76px}
 .lead-in{transform-origin:0 100%}
-html.arriving #stage .plate,html.arriving #stage .lead-in,html.arriving .langs{opacity:0}
+html.arriving #stage .plate{scale:1.035;filter:blur(18px)}
+html.arriving #stage .lead-in,html.arriving .langs{opacity:0}
 @media (max-width:760px){:root:has(.stage[data-focus="lang"]) .langs{transform:translate(calc(-50vw + var(--pad) - 10px + 50%),calc(-50vh + max(18px,env(safe-area-inset-bottom)) + 50%)) scale(1.6)}
 @supports (height:1dvh){:root:has(.stage[data-focus="lang"]) .langs{transform:translate(calc(-50vw + var(--pad) - 10px + 50%),calc(-50dvh + max(18px,env(safe-area-inset-bottom)) + 50%)) scale(1.6)}}}
 @media (prefers-reduced-motion:reduce){.langs,.langs::before{transition:none}}
@@ -871,36 +872,36 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   const remember = v => { try { localStorage.setItem('onspace-lang', v); } catch (e) {} };
   const flag = v => { try { sessionStorage.setItem('onspace-arrive', v); } catch (e) {} };
   const langsEl = $('#langs'), dvPlate = $('#stage .plate'), dvLead = $('#stage .lead-in');
-  const IN = 'cubic-bezier(.7,0,.84,0)', OUT = 'cubic-bezier(.16,1,.3,1)';
+  const SOFT = 'cubic-bezier(.45,0,.55,1)';
   let diving = false;
-  /* choosing a language: the chosen word rushes past, the picture is pulled inwards, and the tagline lands in focus */
+  /* choosing a language is a pull of focus: the chosen word swells out of focus, the picture melts into bokeh, then focus finds the tagline, overshoots a touch and settles */
   function fly(a) {
     const m = getComputedStyle(langsEl).transform, base = m === 'none' ? '' : m + ' ';
-    $$('a,i', langsEl).forEach(x => x !== a && x.animate({ opacity: [getComputedStyle(x).opacity, 0] }, { duration: 160, fill: 'forwards' }));
-    return langsEl.animate([{ transform: base + 'scale(1)', opacity: 1 }, { transform: base + 'scale(7)', opacity: 0 }], { duration: 520, easing: IN, fill: 'forwards' });
+    $$('a,i', langsEl).forEach(x => x !== a && x.animate({ opacity: [getComputedStyle(x).opacity, 0] }, { duration: 400, fill: 'forwards' }));
+    return langsEl.animate([{ transform: base + 'scale(1)', opacity: 1, filter: 'blur(0px)' }, { transform: base + 'scale(1.22)', opacity: .7, filter: 'blur(5px)', offset: .5 }, { transform: base + 'scale(1.45)', opacity: 0, filter: 'blur(16px)' }], { duration: 800, easing: SOFT, fill: 'forwards' });
   }
   function landSwitch() {          /* the small switch turns up at the bottom once the move has ended */
     langsEl.getAnimations({ subtree: true }).forEach(x => x.cancel());
     langsEl.style.transition = 'none';
     endChoose();
     void langsEl.offsetWidth;
-    langsEl.animate({ opacity: [0, 0, 1] }, { duration: 1200, easing: 'ease' });
+    langsEl.animate({ opacity: [0, 0, 1] }, { duration: 1800, easing: 'ease' });
     requestAnimationFrame(() => requestAnimationFrame(() => { langsEl.style.transition = ''; }));
   }
   function arrive() {
     document.documentElement.classList.remove('arriving');
     if (reduce) return;
-    dvPlate.animate([{ scale: .86, opacity: 0, filter: 'blur(10px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)' }], { duration: 800, easing: OUT });
-    dvLead.animate([{ scale: .9, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 800, easing: OUT });
+    dvPlate.animate([{ scale: 1.035, filter: 'blur(18px)' }, { scale: 1.012, filter: 'blur(0px)', offset: .62 }, { scale: 1.006, filter: 'blur(3px)', offset: .78 }, { scale: 1, filter: 'blur(0px)' }], { duration: 1500, easing: SOFT });
+    dvLead.animate([{ opacity: 0, filter: 'blur(18px)' }, { opacity: .55, filter: 'blur(12px)', offset: .3 }, { opacity: 1, filter: 'blur(0px)', offset: .66 }, { opacity: 1, filter: 'blur(2.5px)', offset: .8 }, { opacity: 1, filter: 'blur(0px)' }], { duration: 1500, easing: SOFT });
   }
   function dive(a, then) {
     if (reduce) { then(); return; }
     diving = true; fly(a);
-    dvLead.animate({ opacity: [getComputedStyle(dvLead).opacity, 0] }, { duration: 300, fill: 'forwards' });
-    dvPlate.animate([{ scale: 1, opacity: 1 }, { scale: 2.6, opacity: 0 }], { duration: 520, easing: IN, fill: 'forwards' }).finished.then(then, () => {});
+    dvLead.animate([{ opacity: getComputedStyle(dvLead).opacity, filter: 'blur(8px)' }, { opacity: 0, filter: 'blur(18px)' }], { duration: 800, easing: SOFT, fill: 'forwards' });
+    dvPlate.animate([{ scale: 1, filter: 'blur(0px)' }, { scale: 1.035, filter: 'blur(18px)' }], { duration: 800, easing: SOFT, fill: 'forwards' }).finished.then(then, () => {});
   }
   function clearDive() { for (const el of [dvPlate, dvLead]) el.getAnimations().forEach(x => x.cancel()); diving = false; }
-  function flyOut() {              /* scrolling on without choosing: the word leaves the same way, the scroll itself does the zoom */
+  function flyOut() {              /* scrolling on without choosing: the word melts the same way, the scroll does the rest */
     if (diving) return;
     if (reduce) { endChoose(); return; }
     diving = true;
@@ -1022,7 +1023,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
     const top = !location.hash || location.hash === '#home';
     if (document.documentElement.lang === 'ko') remember('ko');
     else if (!came && !shot && !q.get('v') && top) { choosing = true; f.tr = 0; stage.dataset.focus = 'lang'; }
-    if (came === 'dive' && top) { arrive(); langsEl.animate({ opacity: [0, 0, 1] }, { duration: 1200, easing: 'ease' }); }
+    if (came === 'dive' && top) { arrive(); langsEl.animate({ opacity: [0, 0, 1] }, { duration: 1800, easing: 'ease' }); }
     document.documentElement.classList.remove('arriving');
   }
 

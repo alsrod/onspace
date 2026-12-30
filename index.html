@@ -469,7 +469,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
 
 /* ---------- the three labels follow the first screen (from label-pages/scroll-v3; classes prefixed l-) ---------- */
 @property --r{syntax:"<length>";inherits:false;initial-value:0px}
-.run{height:240vh}
+.run{height:300vh}
 .run .work-bg,.run .caption,.run .reel-ui{display:none}
 .labels[hidden]{display:none}
 .lab{position:relative;background:var(--black);z-index:1}
@@ -512,6 +512,12 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
 .l-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72))}
 .l-shot figcaption{position:absolute;left:var(--pad);bottom:28px;font-size:clamp(44px,8vw,128px);line-height:1;font-weight:600;font-variation-settings:"wght" 600;letter-spacing:-.03em;color:#fff;transform:translateY(calc((1 - var(--in,0)) * 40px))}
 .l-shot.left figcaption,.l-shot.right figcaption{left:28px;bottom:20px;font-size:clamp(40px,6vw,96px)}
+/* from one label to the next: the screen stays where it is, the line that closes one label is pulled in and out of focus, and the next first screen comes up through it */
+.gate{position:relative;height:230vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--black);isolation:isolate}
+.gate-out{position:absolute;inset:0;display:flex;align-items:center;transform-origin:28% 50%;transform:scale(var(--gs,1));filter:blur(calc(var(--gb,0) * 1px));opacity:var(--go,1);will-change:transform,opacity}
+.gate-out .l-close{border-top:0;padding:0 var(--pad);width:100%}
+.gate-in{position:absolute;inset:0;height:auto;z-index:3;opacity:var(--io,0);transform:scale(var(--is,1));will-change:transform,opacity}
 .l-close{padding:8vh var(--pad) 18vh;border-top:1px solid rgba(255,255,255,.22);display:grid;gap:32px;justify-items:start}
 .l-close p{margin:0;max-width:18ch}
 .l-close .go{color:var(--k)}
@@ -576,6 +582,13 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
     <section class="stage" id="stage" data-focus="words" aria-label="Introduction">
       <div class="plate" id="plate" aria-hidden="true"><div class="breath"><i class="soft"></i><i class="crisp" id="crisp"></i></div></div>
       <div class="scrim" aria-hidden="true"></div>
+    <div class="l-hero gate-in" data-hero="visions" style="--k:var(--cyan)">
+      <div class="l-pic" aria-hidden="true" style="--tiny:url('assets/site/lab/visions/hero-tiny.webp')"><img src="assets/site/lab/visions/hero-800.webp" srcset="assets/site/lab/visions/hero-800.webp 800w, assets/site/lab/visions/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="l-reel" aria-hidden="true" data-clips="[{&quot;src&quot;: &quot;c01.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 536}, {&quot;src&quot;: &quot;c02.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c03.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c04.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 684}, {&quot;src&quot;: &quot;c05.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 536}, {&quot;src&quot;: &quot;c06.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c07.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c08.mp4&quot;, &quot;w&quot;: 864, &quot;h&quot;: 1080}, {&quot;src&quot;: &quot;c09.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c10.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 866}, {&quot;src&quot;: &quot;c11.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c13.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 680}]"><canvas width="32" height="18"></canvas><video muted playsinline preload="none"></video><video muted playsinline preload="none"></video></div>
+      <div class="l-hero-in">
+        <h2><svg viewBox="0 0 489.22 50.8" role="img" aria-label="onSpace Visions" style="--ar:9.63;color:var(--cyan)"><use href="#lg-visions"/></svg></h2>
+        <p>Commercials, fashion films, social content and AI film, from concept to final cut.</p>
+      </div>
+    </div>
       <div class="lead" id="lead"><div class="lead-in">
         <h1><span>where vision</span><span>is LIVED</span></h1>
         <p>A Creative Project Group working across borders</p>
@@ -586,13 +599,6 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   </div>
 
   <section class="lab" id="lab-visions" data-lab="visions" data-base="assets/site/lab/visions/" style="--k:var(--cyan)" aria-label="onSpace Visions">
-    <div class="l-hero">
-      <div class="l-pic" aria-hidden="true" style="--tiny:url('assets/site/lab/visions/hero-tiny.webp')"><img src="assets/site/lab/visions/hero-800.webp" srcset="assets/site/lab/visions/hero-800.webp 800w, assets/site/lab/visions/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="l-reel" aria-hidden="true" data-clips="[{&quot;src&quot;: &quot;c01.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 536}, {&quot;src&quot;: &quot;c02.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c03.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c04.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 684}, {&quot;src&quot;: &quot;c05.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 536}, {&quot;src&quot;: &quot;c06.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c07.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c08.mp4&quot;, &quot;w&quot;: 864, &quot;h&quot;: 1080}, {&quot;src&quot;: &quot;c09.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c10.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 866}, {&quot;src&quot;: &quot;c11.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c13.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 680}]"><canvas width="32" height="18"></canvas><video muted playsinline preload="none"></video><video muted playsinline preload="none"></video></div>
-      <div class="l-hero-in">
-        <h2><svg viewBox="0 0 489.22 50.8" role="img" aria-label="onSpace Visions" style="--ar:9.63;color:var(--cyan)"><use href="#lg-visions"/></svg></h2>
-        <p>Commercials, fashion films, social content and AI film, from concept to final cut.</p>
-      </div>
-    </div>
     <div class="l-values">
       <p class="l-foc">Technology moves on.</p><p class="l-foc">Trends change.</p><p class="l-foc">The idea is still what matters.</p>
     </div>
@@ -602,20 +608,24 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
     <figure class="l-shot right l-foc"><div class="l-frame"><img src="assets/site/lab/visions/f3-800.webp" srcset="assets/site/lab/visions/f3-800.webp 800w, assets/site/lab/visions/f3.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="900" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Live</figcaption></figure>
     <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/visions/f4-800.webp" srcset="assets/site/lab/visions/f4-800.webp 800w, assets/site/lab/visions/f4.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" style="object-position:50% 40%"></div><figcaption>Broadcast</figcaption></figure>
     </div>
+  </section>
+
+  <section class="lab" id="lab-encounters" data-lab="encounters" data-base="assets/site/lab/encounters/" style="--k:var(--violet)" aria-label="onSpace Encounters">
+    <div class="gate"><div class="pin">
+    <div class="gate-out" style="--k:var(--cyan)">
     <div class="l-close">
       <p class="t-display">Bring us the idea. We take it from concept to final cut.</p>
       <a class="link go" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
     </div>
-  </section>
-
-  <section class="lab" id="lab-encounters" data-lab="encounters" data-base="assets/site/lab/encounters/" style="--k:var(--violet)" aria-label="onSpace Encounters">
-    <div class="l-hero">
+    </div>
+    <div class="l-hero gate-in" data-hero="encounters" style="--k:var(--violet)">
       <div class="l-pic" aria-hidden="true" style="--tiny:url('assets/site/lab/encounters/hero-tiny.webp')"><img src="assets/site/lab/encounters/hero-800.webp" srcset="assets/site/lab/encounters/hero-800.webp 800w, assets/site/lab/encounters/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="l-reel" aria-hidden="true" data-clips="[{&quot;src&quot;: &quot;c01.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c02.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c03.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c04.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c05.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c06.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c07.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}]"><canvas width="32" height="18"></canvas><video muted playsinline preload="none"></video><video muted playsinline preload="none"></video></div>
       <div class="l-hero-in">
         <h2><svg viewBox="0 0 604.04 50.8" role="img" aria-label="onSpace Encounters" style="--ar:11.891;color:var(--violet)"><use href="#lg-encounters"/></svg></h2>
         <p>Exhibitions, theatre, musicals and classical concerts, developed for audiences in the UK and Korea.</p>
       </div>
     </div>
+    </div></div>
     <div class="l-values">
       <p class="l-foc">What is familiar to me</p><p class="l-foc">becomes inspiration to someone else,</p><p class="l-foc">and the material for something new.</p>
     </div>
@@ -625,20 +635,24 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
     <figure class="l-shot right l-foc"><div class="l-frame"><img src="assets/site/lab/encounters/f3-800.webp" srcset="assets/site/lab/encounters/f3-800.webp 800w, assets/site/lab/encounters/f3.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1060" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Music</figcaption></figure>
     <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/encounters/f4-800.webp" srcset="assets/site/lab/encounters/f4-800.webp 800w, assets/site/lab/encounters/f4.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy" style="object-position:50% 45%"></div><figcaption>Showcase</figcaption></figure>
     </div>
+  </section>
+
+  <section class="lab" id="lab-insights" data-lab="insights" data-base="assets/site/lab/insights/" style="--k:var(--yellow)" aria-label="onSpace Insights">
+    <div class="gate"><div class="pin">
+    <div class="gate-out" style="--k:var(--violet)">
     <div class="l-close">
       <p class="t-display">Two cities, one audience at a time.</p>
       <a class="link go" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
     </div>
-  </section>
-
-  <section class="lab" id="lab-insights" data-lab="insights" data-base="assets/site/lab/insights/" style="--k:var(--yellow)" aria-label="onSpace Insights">
-    <div class="l-hero">
+    </div>
+    <div class="l-hero gate-in" data-hero="insights" style="--k:var(--yellow)">
       <div class="l-pic" aria-hidden="true" style="--tiny:url('assets/site/lab/insights/hero-tiny.webp')"><img src="assets/site/lab/insights/hero-800.webp" srcset="assets/site/lab/insights/hero-800.webp 800w, assets/site/lab/insights/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div>
       <div class="l-hero-in">
         <h2><svg viewBox="0 0 512.06 50.8" role="img" aria-label="onSpace Insights" style="--ar:10.08;color:var(--yellow)"><use href="#lg-insights"/></svg></h2>
         <p>Training and consulting in content strategy and production, for companies and creators.</p>
       </div>
     </div>
+    </div></div>
     <div class="l-values">
       <p class="l-foc">You have the idea.</p><p class="l-foc">You are not sure where to start.</p><p class="l-foc">That is where we come in.</p>
     </div>
@@ -778,7 +792,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   let current = null;
   const LABKEYS = ['visions', 'encounters', 'insights'];
   function toAnchor(a, smooth) {                        // a label is a place on Home, not a page of its own
-    const el = a && $('#lab-' + a), y = el ? el.getBoundingClientRect().top + scrollY : 0;
+    const L = a && labs.find(x => x.key === a), g = L && L.gate.getBoundingClientRect(), y = g ? g.bottom + scrollY - innerHeight : 0;   // where its first screen has fully come up
     scrollTo({ top: y, behavior: smooth && !reduce ? 'smooth' : 'auto' });
   }
   function parse() {
@@ -853,10 +867,10 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   }
   function onScroll() {
     tone();
-    if (current !== 'home') { $$('[data-nav]').forEach(a => LABKEYS.includes(a.dataset.nav) && a.removeAttribute('aria-current')); return; }
+    if (current !== 'home') { labs.forEach(L => L.setLive && L.setLive(false)); $$('[data-nav]').forEach(a => LABKEYS.includes(a.dataset.nav) && a.removeAttribute('aria-current')); return; }
     const total = run.offsetHeight - innerHeight;
     const raw = clamp(-run.getBoundingClientRect().top / total);
-    p = shot === 'mid' ? .5 : shot === 'end' ? 1 : raw * .5;   // the tape grows and thins out while the first label comes up over it
+    p = shot === 'mid' ? .5 : shot === 'end' ? 1 : raw;   // the tape grows and thins out, and the first label comes up through it
     labScroll();
     if (p > .12 && p < .62) {                           // passing through: the whole tape comes sharp while it grows
       clearTimeout(restTimer); through = true; stage.dataset.focus = 'tape';
@@ -917,7 +931,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
      colour spreading from the pointer; then the lines and pictures, sharp at the middle of the screen.
      Films are fetched only when their label comes near, and play only while its first screen is in view. */
   const labs = $$('.lab').map(sec => {
-    const hero = $('.l-hero', sec), pic = $('.l-pic', sec), reel = $('.l-reel', sec), items = $$('.l-foc', sec), lshots = $$('.l-shot', sec), base = sec.dataset.base;
+    const hero = $('[data-hero="' + sec.dataset.lab + '"]'), pic = $('.l-pic', hero), reel = $('.l-reel', hero), gate = hero.closest('.gate') || run, out = $('.gate-out', gate), items = $$('.l-foc', sec), lshots = $$('.l-shot', sec), base = sec.dataset.base;
     for (const box of [pic, ...lshots.map(x => $('.l-frame', x))]) {   // a colour copy of each still, shown only inside the circle
       const im = $('img', box), col = document.createElement('div'), cp = im.cloneNode();
       col.className = 'l-col'; col.setAttribute('aria-hidden', 'true'); col.append(cp); im.after(col);
@@ -929,7 +943,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
       el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest('a')) { at(e); el.classList.add('lit'); } });
     });
     if (reduce || shot) hero.classList.add('sharp');
-    else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { hero.classList.add('sharp'); o.disconnect(); } }, { threshold: .3 }).observe(hero);
+    let prep = null, setLive = null;
     if (reel && !reduce && !shot) {
       const clips = JSON.parse(reel.dataset.clips), amb = $('canvas', reel), ax = amb.getContext('2d'), vs = $$('video', reel);
       const mk = () => { const c = document.createElement('canvas'); c.className = 'cut'; return c; };
@@ -966,28 +980,52 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
       const again = () => { EVS.forEach(ev => removeEventListener(ev, again, true)); armed = false; if (live) play(waiting || vs[cur]); };
       const play = v => { v.muted = true; const pr = v.play(); if (pr) pr.catch(() => { if (armed || !live) return; armed = true; EVS.forEach(ev => addEventListener(ev, again, { capture: true, passive: true })); }); };
       const run2 = on => {
+        if (on === live) return;
         live = on; clearInterval(ambT);
         const v = waiting || vs[cur];
         if (on) { start(); play(v); ambT = setInterval(() => { if (shown) ax.drawImage(g, 0, 0, amb.width, amb.height); }, 120); }
         else if (started) vs.forEach(x => x.pause());
       };
       addEventListener('resize', place);
-      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { start(); o.disconnect(); } }, { rootMargin: '100% 0px' }).observe(hero);   // fetch when one screen away
-      new IntersectionObserver(([e]) => run2(e.isIntersecting && !document.hidden)).observe(hero);
-      document.addEventListener('visibilitychange', () => { const r = hero.getBoundingClientRect(); run2(!document.hidden && current === 'home' && r.bottom > 0 && r.top < innerHeight); });
+      prep = start; setLive = run2;
     }
-    return { sec, hero, pic, reel, items, lshots, key: sec.dataset.lab };
+    return { sec, hero, pic, reel, gate, out, prep, setLive, items, lshots, key: sec.dataset.lab };
   });
   function labScroll() {
-    const vh = innerHeight, mid = vh / 2;
-    for (const L of labs) {
-      const sr = L.sec.getBoundingClientRect(), inside = sr.top <= mid && sr.bottom > mid;
+    const vh = innerHeight, mid = vh / 2, ease = v => v * v * (3 - 2 * v);
+    const ts = labs.map(L => { const g = L.gate.getBoundingClientRect(); return shot ? 1 : clamp(-g.top / (g.height - vh)); });
+    labs.forEach((L, i) => {
+      const t = ts[i], sr = L.sec.getBoundingClientRect(), hr = L.hero.getBoundingClientRect();
+      const inside = current === 'home' && t >= .5 && (i < labs.length - 1 ? ts[i + 1] < .5 : sr.bottom > mid);
       $$('[data-nav="' + L.key + '"]').forEach(a => inside ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-      if (reduce || sr.bottom < -200 || sr.top > vh + 200) continue;
-      const y = -L.hero.getBoundingClientRect().top, away = clamp(y / (vh * .9));   // leaving the first screen: focus drifts off the picture
-      L.hero.classList.toggle('away', y > 4);
-      for (const m of [L.pic, L.reel]) { if (!m) continue; if (y > 4) m.style.setProperty('--blur', (away * 18).toFixed(2)); else m.style.removeProperty('--blur'); }
-      L.pic.style.setProperty('--s', away.toFixed(3));
+      /* the change of label: what was on screen is pulled in and out of focus, the next first screen dissolves in and comes sharp */
+      const io = span(t, .3, .7);
+      L.hero.style.setProperty('--io', io.toFixed(3));
+      L.hero.style.setProperty('--is', (reduce ? 1 : 1.08 - .08 * ease(span(t, .3, .9))).toFixed(4));
+      L.hero.style.pointerEvents = io > .6 ? '' : 'none';
+      L.hero.classList.toggle('sharp', reduce || t > .8);
+      if (L.out) {
+        L.out.style.setProperty('--gs', (1 + (reduce ? 0 : 1.6) * ease(span(t, .08, .75))).toFixed(4));
+        L.out.style.setProperty('--gb', (reduce ? 0 : span(t, .1, .5) * 14).toFixed(2));
+        L.out.style.setProperty('--go', (1 - span(t, .3, .65)).toFixed(3));
+        L.out.style.visibility = t > .66 ? 'hidden' : '';
+      }
+      if (L.prep) {                                             // films: fetched as their label comes near, played only while its first screen can be seen
+        if (i === 0 ? t > .01 : L.gate.getBoundingClientRect().top < vh * 1.5) L.prep();
+        L.setLive(current === 'home' && !document.hidden && t > .28 && hr.bottom > 0 && hr.top < vh);
+      }
+      if (reduce) return;
+      const y = -hr.top, away = clamp(y / (vh * .9));           // leaving the first screen: focus drifts off the picture
+      if (t < 1) {
+        L.hero.classList.add('away');
+        for (const m of [L.pic, L.reel]) if (m) m.style.setProperty('--blur', ((1 - span(t, .5, .92)) * 22).toFixed(2));
+        L.pic.style.setProperty('--s', '0');
+      } else {
+        L.hero.classList.toggle('away', y > 4);
+        for (const m of [L.pic, L.reel]) { if (!m) continue; if (y > 4) m.style.setProperty('--blur', (away * 18).toFixed(2)); else m.style.removeProperty('--blur'); }
+        L.pic.style.setProperty('--s', away.toFixed(3));
+      }
+      if (sr.bottom < -200 || sr.top > vh + 200) return;
       for (const el of L.items) {
         const r = el.getBoundingClientRect();
         if (r.bottom < -200 || r.top > vh + 200) continue;
@@ -996,8 +1034,9 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
         el.style.setProperty('--b', (shot ? 0 : clamp((Math.abs(c) - reach) / .3) * 10).toFixed(2));
       }
       for (const el of L.lshots) el.style.setProperty('--in', (shot ? 1 : clamp((vh - el.getBoundingClientRect().top) / (vh * .9))).toFixed(3));
-    }
+    });
   }
+  document.addEventListener('visibilitychange', labScroll);
   route(); frame();
 })();
 </script>

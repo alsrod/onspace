@@ -17,14 +17,26 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23000%27/%3E%3C/svg%3E">
 <link rel="preload" href="/jo/assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/jo/assets/p-tvc.webp" imagesrcset="/jo/assets/p-tvc-800.webp 800w, /jo/assets/p-tvc.webp 1600w" imagesizes="100vw">
+<script>
+/* Fractul comes from the existing Adobe Fonts web project (kit apf2qwt, the one www.onspace.uk already uses).
+   Asked for on onspace.uk, its Vercel previews and a local preview; anywhere else the page goes straight to Outfit. */
+(function (d) {
+  var h = location.hostname;
+  if (!(/(^|\.)onspace\.uk$/.test(h) || /\.vercel\.app$/.test(h) || h === "localhost")) return;
+  var s = d.createElement("script"); s.src = "https://use.typekit.net/apf2qwt.js"; s.async = true;
+  s.onload = function () { try { Typekit.load({ async: true }); } catch (e) {} };
+  d.head.appendChild(s);
+})(document);
+</script>
 <style>
 /* Same design language as the onSpace Visions scroll page: black ground, black-and-white pictures that take colour under the pointer,
    large type, asymmetric frames, focus by scroll. One accent, the Visions blue. Single theme by choice. */
 @font-face{font-family:"Outfit";src:url("/jo/assets/outfit.woff2") format("woff2");font-weight:400 600;font-display:swap}
 :root{color-scheme:dark;--black:#000;--white:#fff;--dark:#484848;--mid:#A8A9A9;--light:#CACCCC;--k:#0096C7;--line:rgba(255,255,255,.22);--pad:48px;--ease:cubic-bezier(.22,.7,.2,1);
-  --display:"Outfit","Paperlogy","Noto Sans KR",system-ui,sans-serif}
+  --display:"fractul-variable","Outfit","Paperlogy","Noto Sans KR",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--black);color:var(--white);font-family:var(--display);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+html{background:var(--black);color:var(--white);font-family:var(--display);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;scroll-behavior:smooth;font-synthesis-weight:none;font-variation-settings:'wght' 400}
+b,strong{font-weight:600;font-variation-settings:'wght' 600}
 body{min-height:100vh;overflow-x:hidden;background:var(--black)}
 body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
@@ -35,13 +47,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .skip{position:fixed;left:-999px;top:0;background:var(--white);color:var(--black);padding:16px;z-index:90}
 .skip:focus{left:0}
-.t-display{font-size:64px;line-height:1.05;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
-.t-h1{font-size:40px;line-height:1.12;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+.t-display{font-size:64px;line-height:1.05;font-weight:600;font-variation-settings:'wght' 600;letter-spacing:-.02em;text-wrap:balance}
+.t-h1{font-size:40px;line-height:1.12;font-weight:600;font-variation-settings:'wght' 600;letter-spacing:-.015em;text-wrap:balance}
 .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--light)}
 
 .top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:28px var(--pad);z-index:60;transition:padding .4s var(--ease),background-color .4s var(--ease)}
 .top.solid{padding-block:14px;background:rgba(0,0,0,.86);box-shadow:0 1px 0 var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.brand{position:relative;display:block;padding:6px 0;font-weight:600;letter-spacing:.02em;text-transform:uppercase;opacity:0;transition:opacity .4s var(--ease)}
+.brand{position:relative;display:block;padding:6px 0;font-weight:600;font-variation-settings:'wght' 600;letter-spacing:.02em;text-transform:uppercase;opacity:0;transition:opacity .4s var(--ease)}
 .top.solid .brand{opacity:1}
 .brand::after,.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--k);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
 .brand:hover::after,.brand:focus-visible::after,.link:hover::after,.link:focus-visible::after{transform:scaleX(1)}
@@ -74,12 +86,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 28%,rgba(0,0,0,.25) 52%,rgba(0,0,0,.9) 100%)}
 .hero-in{width:100%;padding:0 var(--pad) 56px;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease) .5s,transform .9s var(--ease) .5s}
 .hero.sharp .hero-in{opacity:1;transform:none}
-.hero h1{font-size:clamp(52px,11.6vw,208px);line-height:.88;font-weight:600;letter-spacing:-.035em;text-transform:uppercase;margin-left:-.04em}
+.hero h1{font-size:clamp(40px,11.6vw,208px);line-height:.88;font-weight:600;font-variation-settings:'wght' 600;letter-spacing:-.035em;text-transform:uppercase;margin-left:-.04em}
 .hero .who{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-top:28px}
 .hero .roles{font-size:22px;line-height:1.35}
 .hero .roles span{display:block;color:var(--light);font-size:16px;margin-top:4px}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--black);padding:14px 22px;font-weight:500;box-shadow:inset 0 0 0 1px var(--white);transition:background-color .35s var(--ease),color .35s var(--ease)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--black);padding:14px 22px;font-weight:500;font-variation-settings:'wght' 500;box-shadow:inset 0 0 0 1px var(--white);transition:background-color .35s var(--ease),color .35s var(--ease)}
 .btn:hover,.btn:focus-visible{background:transparent;color:var(--white)}
 .btn span{display:inline-block;transition:transform .35s var(--ease)}
 .btn:hover span,.btn:focus-visible span{transform:translateX(6px)}
@@ -87,7 +99,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 
 .focusable{filter:blur(calc(var(--b,0) * 1px));opacity:calc(1 - var(--b,0) * .055)}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:20vh var(--pad) 9vh}
-.sec-head h2{font-size:clamp(40px,7.4vw,128px);line-height:.95;font-weight:600;letter-spacing:-.03em}
+.sec-head h2{font-size:clamp(40px,7.4vw,128px);line-height:.95;font-weight:600;font-variation-settings:'wght' 600;letter-spacing:-.03em}
 .sec-head p{color:var(--light);max-width:30ch;text-align:right}
 
 /* 2. selected work */
@@ -106,7 +118,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .shot .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;padding:20px 0 0;align-items:baseline}
 .shot.full .meta{padding-inline:var(--pad)}
 .shot .n{font-size:13px;letter-spacing:.08em;color:var(--mid);font-variant-numeric:tabular-nums;padding-top:.9em}
-.shot .h3{display:block;font-size:clamp(28px,3.7vw,56px);line-height:1.04;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+.shot .h3{display:block;font-size:clamp(28px,3.7vw,56px);line-height:1.04;font-weight:600;font-variation-settings:'wght' 600;letter-spacing:-.022em;text-wrap:balance}
 .shot .role{grid-column:2;font-size:18px;margin-top:8px}
 .shot .cat{grid-column:2;color:var(--light);font-size:15px}
 .shot .h3 u{text-decoration:none;background:linear-gradient(var(--k),var(--k)) 0 100%/0 2px no-repeat;transition:background-size .5s var(--ease)}
@@ -115,7 +127,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .row{display:grid;grid-template-columns:72px 1.3fr 1fr auto;gap:8px 32px;align-items:baseline;width:100%;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
 .row:hover,.row:focus-visible{padding-inline:14px}
 .row .n{font-size:13px;letter-spacing:.08em;color:var(--mid)}
-.row .h3{font-size:clamp(22px,2.4vw,34px);line-height:1.12;font-weight:600;letter-spacing:-.015em}
+.row .h3{font-size:clamp(22px,2.4vw,34px);line-height:1.12;font-weight:600;font-variation-settings:'wght' 600;letter-spacing:-.015em}
 .row .role{font-size:17px}
 .row .cat{color:var(--light);font-size:15px}
 .note{display:none;font-family:"Paperlogy","Noto Sans KR",system-ui,sans-serif;font-size:13px;line-height:1.5;color:#000;background:#E6C76A;padding:6px 10px;margin-top:12px;max-width:62ch;grid-column:1/-1;justify-self:start}
@@ -154,7 +166,7 @@ details ul{padding:0 0 18px;color:var(--light);display:grid;gap:4px}
 
 /* 5. contact */
 .close{margin-top:22vh;padding:9vh var(--pad) 14vh;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px 8vw;align-items:end}
-.close h2{font-size:clamp(52px,10vw,176px);line-height:.9;font-weight:600;letter-spacing:-.035em}
+.close h2{font-size:clamp(52px,10vw,176px);line-height:.9;font-weight:600;font-variation-settings:'wght' 600;letter-spacing:-.035em}
 .close .who{margin-top:28px;font-size:20px}
 .close .who span{display:block;color:var(--light);font-size:16px}
 .ways{display:grid;font-size:20px}
@@ -180,7 +192,7 @@ dialog::backdrop{background:#000}
 dialog[open]{animation:rise .45s var(--ease)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 .x{position:fixed;right:var(--pad);top:22px;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15px}
-.x b{font-weight:400;font-size:22px;line-height:1}
+.x b{font-weight:400;font-variation-settings:'wght' 400;font-size:22px;line-height:1}
 .x:hover{color:var(--k)}
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:40px 56px;padding:92px var(--pad) 72px;min-height:100%;align-items:start}
 .case.tall{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
@@ -188,15 +200,15 @@ dialog[open]{animation:rise .45s var(--ease)}
 .stage video,.stage img{width:100%;max-height:calc(100vh - 190px);background:#0b0b0b;object-fit:contain}
 .stage .still{position:relative}
 .stage .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:14px;font-size:15px;color:var(--light)}
-.stage .cap b{font-weight:500;color:var(--white)}
+.stage .cap b{font-weight:500;font-variation-settings:'wght' 500;color:var(--white)}
 .empty{aspect-ratio:16/9;display:grid;place-items:center;border:1px solid var(--line);color:var(--mid);padding:24px;text-align:center}
-.info h2{font-size:clamp(30px,3.4vw,52px);line-height:1.02;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+.info h2{font-size:clamp(30px,3.4vw,52px);line-height:1.02;font-weight:600;font-variation-settings:'wght' 600;letter-spacing:-.022em;text-wrap:balance}
 .info dl{margin-top:28px;font-size:15px}
 .info dl div{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
 .info dt{color:var(--mid)}
-.info dd.role{font-weight:500;color:var(--white)}
+.info dd.role{font-weight:500;font-variation-settings:'wght' 500;color:var(--white)}
 .info .txt{margin-top:26px;font-size:17px;line-height:1.55;max-width:60ch}
-.info h3{margin-top:30px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);font-weight:400}
+.info h3{margin-top:30px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);font-weight:400;font-variation-settings:'wght' 400}
 .info .cr{margin-top:8px;font-size:15px;display:grid;gap:6px}
 .info .cr span{color:var(--light)}
 .info .out{margin-top:26px;display:grid;gap:4px;justify-items:start}
@@ -207,7 +219,7 @@ dialog[open]{animation:rise .45s var(--ease)}
 .lb .pic{position:relative;min-height:0;display:grid;place-items:center;padding:72px var(--pad) 12px}
 .lb .pic img{max-width:100%;max-height:calc(100vh - 190px);max-height:calc(100svh - 190px);width:auto;height:auto;object-fit:contain}
 .lb .bar{display:grid;grid-template-columns:1fr auto;gap:8px 32px;align-items:end;padding:10px var(--pad) 26px;font-size:15px}
-.lb .bar b{display:block;font-weight:500;font-size:17px}
+.lb .bar b{display:block;font-weight:500;font-variation-settings:'wght' 500;font-size:17px}
 .lb .bar span{color:var(--light)}
 .lb .nav{display:flex;align-items:center;gap:22px;font-variant-numeric:tabular-nums;color:var(--light)}
 .lb .nav button{padding:10px 4px;font-size:22px;color:var(--white)}
@@ -231,6 +243,7 @@ dialog[open]{animation:rise .45s var(--ease)}
   .top nav ul{gap:16px;font-size:14px;white-space:nowrap}
   .top .opt{display:none}
   .hero-in{padding-bottom:40px}
+  .hero h1{font-size:12.2vw}
   .hero .roles{font-size:18px}
   .hero .roles span{font-size:15px}
   .hero .who{margin-top:18px;gap:18px}
@@ -460,7 +473,7 @@ dialog[open]{animation:rise .45s var(--ease)}
       return `<button class="ph" data-ph="${i}" style="--ar:${p.w}/${p.h}" aria-label="${esc((p.still ? 'Film still. ' : '') + s.title)}. Open photograph ${i + 1} of ${shown.length}"><img src="${A}${p.src}-800.webp" width="${p.w}" height="${p.h}" alt="" loading="lazy" decoding="async"></button>`; }).join('');
     const used = [...new Set(shown.map(p => p.set))];
     sets.innerHTML = used.map(k => { const s = D.photoSets[k];
-      return `<li><b style="font-weight:500">${esc(s.title)}</b><span>${esc([s.place, s.date].filter(Boolean).join(', '))}</span><span>${esc(s.credit)}${s.link ? ` · <a class="link ext" href="${esc(s.link[1])}" target="_blank" rel="noopener" style="color:#fff">${esc(s.link[0])} <span class="r" aria-hidden="true">&nearr;</span></a>` : ''}</span></li>`; }).join('');
+      return `<li><b style="font-weight:500;font-variation-settings:'wght' 500">${esc(s.title)}</b><span>${esc([s.place, s.date].filter(Boolean).join(', '))}</span><span>${esc(s.credit)}${s.link ? ` · <a class="link ext" href="${esc(s.link[1])}" target="_blank" rel="noopener" style="color:#fff">${esc(s.link[0])} <span class="r" aria-hidden="true">&nearr;</span></a>` : ''}</span></li>`; }).join('');
     for (const el of wall.children) colour(el, el.querySelector('img'));
   }
   tabs.addEventListener('click', e => { const t = e.target.closest('[data-cat]'); if (t) { cat = t.dataset.cat; drawPhotos(); tabs.querySelector('[aria-selected="true"]').focus(); } });

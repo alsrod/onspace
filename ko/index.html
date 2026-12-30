@@ -111,6 +111,15 @@ ul{list-style:none}
 :root:has(.stage[data-focus="lang"]) .langs a{opacity:1}
 .stage[data-focus="lang"] .lead-in{filter:blur(8px);opacity:.45}
 footer{padding-bottom:76px}
+button.hint{appearance:none;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:14px 0 14px 14px;margin:-14px 0 -14px -14px;transition:opacity .9s var(--ease) .5s}
+#stage[data-focus="lang"] .hint{opacity:0!important;pointer-events:none;transition-delay:0s}
+.hint b{animation-name:drop,none}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media (max-width:760px){
+  button.hint{bottom:16px;gap:14px;font-size:17px;font-weight:500;font-variation-settings:"wght" 500;padding:14px 18px 14px 0;margin:-14px 0;animation:cue 2.4s var(--ease) infinite}
+  .hint b{width:2px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){button.hint{animation:none}}
 #stage[data-focus="tape"] .lead-in{filter:none;opacity:1}
 .lead-in{transform-origin:0 100%}
 html.arriving #stage .plate{scale:1.035;filter:blur(18px)}
@@ -632,7 +641,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
         <p>경험과 지식, 기술과 상상력이 모이는 곳.</p>
         <p>런던과 서울에서, 세계로.</p>
       </div></div>
-      <div class="hint t-label" id="hint" aria-hidden="true"><b></b>Scroll</div>
+      <button type="button" class="hint t-label" id="hint" aria-label="Scroll to the work"><b></b>Scroll</button>
     </section>
   </div>
 
@@ -875,6 +884,10 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   const langsEl = $('#langs'), dvPlate = $('#stage .plate'), dvLead = $('#stage .lead-in');
   const SOFT = 'cubic-bezier(.45,0,.55,1)';
   let diving = false;
+  $('#hint').addEventListener('click', () => {      /* pressing the cue plays the move into the first label */
+    const run = $('#stage').closest('.run');
+    scrollTo({ top: run.offsetTop + run.offsetHeight - innerHeight, behavior: reduce ? 'auto' : 'smooth' });
+  });
   /* choosing a language is a pull of focus: the chosen word swells out of focus, the picture melts into bokeh, then focus finds the tagline, overshoots a touch and settles */
   function fly(a) {
     const m = getComputedStyle(langsEl).transform, base = m === 'none' ? '' : m + ' ';

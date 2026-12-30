@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyung Jo Min — Director, Cinematographer &amp; Photographer</title>
+<meta name="description" content="Selected commercial, sports, documentary and photography work by London-based director and cinematographer Kyung Jo Min.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Kyung Jo Min — Director, Cinematographer &amp; Photographer">
+<meta property="og:description" content="Selected commercial, sports, documentary and photography work by London-based director and cinematographer Kyung Jo Min.">
+<meta property="og:image" content="https://www.onspace.uk/jo/assets/og.jpg">
+<meta property="og:url" content="https://www.onspace.uk/jo">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23000%27/%3E%3C/svg%3E">
+<link rel="preload" href="/jo/assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/jo/assets/p-tvc.webp" imagesrcset="/jo/assets/p-tvc-800.webp 800w, /jo/assets/p-tvc.webp 1600w" imagesizes="100vw">
+<style>
+/* Same design language as the onSpace Visions scroll page: black ground, black-and-white pictures that take colour under the pointer,
+   large type, asymmetric frames, focus by scroll. One accent, the Visions blue. Single theme by choice. */
+@font-face{font-family:"Outfit";src:url("/jo/assets/outfit.woff2") format("woff2");font-weight:400 600;font-display:swap}
+:root{color-scheme:dark;--black:#000;--white:#fff;--dark:#484848;--mid:#A8A9A9;--light:#CACCCC;--k:#0096C7;--line:rgba(255,255,255,.22);--pad:48px;--ease:cubic-bezier(.22,.7,.2,1);
+  --display:"Outfit","Paperlogy","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--black);color:var(--white);font-family:var(--display);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden;background:var(--black)}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+::selection{background:var(--white);color:var(--black)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.skip{position:fixed;left:-999px;top:0;background:var(--white);color:var(--black);padding:16px;z-index:90}
+.skip:focus{left:0}
+.t-display{font-size:64px;line-height:1.05;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.t-h1{font-size:40px;line-height:1.12;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--light)}
+
+.top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:28px var(--pad);z-index:60;transition:padding .4s var(--ease),background-color .4s var(--ease)}
+.top.solid{padding-block:14px;background:rgba(0,0,0,.86);box-shadow:0 1px 0 var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.brand{position:relative;display:block;padding:6px 0;font-weight:600;letter-spacing:.02em;text-transform:uppercase;opacity:0;transition:opacity .4s var(--ease)}
+.top.solid .brand{opacity:1}
+.brand::after,.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--k);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.brand:hover::after,.brand:focus-visible::after,.link:hover::after,.link:focus-visible::after{transform:scaleX(1)}
+.top nav ul{display:flex;gap:32px}
+.link{position:relative;display:inline-block;padding:8px 0}
+.link::after{bottom:4px}
+.link span{display:inline-block;transition:transform .35s var(--ease)}
+.link:hover span.r{transform:translateX(6px)}
+.link.ext:hover span.r{transform:translate(4px,-4px)}
+
+/* 1. first screen */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end}
+.hero .pic{position:absolute;inset:0;z-index:-2;background:#000;filter:blur(calc(var(--blur,22) * 1px));transition:filter 1.5s var(--ease)}
+.hero .pic img{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-50%)}
+.hero .pic>img,.shot .frame>img,.ph>img{filter:grayscale(1)}
+.hero.sharp .pic{--blur:0}
+.hero.away .pic{transition:none}
+.reel{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#000;opacity:0;transition:opacity 1.2s var(--ease);filter:blur(calc(var(--blur,0) * 1px))}
+.reel.on{opacity:1}
+.reel .amb{position:absolute;left:-10%;top:-10%;width:120%;height:120%;filter:blur(40px) brightness(.5) grayscale(1);transition:filter 1s var(--ease)}
+.hero.lit .reel .amb{filter:blur(40px) brightness(.5) grayscale(0);transition:filter 3s var(--ease) 1.5s}
+.reel video{position:absolute;opacity:0}
+.reel .cut{position:absolute}
+.reel .g{filter:grayscale(1)}
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+.col{position:absolute;inset:0;pointer-events:none;--r:0px;transition:--r .6s var(--ease);
+  -webkit-mask-image:radial-gradient(circle var(--r) at var(--mx,50%) var(--my,50%),#000 62%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--mx,50%) var(--my,50%),#000 62%,transparent 100%)}
+.hero.lit .col{--r:190vmax;transition:--r 8s linear(0,.1 6%,1)}
+.shot.lit .col,.ph.lit .col{--r:110vmax;transition:--r 6s linear(0,.12 7%,1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 28%,rgba(0,0,0,.25) 52%,rgba(0,0,0,.9) 100%)}
+.hero-in{width:100%;padding:0 var(--pad) 56px;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease) .5s,transform .9s var(--ease) .5s}
+.hero.sharp .hero-in{opacity:1;transform:none}
+.hero h1{font-size:clamp(52px,11.6vw,208px);line-height:.88;font-weight:600;letter-spacing:-.035em;text-transform:uppercase;margin-left:-.04em}
+.hero .who{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-top:28px}
+.hero .roles{font-size:22px;line-height:1.35}
+.hero .roles span{display:block;color:var(--light);font-size:16px;margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--black);padding:14px 22px;font-weight:500;box-shadow:inset 0 0 0 1px var(--white);transition:background-color .35s var(--ease),color .35s var(--ease)}
+.btn:hover,.btn:focus-visible{background:transparent;color:var(--white)}
+.btn span{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover span,.btn:focus-visible span{transform:translateX(6px)}
+.btn:active{transform:translateY(1px)}
+
+.focusable{filter:blur(calc(var(--b,0) * 1px));opacity:calc(1 - var(--b,0) * .055)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:20vh var(--pad) 9vh}
+.sec-head h2{font-size:clamp(40px,7.4vw,128px);line-height:.95;font-weight:600;letter-spacing:-.03em}
+.sec-head p{color:var(--light);max-width:30ch;text-align:right}
+
+/* 2. selected work */
+.flow{display:grid;gap:15vh}
+.shot{position:relative;display:block;width:100%}
+.shot .frame{display:block;position:relative;overflow:hidden;background:#111;aspect-ratio:var(--ar)}
+.shot .frame img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.08 - var(--in,0) * .08));will-change:transform}
+.shot.full{padding:0}
+.shot.left,.shot.right{width:58vw}
+.shot.left{margin-left:var(--pad)}
+.shot.right{margin-left:auto;margin-right:var(--pad)}
+.shot.tall{width:34vw}
+.shot .play{position:absolute;right:20px;bottom:18px;z-index:2;display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);transition:background-color .35s var(--ease),color .35s var(--ease)}
+.shot:hover .play,.shot:focus-visible .play{background:var(--white);color:var(--black)}
+.shot .play i{width:0;height:0;border-left:8px solid currentColor;border-block:5px solid transparent}
+.shot .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;padding:20px 0 0;align-items:baseline}
+.shot.full .meta{padding-inline:var(--pad)}
+.shot .n{font-size:13px;letter-spacing:.08em;color:var(--mid);font-variant-numeric:tabular-nums;padding-top:.9em}
+.shot .h3{display:block;font-size:clamp(28px,3.7vw,56px);line-height:1.04;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+.shot .role{grid-column:2;font-size:18px;margin-top:8px}
+.shot .cat{grid-column:2;color:var(--light);font-size:15px}
+.shot .h3 u{text-decoration:none;background:linear-gradient(var(--k),var(--k)) 0 100%/0 2px no-repeat;transition:background-size .5s var(--ease)}
+.shot:hover .h3 u,.shot:focus-visible .h3 u{background-size:100% 2px}
+.rows{margin:15vh var(--pad) 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:72px 1.3fr 1fr auto;gap:8px 32px;align-items:baseline;width:100%;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
+.row:hover,.row:focus-visible{padding-inline:14px}
+.row .n{font-size:13px;letter-spacing:.08em;color:var(--mid)}
+.row .h3{font-size:clamp(22px,2.4vw,34px);line-height:1.12;font-weight:600;letter-spacing:-.015em}
+.row .role{font-size:17px}
+.row .cat{color:var(--light);font-size:15px}
+.note{display:none;font-family:"Paperlogy","Noto Sans KR",system-ui,sans-serif;font-size:13px;line-height:1.5;color:#000;background:#E6C76A;padding:6px 10px;margin-top:12px;max-width:62ch;grid-column:1/-1;justify-self:start}
+.review .note{display:block}
+
+/* 3. photography */
+.tabs{display:flex;flex-wrap:wrap;gap:8px 28px;padding:0 var(--pad) 36px}
+.tab{position:relative;padding:8px 0;font-size:18px;color:var(--mid);transition:color .3s var(--ease)}
+.tab[aria-selected="true"]{color:var(--white)}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--k);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.tab sup{font-size:11px;margin-left:5px;color:var(--mid);font-variant-numeric:tabular-nums}
+.wall{columns:3;column-gap:14px;padding:0 var(--pad)}
+.ph{position:relative;display:block;width:100%;margin-bottom:14px;break-inside:avoid;overflow:hidden;background:#111;aspect-ratio:var(--ar)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph:nth-child(5n+2){margin-top:5vh}
+.sets{padding:40px var(--pad) 0;display:grid;gap:0;max-width:1100px}
+.sets li{display:grid;grid-template-columns:1.2fr 1fr auto;gap:6px 28px;padding:16px 0;border-top:1px solid var(--line);font-size:15px;align-items:baseline}
+.sets li span{color:var(--light)}
+
+/* 4. about */
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:8vw;padding:0 var(--pad);align-items:start}
+.about .lead{font-size:clamp(24px,2.7vw,40px);line-height:1.22;letter-spacing:-.015em;max-width:24em;text-wrap:pretty}
+.about .lead+p,.about .bio p+p{margin-top:1.2em}
+.about .bio p{font-size:18px;max-width:62ch;color:var(--light)}
+.about .bio p.lead{color:var(--white);font-size:clamp(24px,2.7vw,40px);max-width:24em}
+.facts{display:grid;gap:0;font-size:15px}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.facts dt{color:var(--mid)}
+details{border-top:1px solid var(--line);font-size:15px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;padding:14px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mid)}
+details[open] summary::after{content:"–"}
+details ul{padding:0 0 18px;color:var(--light);display:grid;gap:4px}
+
+/* 5. contact */
+.close{margin-top:22vh;padding:9vh var(--pad) 14vh;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px 8vw;align-items:end}
+.close h2{font-size:clamp(52px,10vw,176px);line-height:.9;font-weight:600;letter-spacing:-.035em}
+.close .who{margin-top:28px;font-size:20px}
+.close .who span{display:block;color:var(--light);font-size:16px}
+.ways{display:grid;font-size:20px}
+.ways li{border-top:1px solid var(--line)}
+.ways li:last-child{border-bottom:1px solid var(--line)}
+.ways a,.ways .wait{display:flex;justify-content:space-between;gap:16px;padding:16px 0;position:relative}
+.ways a span{transition:transform .35s var(--ease)}
+.ways a:hover span{transform:translate(4px,-4px)}
+.ways a:hover{color:var(--k)}
+.ways .wait{color:var(--mid)}
+.ways .pend{display:none}
+.review .ways .pend{display:block}
+footer{display:flex;justify-content:space-between;gap:16px;padding:24px var(--pad);border-top:1px solid var(--line);font-size:14px;color:var(--light)}
+footer a{display:inline-flex;align-items:center;gap:12px}
+footer img{height:18px;width:auto;opacity:.85}
+
+/* work detail and lightbox */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#000;color:var(--white);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000}
+dialog[open]{animation:rise .45s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.x{position:fixed;right:var(--pad);top:22px;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15px}
+.x b{font-weight:400;font-size:22px;line-height:1}
+.x:hover{color:var(--k)}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:40px 56px;padding:92px var(--pad) 72px;min-height:100%;align-items:start}
+.case.tall{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.stage{position:sticky;top:92px}
+.stage video,.stage img{width:100%;max-height:calc(100vh - 190px);background:#0b0b0b;object-fit:contain}
+.stage .still{position:relative}
+.stage .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:14px;font-size:15px;color:var(--light)}
+.stage .cap b{font-weight:500;color:var(--white)}
+.empty{aspect-ratio:16/9;display:grid;place-items:center;border:1px solid var(--line);color:var(--mid);padding:24px;text-align:center}
+.info h2{font-size:clamp(30px,3.4vw,52px);line-height:1.02;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+.info dl{margin-top:28px;font-size:15px}
+.info dl div{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.info dt{color:var(--mid)}
+.info dd.role{font-weight:500;color:var(--white)}
+.info .txt{margin-top:26px;font-size:17px;line-height:1.55;max-width:60ch}
+.info h3{margin-top:30px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);font-weight:400}
+.info .cr{margin-top:8px;font-size:15px;display:grid;gap:6px}
+.info .cr span{color:var(--light)}
+.info .out{margin-top:26px;display:grid;gap:4px;justify-items:start}
+.info .out a{color:var(--white)}
+.pager{display:flex;justify-content:space-between;gap:24px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+
+.lb{display:grid;grid-template-rows:1fr auto;height:100%;touch-action:pan-y}
+.lb .pic{position:relative;min-height:0;display:grid;place-items:center;padding:72px var(--pad) 12px}
+.lb .pic img{max-width:100%;max-height:calc(100vh - 190px);max-height:calc(100svh - 190px);width:auto;height:auto;object-fit:contain}
+.lb .bar{display:grid;grid-template-columns:1fr auto;gap:8px 32px;align-items:end;padding:10px var(--pad) 26px;font-size:15px}
+.lb .bar b{display:block;font-weight:500;font-size:17px}
+.lb .bar span{color:var(--light)}
+.lb .nav{display:flex;align-items:center;gap:22px;font-variant-numeric:tabular-nums;color:var(--light)}
+.lb .nav button{padding:10px 4px;font-size:22px;color:var(--white)}
+.lb .nav button:hover{color:var(--k)}
+.lb .zone{position:absolute;top:72px;bottom:0;width:32%;cursor:w-resize}
+.lb .zone.next{right:0;cursor:e-resize}
+.lb .zone.prev{left:0}
+
+.rv{position:fixed;right:16px;bottom:16px;z-index:70;font-family:"Paperlogy","Noto Sans KR",system-ui,sans-serif;font-size:13px;padding:9px 13px;background:#E6C76A;color:#000}
+.rv[aria-pressed="false"]{background:rgba(0,0,0,.7);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+
+@media (max-width:900px){
+  .case,.case.tall{grid-template-columns:1fr;padding-top:76px}
+  .stage{position:static}
+  .about,.close{grid-template-columns:1fr}
+  .wall{columns:2}
+}
+@media (max-width:760px){
+  :root{--pad:20px}
+  .top{padding:16px var(--pad)}
+  .top nav ul{gap:16px;font-size:14px;white-space:nowrap}
+  .top .opt{display:none}
+  .hero-in{padding-bottom:40px}
+  .hero .roles{font-size:18px}
+  .hero .roles span{font-size:15px}
+  .hero .who{margin-top:18px;gap:18px}
+  .acts{gap:6px 20px}
+  .btn{padding:12px 18px}
+  .t-display{font-size:40px}
+  .sec-head{padding:15vh var(--pad) 6vh;display:block}
+  .sec-head p{text-align:left;margin-top:14px}
+  .flow{gap:10vh}
+  .shot.left,.shot.right{width:auto;margin:0 var(--pad)}
+  .shot.tall{width:72vw}
+  .shot .meta{gap:2px 14px}
+  .shot .role{font-size:16px}
+  .rows{margin-top:10vh}
+  .row{grid-template-columns:44px 1fr;padding:22px 0}
+  .row .role,.row .cat{grid-column:2}
+  .wall{column-gap:8px}
+  .ph{margin-bottom:8px}
+  .ph:nth-child(5n+2){margin-top:0}
+  .sets li{grid-template-columns:1fr}
+  .close{margin-top:15vh}
+  .x{top:14px}
+  .lb .pic{padding:60px 0 8px}
+  .lb .pic img{max-height:calc(100svh - 230px)}
+  .lb .bar{grid-template-columns:1fr}
+  .lb .zone{display:none}
+  footer{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+  .focusable{filter:none;opacity:1}
+  .hero .pic{filter:none}
+  .hero-in{opacity:1;transform:none}
+  .shot .frame img{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to selected work</a>
+<header class="top" id="top">
+  <a class="brand" href="#hero">Kyung Jo Min</a>
+  <nav aria-label="Sections"><ul>
+    <li><a class="link" href="#work">Work</a></li>
+    <li><a class="link" href="#photography">Photography</a></li>
+    <li class="opt"><a class="link" href="#about">About</a></li>
+    <li><a class="link" href="#contact">Contact</a></li>
+  </ul></nav>
+</header>
+
+<main id="content">
+  <section class="hero" id="hero" aria-label="Kyung Jo Min">
+    <div class="pic" aria-hidden="true"><img src="/jo/assets/p-tvc-800.webp" srcset="/jo/assets/p-tvc-800.webp 800w, /jo/assets/p-tvc.webp 1600w" sizes="100vw" width="1600" height="670" alt="" fetchpriority="high"></div>
+    <div class="reel" aria-hidden="true" data-clips='[{"src":"h1.mp4","w":1280,"h":536},{"src":"h2.mp4","w":1280,"h":536},{"src":"h3.mp4","w":864,"h":1080},{"src":"h5.mp4","w":1280,"h":536},{"src":"h4.mp4","w":1280,"h":720},{"src":"h6.mp4","w":1280,"h":684}]'>
+      <canvas width="64" height="36"></canvas>
+      <video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video>
+    </div>
+    <div class="hero-in">
+      <h1>Kyung Jo Min</h1>
+      <div class="who">
+        <p class="roles">Director · Cinematographer · Photographer<span>London, UK<i id="viewLabel" style="font-style:normal"></i></span></p>
+        <div class="acts">
+          <a class="btn" id="reelBtn" href="https://youtube.com/playlist?list=PLzCYVTiv1wF4hMPZVNRIDEE5q3BUYDDr-" target="_blank" rel="noopener">Watch Showreel <span aria-hidden="true">&rarr;</span></a>
+          <a class="link" href="#work">Selected Work</a>
+          <a class="link" href="#photography">Photography</a>
+          <a class="link" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="workH">
+    <div class="sec-head focusable"><h2 id="workH">Selected Work</h2><p>Open a project to watch the film in its original colour, with my role on it.</p></div>
+    <div class="flow" id="flow"></div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section id="photography" aria-labelledby="photoH">
+    <div class="sec-head focusable"><h2 id="photoH">Photography</h2><p>Photographs I took myself. Nothing here is a frame from a film.</p></div>
+    <div class="tabs" role="tablist" aria-label="Photography categories" id="tabs"></div>
+    <div class="wall" id="wall"></div>
+    <ul class="sets" id="sets"></ul>
+  </section>
+
+  <section id="about" aria-labelledby="aboutH">
+    <div class="sec-head focusable"><h2 id="aboutH">About</h2></div>
+    <div class="about">
+      <div class="bio">
+        <p class="lead">I am a London-based director, cinematographer and photographer working across commercial, sport, broadcast and branded content.</p>
+        <p>I shoot and edit my own work. My experience runs from solo and small-crew location shoots to television commercials made with full camera and grip crews, for clients and broadcasters in the UK, Europe and South Korea.</p>
+        <p>I am also the founder of onSpace Collective, a creative project group based in London and Seoul.</p>
+      </div>
+      <div>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>London, UK</dd></div>
+          <div><dt>Languages</dt><dd>English, Korean</dd></div>
+          <div><dt>Work</dt><dd>Directing, cinematography, camera operating, photography, editing</dd></div>
+        </dl>
+        <details>
+          <summary>Cameras and software</summary>
+          <ul>
+            <li>Sony FX3, FX6, FS7, FX9</li>
+            <li>Adobe Premiere Pro, DaVinci Resolve, Photoshop</li>
+            <li>Location lighting and sound</li>
+            <li>Multi-camera production</li>
+            <li>AI-assisted production</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="contact" aria-labelledby="contactH">
+    <div>
+      <h2 id="contactH">Get in touch</h2>
+      <p class="who">Kyung Jo Min<span>London, UK</span></p>
+    </div>
+    <ul class="ways">
+      <li><a href="https://www.linkedin.com/in/kyungjomin/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+      <li><a href="https://www.onspace.uk/" target="_blank" rel="noopener">onSpace Collective <span aria-hidden="true">&nearr;</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <span>&copy; Kyung Jo Min. Films and photographs remain the property of their owners.</span>
+  <a href="https://www.onspace.uk/" target="_blank" rel="noopener" aria-label="onSpace Collective"><img src="/jo/assets/logo.png" alt="onSpace Collective" loading="lazy"></a>
+</footer>
+
+<dialog id="caseDlg" aria-labelledby="caseT"><button class="x" data-close>Close <b aria-hidden="true">&times;</b></button><div id="caseBody"></div></dialog>
+<dialog id="lbDlg" aria-label="Photograph"><button class="x" data-close>Close <b aria-hidden="true">&times;</b></button>
+  <div class="lb" id="lb">
+    <div class="pic"><img id="lbImg" alt=""><button class="zone prev" aria-label="Previous photograph" tabindex="-1"></button><button class="zone next" aria-label="Next photograph" tabindex="-1"></button></div>
+    <div class="bar"><p id="lbCap"></p><div class="nav"><button id="lbPrev" aria-label="Previous photograph">&larr;</button><span id="lbN"></span><button id="lbNext" aria-label="Next photograph">&rarr;</button></div></div>
+  </div>
+</dialog>
+
+<script src="/jo/assets/data.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const D = window.JO, A = '/jo/assets/';
+
+  /* which page is this? /jo shows everything; /jo/sport or #sport shows the same list, filtered */
+  const seg = (location.pathname.replace(/\/+$/, '').split('/').pop() || '').toLowerCase();
+  const viewKey = D.views[location.hash.slice(1)] ? location.hash.slice(1) : D.views[seg] ? seg : '';
+  const view = D.views[viewKey];
+  let projects = D.projects.filter(p => p.featured && p.publicationStatus !== 'hidden').sort((a, b) => a.displayOrder - b.displayOrder);
+  if (view && view.tags.length) projects = projects.filter(p => p.tags.some(t => view.tags.includes(t)));
+  if (view) $('#viewLabel').textContent = ' · ' + view.label;
+
+  /* selected work */
+  const shapes = ['full', 'right', 'left', 'right', 'left', 'right'];
+  const withPic = projects.filter(p => p.thumbnail), textOnly = projects.filter(p => !p.thumbnail);
+  const num = p => String(projects.indexOf(p) + 1).padStart(2, '0');
+  const line = p => [p.category, p.location, p.year].filter(Boolean).join(' · ');
+  $('#flow').innerHTML = withPic.map((p, i) => {
+    const tall = p.ratio[1] > p.ratio[0], shape = tall ? shapes[i % 6] === 'full' ? 'right' : shapes[i % 6] : shapes[i % 6];
+    const sizes = shape === 'full' ? '100vw' : tall ? '(max-width:760px) 72vw, 34vw' : '(max-width:760px) 92vw, 58vw';
+    return `<button class="shot focusable ${shape}${tall ? ' tall' : ''}" data-id="${p.id}" style="--ar:${p.ratio[0]}/${p.ratio[1]}" aria-label="${esc(p.title)}. ${esc(p.roles)}. Open project">
+      <span class="frame"><img src="${A}${p.thumbnail}-800.webp" srcset="${A}${p.thumbnail}-800.webp 800w, ${A}${p.thumbnail}.webp 1600w" sizes="${sizes}" width="${p.ratio[0]}" height="${p.ratio[1]}" alt="" loading="lazy" decoding="async">
+      <span class="play">${p.film ? '<i></i>Watch film' : 'Open project'}</span></span>
+      <span class="meta"><span class="n">${num(p)}</span><span class="h3"><u>${esc(p.title)}</u></span><span class="role">${esc(p.roles)}</span><span class="cat">${esc(line(p))}</span></span>
+    </button>`;
+  }).join('');
+  $('#rows').innerHTML = textOnly.map(p => `<button class="row focusable" data-id="${p.id}" aria-label="${esc(p.title)}. ${esc(p.roles)}. Open project">
+      <span class="n">${num(p)}</span><span class="h3">${esc(p.title)}</span><span class="role">${esc(p.roles)}</span><span class="cat">${esc([p.category, p.year].filter(Boolean).join(' · '))}</span>
+    </button>`).join('');
+  if (!textOnly.length) $('#rows').remove();
+
+  /* project detail: film in its original colour, role beside it */
+  const caseDlg = $('#caseDlg'), caseBody = $('#caseBody');
+  let lastFocus = null;
+  function openCase(id, push = true) {
+    const p = projects.find(x => x.id === id); if (!p) return;
+    const i = projects.indexOf(p), prev = projects[(i - 1 + projects.length) % projects.length], next = projects[(i + 1) % projects.length];
+    const tall = p.ratio[1] > p.ratio[0];
+    const media = p.film
+      ? `<video controls playsinline preload="none" poster="${A}${p.thumbnail}.webp" src="${A}${p.film}" style="aspect-ratio:${p.filmRatio[0]}/${p.filmRatio[1]}" aria-label="${esc(p.title)}, film"></video>`
+      : p.thumbnail ? `<div class="still"><img src="${A}${p.thumbnail}.webp" width="${p.ratio[0]}" height="${p.ratio[1]}" alt="Film still from ${esc(p.title)}"></div>`
+      : `<div class="empty"><p>Film and stills to follow.</p></div>`;
+    const still = !p.film && p.thumbnail ? '<span>Film still</span>' : '';
+    const rows = [['Client', p.client], ['Year', p.year], ['Category', p.category], ['Location', p.location]].filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+    caseBody.innerHTML = `<article class="case${tall ? ' tall' : ''}">
+      <div class="stage">${media}<p class="cap"><b>${esc(p.roles)}</b>${still}</p></div>
+      <div class="info">
+        <p class="eyebrow">${num(p)} / ${String(projects.length).padStart(2, '0')}</p>
+        <h2 id="caseT">${esc(p.title)}</h2>
+        <dl>${rows}<div><dt>Role</dt><dd class="role">${esc(p.roles)}</dd></div><div><dt>My part</dt><dd>${esc(p.personalContribution)}</dd></div></dl>
+        <p class="txt">${esc(p.description)}</p>
+        <h3>Selected credits</h3>
+        <p class="cr">${p.credits.map(c => `<span>${esc(c[0])}</span>${esc(c[1])}`).join('')}</p>
+        ${p.links.length ? `<p class="out">${p.links.map(l => `<a class="link ext" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} <span class="r" aria-hidden="true">&nearr;</span></a>`).join('')}</p>` : ''}
+        
+        <p class="pager"><button class="link" data-go="${prev.id}"><span aria-hidden="true">&larr;</span> ${esc(prev.title)}</button><button class="link" data-go="${next.id}" style="text-align:right">${esc(next.title)} <span aria-hidden="true">&rarr;</span></button></p>
+      </div></article>`;
+    if (!caseDlg.open) { lastFocus = document.activeElement; caseDlg.showModal(); document.body.classList.add('lock'); }
+    caseDlg.scrollTop = 0;
+    if (push) try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+  function closed(dlg) {
+    document.body.classList.remove('lock');
+    for (const v of dlg.querySelectorAll('video')) v.pause();
+    if (dlg === caseDlg) { caseBody.innerHTML = ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  for (const dlg of [caseDlg, $('#lbDlg')]) {
+    dlg.addEventListener('close', () => closed(dlg));
+    dlg.addEventListener('click', e => { if (e.target.closest('[data-close]')) dlg.close(); });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-id]'); if (b) return openCase(b.dataset.id);
+    const g = e.target.closest('[data-go]'); if (g) openCase(g.dataset.go);
+  });
+
+  /* photography */
+  const cats = D.photoCategories.filter(c => D.photos.some(p => p.cat === c[0]));
+  let cat = cats[0] && cats[0][0], shown = [], at = 0;
+  const wall = $('#wall'), tabs = $('#tabs'), sets = $('#sets');
+  function drawPhotos() {
+    shown = D.photos.filter(p => p.cat === cat);
+    tabs.innerHTML = cats.map(c => `<button class="tab" role="tab" aria-selected="${c[0] === cat}" data-cat="${c[0]}">${c[1]}<sup>${D.photos.filter(p => p.cat === c[0]).length}</sup></button>`).join('');
+    wall.innerHTML = shown.map((p, i) => { const s = D.photoSets[p.set];
+      return `<button class="ph" data-ph="${i}" style="--ar:${p.w}/${p.h}" aria-label="${esc((p.still ? 'Film still. ' : '') + s.title)}. Open photograph ${i + 1} of ${shown.length}"><img src="${A}${p.src}-800.webp" width="${p.w}" height="${p.h}" alt="" loading="lazy" decoding="async"></button>`; }).join('');
+    const used = [...new Set(shown.map(p => p.set))];
+    sets.innerHTML = used.map(k => { const s = D.photoSets[k];
+      return `<li><b style="font-weight:500">${esc(s.title)}</b><span>${esc([s.place, s.date].filter(Boolean).join(', '))}</span><span>${esc(s.credit)}${s.link ? ` · <a class="link ext" href="${esc(s.link[1])}" target="_blank" rel="noopener" style="color:#fff">${esc(s.link[0])} <span class="r" aria-hidden="true">&nearr;</span></a>` : ''}</span></li>`; }).join('');
+    for (const el of wall.children) colour(el, el.querySelector('img'));
+  }
+  tabs.addEventListener('click', e => { const t = e.target.closest('[data-cat]'); if (t) { cat = t.dataset.cat; drawPhotos(); tabs.querySelector('[aria-selected="true"]').focus(); } });
+  const lbDlg = $('#lbDlg'), lbImg = $('#lbImg');
+  function showPhoto(i) {
+    at = (i + shown.length) % shown.length; const p = shown[at], s = D.photoSets[p.set];
+    lbImg.src = A + p.src + '.webp'; lbImg.width = p.w; lbImg.height = p.h; lbImg.alt = (p.still ? 'Film still, ' : 'Photograph, ') + s.title;
+    $('#lbCap').innerHTML = `<b>${esc(s.title)}</b><span>${esc([p.still ? 'Film still' : '', s.place, s.date, s.credit].filter(Boolean).join(' · '))}</span>`;
+    $('#lbN').textContent = (at + 1) + ' / ' + shown.length;
+    const n = shown[(at + 1) % shown.length]; new Image().src = A + n.src + '.webp';
+  }
+  wall.addEventListener('click', e => { const b = e.target.closest('[data-ph]'); if (!b) return; lastFocus = b; showPhoto(+b.dataset.ph); lbDlg.showModal(); document.body.classList.add('lock'); });
+  $('#lbPrev').onclick = lbDlg.querySelector('.zone.prev').onclick = () => showPhoto(at - 1);
+  $('#lbNext').onclick = lbDlg.querySelector('.zone.next').onclick = () => showPhoto(at + 1);
+  lbDlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showPhoto(at - 1); if (e.key === 'ArrowRight') showPhoto(at + 1); });
+  let sx = null;
+  lbDlg.addEventListener('pointerdown', e => { sx = e.clientX; });
+  lbDlg.addEventListener('pointerup', e => { if (sx === null || e.pointerType === 'mouse') return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 44) showPhoto(at + (dx < 0 ? 1 : -1)); });
+
+  /* black and white at rest; colour starts under the pointer and spreads while it stays */
+  function colour(el, im) {
+    const col = document.createElement('span'), cp = im.cloneNode(); col.className = 'col'; col.setAttribute('aria-hidden', 'true'); cp.removeAttribute('loading'); cp.loading = 'lazy'; col.append(cp); im.after(col); lightUp(el);
+  }
+  function lightUp(el) {
+    const set = e => { for (const c of el.querySelectorAll('.col')) { const b = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - b.left) + 'px'); c.style.setProperty('--my', (e.clientY - b.top) + 'px'); } };
+    el.addEventListener('pointermove', e => { set(e); if (e.pointerType === 'mouse') el.classList.add('lit'); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') el.classList.remove('lit'); });
+    el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { set(e); el.classList.add('lit'); } });
+    el.addEventListener('focus', () => el.classList.add('lit')); el.addEventListener('blur', () => el.classList.remove('lit'));
+  }
+
+  const top = $('#top'), hero = $('#hero'), pic = hero.querySelector('.pic'), heroImg = pic.querySelector('img'), reel = hero.querySelector('.reel');
+  colour(hero, heroImg);
+  const shots = $$('.shot'); for (const s of shots) colour(s, s.querySelector('img'));
+  drawPhotos();
+  const items = $$('.focusable');
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const vh = innerHeight, y = scrollY;
+    top.classList.toggle('solid', y > vh * .7);
+    if (reduce) return;
+    const away = clamp(y / (vh * .9));
+    hero.classList.toggle('away', y > 4);
+    for (const m of [pic, reel]) { if (y > 4) m.style.setProperty('--blur', (away * 18).toFixed(2)); else m.style.removeProperty('--blur'); }
+    for (const el of items) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) continue;
+      const c = (r.top + r.height / 2 - vh / 2) / vh;
+      const reach = Math.max(.36, r.height / vh * .5);
+      el.style.setProperty('--b', (clamp((Math.abs(c) - reach) / .3) * 8).toFixed(2));
+    }
+    for (const el of shots) { const r = el.getBoundingClientRect(); el.style.setProperty('--in', clamp((vh - r.top) / (vh * .9)).toFixed(3)); }
+  }
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+
+  /* first screen: short silent cuts, each whole and in its own shape. The showreel itself is not loaded here. */
+  const saver = navigator.connection && navigator.connection.saveData;
+  if (!reduce && !saver) {
+    const clips = JSON.parse(reel.dataset.clips), amb = reel.querySelector('canvas'), ax = amb.getContext('2d'), vs = [...reel.querySelectorAll('video')];
+    const mk = () => { const c = document.createElement('canvas'); c.className = 'cut'; return c; };
+    const g = mk(), k = mk(), col = document.createElement('div'), gx = g.getContext('2d'), kx = k.getContext('2d');
+    amb.className = 'amb'; g.classList.add('g'); col.className = 'col'; col.append(k); reel.append(g, col);
+    let cur = 0, n = 0, live = true, shown = null, waiting = null;
+    const place = () => {
+      const c = shown && shown.clip; if (!c) return;
+      const W = hero.clientWidth, H = hero.clientHeight;
+      const s = Math.min(Math.max(W / c.w, H / c.h), Math.min(W / c.w, H / c.h) * 1.08), w = c.w * s, h = c.h * s;
+      for (const el of [g, k]) { el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.left = (W - w) / 2 + 'px'; el.style.top = (H - h) * (W < H ? .3 : .42) + 'px'; }
+    };
+    const paint = v => {
+      if (v !== shown) { shown = v; g.width = k.width = v.clip.w; g.height = k.height = v.clip.h; place(); }
+      gx.drawImage(v, 0, 0, g.width, g.height); kx.drawImage(v, 0, 0, k.width, k.height);
+      reel.classList.add('on');
+    };
+    const load = (v, i) => { v.clip = clips[i % clips.length]; v.src = A + v.clip.src; v.load(); };
+    const onFrame = v => {
+      if (v === waiting && v.currentTime > 0) { const old = vs[cur]; cur = vs.indexOf(v); waiting = null; n++; load(old, n + 1); }
+      if (v === vs[cur] && v.readyState > 1 && !v.seeking) paint(v);
+    };
+    vs.forEach(v => {
+      v.style.width = '4px'; v.style.height = '4px';
+      if (v.requestVideoFrameCallback) { const loop = () => { onFrame(v); v.requestVideoFrameCallback(loop); }; v.requestVideoFrameCallback(loop); }
+      else { let last = -1; const loop = () => { if (v.currentTime !== last) { last = v.currentTime; onFrame(v); } requestAnimationFrame(loop); }; loop(); }
+      v.addEventListener('ended', () => { if (v !== vs[cur] || waiting) return; waiting = vs[1 - cur]; waiting.play().catch(() => {}); });
+    });
+    load(vs[0], 0); load(vs[1], 1);
+    vs[0].play().catch(() => {});
+    setInterval(() => { if (live && shown) ax.drawImage(g, 0, 0, amb.width, amb.height); }, 120);
+    addEventListener('resize', place);
+    new IntersectionObserver(([e]) => { live = e.isIntersecting; const v = waiting || vs[cur]; live ? v.play().catch(() => {}) : v.pause(); }).observe(hero);
+  }
+  const go = () => requestAnimationFrame(() => { hero.classList.add('sharp'); frame(); });
+  if (heroImg.complete) go(); else { heroImg.addEventListener('load', go); setTimeout(go, 1500); }
+
+  /* a link straight to one project, e.g. /jo#nexon-icons-match, opens it; so does refresh */
+  const fromHash = () => { const h = location.hash.slice(1); if (projects.some(p => p.id === h)) openCase(h, false); };
+  addEventListener('hashchange', fromHash); fromHash();
+
+})();
+</script>
+</body>
+</html>

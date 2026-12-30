@@ -1,58 +1,1006 @@
 <!DOCTYPE html>
-<html lang="ko">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
-    <script>
-  (function(d) {
-    var config = {
-      kitId: 'apf2qwt',
-      scriptTimeout: 3000,
-      async: true
-    },
-    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
-  })(document);
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>onSpace Collective</title>
+<meta name="description" content="onSpace Collective is a Creative Project Group working across borders. London. Seoul. Everywhere in between.">
+<link rel="canonical" href="https://www.onspace.uk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="onSpace Collective">
+<meta property="og:title" content="onSpace Collective">
+<meta property="og:description" content="A Creative Project Group working across borders. London. Seoul. Everywhere in between.">
+<meta property="og:url" content="https://www.onspace.uk/">
+<meta property="og:image" content="https://www.onspace.uk/assets/site/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23000%27/%3E%3C/svg%3E">
+<link rel="preload" href="assets/site/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Fractul is served by the existing Adobe Fonts web project (kit apf2qwt, the one www.onspace.uk already uses).
+   It is asked for on onspace.uk, its Vercel previews and a local preview; anywhere else the page goes straight to Outfit, with no request and no wait. */
+(function (d) {
+  var h = location.hostname;
+  if (!(/(^|\.)onspace\.uk$/.test(h) || /\.vercel\.app$/.test(h) || h === "localhost")) return;
+  var s = d.createElement("script"); s.src = "https://use.typekit.net/apf2qwt.js"; s.async = true;
+  s.onload = function () { try { Typekit.load({ async: true }); } catch (e) {} };
+  d.head.appendChild(s);
+})(document);
 </script>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@font-face{font-family:"Outfit";src:url("assets/site/outfit.woff2") format("woff2");font-weight:400 600;font-display:swap}
+@property --fr{syntax:"<length>";inherits:true;initial-value:0px}
+:root{
+  --black:#000;--white:#fff;--ground:#373737;--dark:#484848;--mid:#A8A9A9;--light:#CACCCC;
+  --cyan:#0096C7;--violet:#A259FF;--yellow:#E6A100;
+  --pad:48px;--ease:cubic-bezier(.22,.7,.2,1);
+  --fx:50%;--fy:50%;--fr:0px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* Fractul first, Outfit when Fractul cannot load. The Adobe kit registers Fractul as one variable face, so the weight is set on its
+   "wght" axis next to every font-weight, and synthetic bold is switched off so the two never add up. */
+html{background:var(--black);color:var(--white);font-family:"fractul-variable","Outfit","Paperlogy","Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  font-synthesis-weight:none;font-variation-settings:"wght" 400}
+b,strong{font-weight:600;font-variation-settings:"wght" 600}
+body{min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+ul{list-style:none}
+::selection{background:var(--white);color:var(--black)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.skip{position:fixed;left:-999px;top:0;background:var(--white);color:var(--black);padding:16px;z-index:90}
+.skip:focus{left:0}
+
+/* type scale from the brand tokens */
+.t-display{font-size:64px;line-height:1.05;font-weight:600;font-variation-settings:"wght" 600;letter-spacing:-.02em}
+.t-h1{font-size:40px;line-height:1.15;font-weight:600;font-variation-settings:"wght" 600;letter-spacing:-.015em}
+.t-h2{font-size:28px;line-height:1.25;font-weight:600;font-variation-settings:"wght" 600;letter-spacing:-.01em}
+.t-label{font-size:12px;line-height:1.4;font-weight:500;font-variation-settings:"wght" 500;letter-spacing:.02em;text-transform:uppercase}
+.muted{color:var(--light)}
+.light .muted{color:var(--dark)}
+
+/* placeholder marker: wording or content that is not confirmed yet */
+.temp{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 6px;border:1px solid currentColor;font-size:12px;line-height:1.4;font-weight:500;font-variation-settings:"wght" 500;letter-spacing:0;text-transform:none;opacity:.7;white-space:nowrap}
+
+/* ---------- header ---------- */
+.top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:28px var(--pad);z-index:60;color:#fff;pointer-events:none;
+  transition:padding .4s var(--ease),background-color .4s var(--ease),color .3s var(--ease)}
+.top.solid{padding-block:12px;background:rgba(0,0,0,.86);box-shadow:0 1px 0 rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.top.over-light{color:#000}
+.top.over-light .brand img{filter:invert(1)}
+.top.over-light.solid{background:rgba(255,255,255,.92);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.top.sheet-open{color:#fff;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.top.sheet-open .brand img{filter:none}
+.top > *{pointer-events:auto}
+.brand{position:relative;display:block}
+.brand img{height:40px;width:auto;transition:height .4s var(--ease)}
+.top.solid .brand img{height:32px}
+.brand::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.brand:hover::after,.brand:focus-visible::after{transform:scaleX(1)}
+.brand:hover img{animation:pull .6s var(--ease)}
+@keyframes pull{from{opacity:.35}to{opacity:1}}
+.top nav ul{display:flex;gap:32px}
+.link{position:relative;display:inline-block;padding:8px 0}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.link:hover::after,.link:focus-visible::after,.link[aria-current="page"]::after,a:hover > .link::after,a:focus-visible > .link::after{transform:scaleX(1)}
+.menu-btn{display:none;background:none;border:0;padding:8px 0;font-size:14px}
+/* the three label names in the menu take their label colour under the pointer, on keyboard focus, and while that label is on screen */
+[data-nav="visions"],.sheet a[href="#visions"]{--k:var(--cyan)}[data-nav="encounters"],.sheet a[href="#encounters"]{--k:var(--violet)}[data-nav="insights"],.sheet a[href="#insights"]{--k:var(--yellow)}
+.top nav .link,.sheet a{transition:color .3s var(--ease)}
+.top nav .link[data-nav="visions"]:is(:hover,:focus-visible,[aria-current="page"]),.top nav .link[data-nav="encounters"]:is(:hover,:focus-visible,[aria-current="page"]),.top nav .link[data-nav="insights"]:is(:hover,:focus-visible,[aria-current="page"]),.sheet a:is([href="#visions"],[href="#encounters"],[href="#insights"]):is(:hover,:focus-visible,:active){color:var(--k)}
+.sheet{position:fixed;inset:0;background:var(--black);z-index:55;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 48px;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
+.sheet.open{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
+.sheet a{display:block;font-size:40px;line-height:1.15;font-weight:600;font-variation-settings:"wght" 600;padding:8px 0}
+
+/* ---------- views and the focus pull between them ---------- */
+main{transition:filter .32s var(--ease),opacity .32s var(--ease)}
+main.pull{filter:blur(14px);opacity:0}
+.view{display:none}
+.view.on{display:block}
+.light{background:var(--white);color:var(--black)}
+.wrap{padding:0 var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--black);padding:16px 24px;font-weight:500;font-variation-settings:"wght" 500;border:0;cursor:pointer;
+  box-shadow:inset 0 0 0 1px var(--white);transition:background-color .35s var(--ease),color .35s var(--ease)}
+.btn:hover,.btn:focus-visible{background:rgba(0,0,0,.35);color:var(--white)}
+.light .btn{background:var(--black);color:var(--white);box-shadow:inset 0 0 0 1px var(--black)}
+.light .btn:hover,.light .btn:focus-visible{background:var(--white);color:var(--black)}
+.btn span{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover span,.btn:focus-visible span{transform:translateX(8px)}
+.case-next .btn:hover span,.case-next .btn:focus-visible span{transform:translateX(-8px)}
+.btn:active{transform:translateY(1px)}
+
+/* ---------- HOME 1: first screen ---------- */
+.run{height:400vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--black);isolation:isolate}
+/* the showreel behind the tape: a loop of stills and film, no client names */
+.work-bg,.work-bg i,.reel,.reel .shot{position:absolute;inset:0}
+.work-bg{opacity:0}
+.work-bg .soft{background:url("assets/site/studio-blur.jpg") center/cover;filter:grayscale(1);z-index:2}
+.reel .shot{opacity:0;transform:scale(1.08);overflow:hidden;
+  transition:opacity .7s var(--ease),filter .7s var(--ease),transform var(--dur,4200ms) linear;filter:blur(14px)}
+.reel .shot > *{position:absolute;inset:-2%;width:104%;height:104%;max-width:none;object-fit:cover;object-position:var(--ox,50%) var(--oy,50%);
+  transform:translate(var(--px,0px),var(--py,0px));transition:transform .9s var(--ease)}
+/* depth of field: while the pointer moves, only the part of the frame near it stays sharp */
+.dof{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .6s var(--ease);pointer-events:none;
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  -webkit-mask-image:radial-gradient(circle 34vmax at var(--dx,50%) var(--dy,50%),transparent 0,transparent 42%,#000 100%);
+          mask-image:radial-gradient(circle 34vmax at var(--dx,50%) var(--dy,50%),transparent 0,transparent 42%,#000 100%)}
+.reel .shot > .fr{opacity:0}
+.reel .shot > .fr.show{opacity:1}
+.stage[data-reel="near"] .dof{opacity:1}
+.reel-out{position:absolute;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none}
+.reel .shot.on{opacity:1;transform:scale(1);filter:none}
+.reel .shot.was{opacity:0;transform:scale(1);filter:blur(14px)}
+.reel-shade{position:absolute;inset:0;z-index:3;background:linear-gradient(0deg,rgba(0,0,0,.75) 0,rgba(0,0,0,0) 45%),linear-gradient(180deg,rgba(0,0,0,.7) 0,rgba(0,0,0,0) 20%);opacity:0}
+.reel-ui{position:absolute;right:var(--pad);bottom:72px;z-index:5;display:flex;align-items:center;gap:16px;opacity:0}
+.reel-ui button{background:none;border:1px solid var(--white);padding:8px 16px;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.reel-ui button:hover{background:var(--white);color:var(--black)}
+.ticks{display:flex;gap:4px}
+.ticks i{display:block;width:32px;height:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.ticks i b{display:block;height:100%;background:var(--white);transform:scaleX(0);transform-origin:left}
+.ticks i.done b{transform:scaleX(1)}
+.ticks i.run b{animation:tick var(--dur,3600ms) linear forwards}
+.reel-paused .ticks i.run b{animation-play-state:paused}
+@keyframes tick{to{transform:scaleX(1)}}
+.plate{position:absolute;left:50%;top:50%;width:max(104vw,calc(104vh * 1.8018));aspect-ratio:2600/1443;
+  transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:46% 34%;will-change:transform,opacity}
+.plate i{position:absolute;inset:0;background-size:100% 100%}
+.plate .soft{background-image:url("assets/site/tape-blur.jpg")}
+.plate .soft::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2)}
+.plate .crisp{background:var(--ground) url("assets/site/tape.webp") 0 0/100% 100%;
+  -webkit-mask-image:radial-gradient(circle var(--fr) at var(--fx) var(--fy),#000 0,#000 38%,transparent 100%);
+          mask-image:radial-gradient(circle var(--fr) at var(--fx) var(--fy),#000 0,#000 38%,transparent 100%)}
+.breath{position:absolute;inset:0;animation:breath 16s ease-in-out infinite alternate}
+@keyframes breath{from{transform:scale(1)}to{transform:scale(1.035)}}
+.scrim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(75deg,rgba(0,0,0,.78) 0,rgba(0,0,0,.5) 30%,rgba(0,0,0,0) 58%),linear-gradient(180deg,rgba(0,0,0,.8) 0,rgba(0,0,0,0) 22%)}
+.lead{position:absolute;left:var(--pad);bottom:72px;z-index:4;max-width:min(760px,calc(100vw - 2*var(--pad)))}
+.lead-in{transition:filter .7s var(--ease),opacity .7s var(--ease)}
+.lead h1{font-size:96px;line-height:1;font-weight:600;font-variation-settings:"wght" 600;letter-spacing:-.03em;margin-left:-.05em}
+.lead h1 span{display:block}
+.lead p{margin-top:24px}
+.lead p + p{margin-top:0;color:var(--light)}
+.stage[data-focus="tape"] .lead-in{filter:blur(6px);opacity:.65}
+.hint{position:absolute;right:var(--pad);bottom:72px;z-index:4;display:flex;align-items:center;gap:16px}
+.hint b{display:block;width:1px;height:40px;background:var(--white);transform-origin:top;animation:drop 2.4s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.caption{position:absolute;left:var(--pad);bottom:72px;z-index:4;opacity:0;pointer-events:none;max-width:560px}
+.caption p{margin-top:16px}
+.caption .btn{margin-top:32px}
+
+/* ---------- HOME 2: selected work. One piece in focus at a time ---------- */
+.sel{padding-block:160px 128px}
+.sel-head{margin-bottom:80px}
+.piece{display:block;transition:filter .5s var(--ease),opacity .5s var(--ease)}
+.piece figure{overflow:hidden;background:#111}
+.piece img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transform:scale(1.04);transition:filter .6s var(--ease),transform .9s var(--ease)}
+.piece .meta{display:flex;justify-content:space-between;gap:16px;margin-top:16px}
+.sel .piece:nth-child(1){grid-column:1 / span 8}
+.sel .piece:nth-child(1) figure{aspect-ratio:16/10}
+.sel .piece:nth-child(2){grid-column:10 / span 3;margin-top:240px}
+.sel .piece:nth-child(2) figure{aspect-ratio:4/5}
+.sel .piece:nth-child(3){grid-column:2 / span 4;margin-top:96px}
+.sel .piece:nth-child(3) figure{aspect-ratio:4/5}
+.sel .piece:nth-child(4){grid-column:7 / span 6;margin-top:200px}
+.sel .piece:nth-child(4) figure{aspect-ratio:16/10}
+.focusable:hover img,.focusable:focus-visible img,.focusable.infocus img{filter:none;transform:scale(1)}
+@media (hover:hover){
+  .focus-set:has(.focusable:hover) .focusable:not(:hover),
+  .focus-set:has(.focusable:focus-visible) .focusable:not(:focus-visible){filter:blur(5px);opacity:.45}
+}
+.focus-set.by-scroll .focusable:not(.infocus){filter:blur(3px);opacity:.5}
+.sel-more{margin-top:96px}
+
+/* ---------- HOME 3: the three labels ---------- */
+.labels{padding-block:128px}
+.labels-head{margin-bottom:64px;max-width:720px}
+.label-card{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between;min-height:360px;padding:32px 0 0;border-top:1px solid var(--white);transition:filter .5s var(--ease),opacity .5s var(--ease)}
+.label-card h3 b{font-weight:600;font-variation-settings:"wght" 600;display:inline-block;transition:transform .5s var(--ease)}
+.label-card:hover h3 b,.label-card:focus-visible h3 b,.label-card.infocus h3 b{transform:translateX(12px)}
+.label-card p{margin-top:24px;max-width:340px}
+.label-card .go{margin-top:48px;align-self:flex-start}
+/* Label logo: symbol, onspace and the vertical line are cut from the brand guide (v1.0, p.16). The label name is set in type until the original logo files arrive. */
+.lockup{--h:36px;display:block;margin:0;font-size:0;line-height:var(--h);height:var(--h);white-space:nowrap}
+.lockup > svg{display:block;height:var(--h);width:auto;max-width:100%}
+.lockup .nm{margin-left:calc(var(--h) * .212);font-size:calc(var(--h) * .856);font-size-adjust:.5;line-height:1;font-weight:600;font-variation-settings:"wght" 600;letter-spacing:0;color:rgba(255,255,255,.58)}
+.lockup.on-light img{filter:invert(1)}
+.lockup.on-light .nm{color:rgba(0,0,0,.42)}
+.lockup-note{display:block;margin-top:16px}
+.lockup-note .temp{margin-left:0}
+.label-card{border-top:2px solid var(--k,var(--white))}
+.label-card .go{color:var(--k,inherit)}
+.case-title .lockup{--h:36px;margin-bottom:24px}
+@media (max-width:720px){.lockup{--h:28px}.case-title .lockup{--h:28px}}
+
+.c-visions{color:var(--cyan)}.c-encounters{color:var(--violet)}.c-insights{color:var(--yellow)}
+
+/* ---------- HOME 4: closing ---------- */
+.close{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;transition:--fr .7s var(--ease)}
+.close:hover{--fr:300px}
+.close .plate{transform:translate(-50%,-50%) scale(1.15);transform-origin:70% 60%}
+.close .scrim{background:linear-gradient(0deg,rgba(0,0,0,.8) 0,rgba(0,0,0,.35) 60%,rgba(0,0,0,.2) 100%)}
+.close-in{position:relative;z-index:3;padding:0 var(--pad) 96px;max-width:1040px}
+.close-in .btn{margin-top:40px}
+
+/* ---------- footer ---------- */
+footer{padding:48px var(--pad);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--dark)}
+footer.light{border-color:var(--light)}
+
+/* ---------- WORK ---------- */
+.page-head{padding:200px 0 64px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.chip{background:none;border:1px solid var(--white);padding:12px 16px;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.chip:hover{background:var(--white);color:var(--black)}
+.chip[aria-pressed="true"]{background:var(--white);color:var(--black)}
+.chip[data-f="visions"][aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan)}
+.chip[data-f="encounters"][aria-pressed="true"]{background:var(--violet);border-color:var(--violet)}
+.chip[data-f="insights"][aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow)}
+.filter-line{margin-top:24px;min-height:52px;max-width:640px}
+.index{padding-bottom:128px;row-gap:64px}
+.index .piece{grid-column:span 6}
+.index .piece figure{aspect-ratio:16/10}
+.index .piece.out{display:none}
+.index .meta{flex-direction:column;justify-content:flex-start;gap:4px;margin-top:20px}
+.index .meta .t-label{color:var(--light)}
+@media (min-width:761px){
+  .index:not(.filtered){row-gap:112px}
+  .index:not(.filtered) .piece:nth-child(1){grid-column:1 / -1}
+  .index:not(.filtered) .piece:nth-child(1) figure{aspect-ratio:21/9}
+  .index:not(.filtered) .piece:nth-child(1) img{object-position:50% 28%}
+  .index:not(.filtered) .piece:nth-child(2){grid-column:1 / span 7}
+  .index:not(.filtered) .piece:nth-child(3){grid-column:9 / span 4;margin-top:160px}
+  .index:not(.filtered) .piece:nth-child(3) figure{aspect-ratio:4/5}
+  .index:not(.filtered) .piece:nth-child(4){grid-column:4 / span 9}
+  .index:not(.filtered) .piece:nth-child(4) figure{aspect-ratio:16/9}
+}
+
+/* ---------- CASE ---------- */
+.case-hero{position:relative;height:88vh;overflow:hidden;background:#111}
+.case-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.8) 0,rgba(0,0,0,0) 24%);pointer-events:none}
+.case-hero img{width:100%;height:100%;object-fit:cover;animation:arrive 1.2s var(--ease) both}
+@keyframes arrive{from{filter:blur(18px) grayscale(1);transform:scale(1.08)}to{filter:none;transform:scale(1)}}
+.case-body{padding-block:80px 128px;row-gap:48px}
+.case-title{grid-column:1 / span 7}
+.facts{grid-column:9 / span 4}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--dark)}
+.case-text{grid-column:1 / span 7}
+.case-next{grid-column:1 / -1;border-top:1px solid var(--dark);padding-top:32px}
+/* case layouts: one page, three frames. data-kind on the view decides which blocks show */
+.only-film,.only-photo,.only-stage{display:none}
+[data-kind="film"] .only-film,[data-kind="photo"] .only-photo,[data-kind="stage"] .only-stage{display:block}
+[data-kind="stage"] dl.only-stage{display:grid}
+.kind-tag{margin-top:16px}
+.kblock{grid-column:1 / -1;border-top:1px solid var(--dark);padding-top:48px}
+.kblock > h2{margin-bottom:24px}
+.kblock .two{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:48px;margin:80px 0}
+.kblock .two > div:first-child{grid-column:1 / span 5}
+.kblock .two > div:last-child{grid-column:7 / span 6}
+.kblock .two h2{margin-bottom:24px}
+.rows div{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-top:1px solid var(--dark)}
+.rows dt{color:var(--light)}
+.rows dd{margin:0;text-align:right}
+.rows.narrow{max-width:520px;margin-top:80px}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.frames figure{margin:0}
+.frames img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;transition:filter .5s var(--ease),opacity .5s var(--ease)}
+.frames figcaption{margin-top:8px}
+.frames:has(.focusable:hover) .focusable:not(:hover) img,.gallery:has(.focusable:hover) .focusable:not(:hover) img{filter:blur(4px) grayscale(1);opacity:.6}
+[data-kind="film"] .case-hero{height:min(88vh,56.25vw)}
+[data-kind="film"] .case-hero::after,[data-kind="stage"] .case-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 55%);pointer-events:none}
+.hero-film{position:absolute;left:var(--pad);right:var(--pad);bottom:48px;z-index:2;align-items:center;gap:24px}
+[data-kind="film"] .hero-film{display:flex}
+.hero-film p{margin:0}
+.hero-film p:last-child{margin-left:auto;font-variant-numeric:tabular-nums}
+.playbtn{flex:none;width:88px;height:88px;border:1px solid var(--white);background:transparent;color:var(--white);cursor:pointer;display:grid;place-items:center;transition:background .3s var(--ease),color .3s var(--ease)}
+.playbtn i{width:0;height:0;border-left:18px solid currentColor;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.playbtn:hover,.playbtn:focus-visible{background:var(--white);color:var(--black)}
+.playbtn[aria-pressed="true"] i{width:18px;height:22px;border:0;border-left:6px solid currentColor;border-right:6px solid currentColor;margin:0}
+[data-kind="stage"] .case-hero{height:72vh}
+.hero-run{position:absolute;left:var(--pad);right:var(--pad);bottom:40px;z-index:2;margin:0;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
+.hero-run div{border-top:1px solid var(--white);padding-top:12px}
+.hero-run dt{font-size:12px;line-height:1.4;letter-spacing:.02em;text-transform:uppercase;color:var(--light)}
+.hero-run dd{margin:4px 0 0;font-size:20px;line-height:1.3}
+.ratios{display:flex;align-items:flex-end;gap:24px}
+.ratios figure{margin:0}
+.ratios .r{overflow:hidden;background:#111}
+.ratios .r img{width:100%;height:100%;object-fit:cover}
+.r169{width:288px;aspect-ratio:16/9}.r916{width:92px;aspect-ratio:9/16}.r11{width:162px;aspect-ratio:1}
+.ratios figcaption{margin-top:8px;display:flex;flex-direction:column}
+.gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:96px;align-items:start}
+.gallery figure{margin:0;overflow:hidden;background:#111}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .5s var(--ease),opacity .5s var(--ease)}
+.g-full{grid-column:1 / -1;aspect-ratio:21/9}
+.g-left{grid-column:1 / span 5;aspect-ratio:4/5}
+.g-note{grid-column:6 / span 2;align-self:end}
+.g-note p + p{margin-top:8px;color:var(--light)}
+.g-right{grid-column:8 / span 5;aspect-ratio:4/5;margin-top:160px !important}
+.g-wide{grid-column:3 / span 8;aspect-ratio:16/9}
+.g-small{grid-column:9 / span 4;aspect-ratio:1;margin-top:-48px !important}
+.quote{margin:32px 0 0;max-width:980px}
+.quote .cite{margin-top:24px}
+.dates{width:100%;border-collapse:collapse;text-align:left}
+.dates th{font-size:12px;line-height:1.4;letter-spacing:.02em;text-transform:uppercase;font-weight:500;font-variation-settings:"wght" 500;color:var(--light);padding:0 16px 12px 0}
+.dates td{padding:12px 16px 12px 0;border-top:1px solid var(--dark)}
+.kblock.only-stage > h2{margin-top:0}
+
+.next{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;border-top:1px solid var(--dark);padding-top:32px}
+.next .words{grid-column:1 / span 5}
+.next .words .t-h1{margin-top:8px}
+.next .words .go{margin-top:24px}
+.next figure{grid-column:7 / span 6;aspect-ratio:16/9;overflow:hidden;background:#111}
+.next img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) blur(6px);transform:scale(1.06);transition:filter .7s var(--ease),transform .9s var(--ease)}
+.next:hover img,.next:focus-visible img,.next.infocus img{filter:none;transform:scale(1)}
+
+/* ---------- ABOUT ---------- */
+.about-intro{padding-bottom:128px}
+.about-intro .t-h2{grid-column:1 / span 10;font-weight:500;font-variation-settings:"wght" 500;text-wrap:pretty}
+.nb{white-space:nowrap}
+.pair{padding:96px 0;border-top:1px solid var(--light);row-gap:48px}
+.pair > h2{grid-column:1 / span 3}
+.pair > .body{grid-column:5 / span 7}
+.pair .body p + p{margin-top:16px}
+.manifesto{background:var(--black);color:var(--white);padding:160px 0}
+.manifesto p{transition:filter .6s var(--ease),opacity .6s var(--ease);max-width:1200px}
+/* Fractul runs 5 to 8 % wider than Outfit: even out the breaks so no line ends on a single word */
+p,li{text-wrap:pretty}
+h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
+.manifesto p + p{margin-top:8px}
+.manifesto p.gap{margin-top:56px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:48px 24px}
+.values li{border-top:1px solid var(--black);padding-top:16px}
+.values li p{margin-top:8px}
+.steps li{display:flex;gap:24px;padding:16px 0;border-top:1px solid var(--light)}
+.steps li b{font-weight:500;font-variation-settings:"wght" 500;min-width:120px}
+
+/* ---------- CONTACT ---------- */
+.contact-body{padding-bottom:128px;row-gap:64px}
+.kinds{grid-column:1 / span 5;border:0;min-width:0}
+.kinds legend{margin-bottom:24px}
+.kinds label{position:relative;display:block;border-top:1px solid var(--black);padding:20px 0;cursor:pointer;transition:filter .5s var(--ease),opacity .5s var(--ease)}
+.kinds label:last-child{border-bottom:1px solid var(--black)}
+.kinds input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.kinds strong{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-variation-settings:"wght" 600}
+.kinds strong i{width:20px;height:20px;border:1px solid var(--black);flex:none;transition:background-color .3s var(--ease),transform .5s var(--ease)}
+.kinds input:checked + strong i{background:var(--k,var(--black));transform:scale(1.2)}
+.kinds label:has(input:focus-visible){outline:2px solid var(--black);outline-offset:4px}
+.kinds label > span{display:block;margin-top:4px}
+.kinds:has(input:checked) label:not(:has(input:checked)){filter:blur(2px);opacity:.5}
+.kinds:has(input:checked) label:not(:has(input:checked)):hover{filter:none;opacity:1}
+.form{grid-column:7 / span 6}
+.field{display:block;margin-bottom:24px;transition:filter .5s var(--ease),opacity .5s var(--ease)}
+.form:has(.field :focus) .field:not(:focus-within){filter:blur(1.5px);opacity:.5}
+.contact-body:has(.field :focus) .kinds{filter:blur(1.5px);opacity:.5}
+.kinds{transition:filter .5s var(--ease),opacity .5s var(--ease)}
+.field input:focus,.field textarea:focus{border-width:2px;padding:15px}
+.field span{display:block;margin-bottom:8px}
+.field input,.field textarea{width:100%;border:1px solid var(--black);background:var(--white);padding:16px;border-radius:0}
+.field textarea{min-height:160px;resize:vertical}
+.field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--black);outline-offset:2px}
+.sent{margin-top:16px;min-height:26px}
+.legal{grid-column:1 / -1;border-top:1px solid var(--light);padding-top:32px;display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.legal p{max-width:560px}
+
+/* ---------- phone ---------- */
+@media (max-width:760px){
+  :root{--pad:24px}
+  .top{padding:20px var(--pad)}
+  .top.solid{padding-block:10px}
+  .brand img,.top.solid .brand img{height:24px}
+  .top nav{display:none}
+  .menu-btn{display:block}
+  .t-display{font-size:40px}.t-h1{font-size:30px}.t-h2{font-size:24px}
+  .grid{column-gap:16px}
+  .lead{bottom:88px}
+  .lead h1{font-size:44px;letter-spacing:-.02em}
+  .lead p,.caption p{font-size:14px}
+  .lead p{margin-top:16px}
+  .hint{bottom:24px;left:var(--pad);right:auto;font-size:14px;text-transform:none;letter-spacing:0}
+  .hint b{height:24px}
+  .caption{bottom:104px;max-width:calc(100vw - 2*var(--pad))}
+  .reel-ui{bottom:24px;left:var(--pad);right:auto}
+  .reel .shot,.reel .shot.was{filter:none;transition:opacity .7s var(--ease),transform var(--dur,4200ms) linear}
+  .dof{display:none}
+  .plate{transform:translate(-36%,-50%) scale(var(--s,1));transform-origin:36% 50%}
+  .close .plate{transform:translate(-36%,-50%) scale(1.15)}
+  .scrim{background:linear-gradient(0deg,rgba(0,0,0,.8) 0,rgba(0,0,0,.45) 42%,rgba(0,0,0,0) 70%),linear-gradient(180deg,rgba(0,0,0,.85) 0,rgba(0,0,0,0) 20%)}
+  .sel{padding-block:96px 80px}
+  .sel-head{margin-bottom:48px}
+  .sel .piece:nth-child(n){grid-column:1 / -1;margin-top:0}
+  .sel .piece:nth-child(2){grid-column:4 / -1}
+  .sel .piece:nth-child(3){grid-column:1 / span 9}
+  .sel .grid,.index{row-gap:56px}
+  .sel-more{margin-top:56px}
+  .labels{padding-block:80px}
+  .label-card{grid-column:1 / -1;min-height:0;padding:24px 0 40px}
+  .label-card .go{margin-top:24px}
+  .close-in{padding-bottom:64px}
+  .page-head{padding:144px 0 40px}
+  .index .piece{grid-column:1 / -1}
+  .case-hero{height:64vh}
+  .kblock{padding-top:32px}
+  .kblock .two{margin:56px 0;row-gap:56px}
+  .kblock .two > div:first-child,.kblock .two > div:last-child{grid-column:1 / -1}
+  .frames{grid-template-columns:1fr;gap:16px}
+  [data-kind="film"] .case-hero{height:64vh}
+  .hero-film{bottom:24px;gap:16px;flex-wrap:wrap}
+  .hero-film p:last-child{margin-left:0;width:100%}
+  .playbtn{width:64px;height:64px}
+  [data-kind="stage"] .case-hero{height:72vh}
+  .hero-run{bottom:24px;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+  .hero-run dd{font-size:16px}
+  .ratios{gap:16px}
+  .r169{width:160px}.r916{width:56px}.r11{width:90px}
+  .gallery{row-gap:24px}
+  .g-full,.g-left,.g-right,.g-wide,.g-note{grid-column:1 / -1}
+  .g-full{aspect-ratio:4/3}
+  .g-right{margin-top:0 !important}
+  .g-small{grid-column:5 / -1;margin-top:0 !important}
+  .rows.narrow{margin-top:56px}
+  .case-body{padding-block:48px 80px}
+  .next .words,.next figure{grid-column:1 / -1}
+  .next figure{margin-top:24px}
+  .case-title,.facts,.case-text,.about-intro .t-h2,.pair > h2,.pair > .body,.kinds,.form{grid-column:1 / -1}
+  .about-intro .t-h2{font-size:20px}
+  .pair{padding:64px 0;row-gap:24px}
+  .manifesto{padding:96px 0}
+  .manifesto p.gap{margin-top:40px}
+  .values{grid-template-columns:1fr;gap:32px}
+  .about-intro,.contact-body,.index{padding-bottom:80px}
+  .steps li{flex-direction:column;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .breath,.hint b,.case-hero img{animation:none}
+  .reel .shot,.reel .shot.was{filter:none;transform:none;transition:opacity .2s}
+  .dof{display:none}
+  .reel .shot > *{transition:none}
+  main,.lead-in,.piece,.piece img,.label-card,.manifesto p,.kinds,.kinds label,.field,.close,.top,.brand img{transition:none}
+  .brand:hover img{animation:none}
+  .stage[data-focus="tape"] .lead-in{filter:none;opacity:1}
+  .focus-set.by-scroll .focusable:not(.infocus){filter:none;opacity:1}
+  .piece img,.next img{filter:none;transform:none;transition:none}
+}
+/* still captures only */
+.shot-all .run{display:none}.shot-all .close{min-height:800px}.shot-all .case-hero{height:640px}.shot-all .top{position:absolute}
+
+/* ---------- the three labels follow the first screen (from label-pages/scroll-v3; classes prefixed l-) ---------- */
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}
+.run{height:240vh}
+.run .work-bg,.run .caption,.run .reel-ui{display:none}
+.labels[hidden]{display:none}
+.lab{position:relative;background:var(--black);z-index:1}
+.l-hero{position:relative;height:100vh;height:100svh;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end}
+.l-pic{position:absolute;inset:-4%;z-index:-2;background:var(--tiny) 50% 50%/cover;transform:scale(calc(1.02 + var(--s,0) * .06));filter:blur(calc(var(--blur,22) * 1px));transition:filter 1.5s var(--ease)}
+.l-pic img{width:100%;height:100%;object-fit:cover}
+.l-pic>img,.l-frame>img{filter:grayscale(1)}
+.l-hero.sharp .l-pic{--blur:0}
+.l-hero.away .l-pic{transition:none}
+.l-reel{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#000;opacity:0;transition:opacity 1.2s var(--ease);filter:blur(calc(var(--blur,0) * 1px))}
+.l-reel.on{opacity:1}
+.l-reel .amb{position:absolute;left:-10%;top:-10%;width:120%;height:120%;filter:blur(40px) brightness(.5) grayscale(1);transition:filter 1s var(--ease)}
+.l-hero.lit .l-reel .amb{filter:blur(40px) brightness(.5) grayscale(0);transition:filter 3s var(--ease) 1.5s}
+.l-reel video{position:absolute;opacity:0}
+.l-reel .cut{position:absolute}
+.l-reel .g{filter:grayscale(1)}
+.l-col{position:absolute;inset:0;pointer-events:none;--r:0px;transition:--r .6s var(--ease);
+  -webkit-mask-image:radial-gradient(circle var(--r) at var(--mx,50%) var(--my,50%),#000 62%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--mx,50%) var(--my,50%),#000 62%,transparent 100%)}
+.l-hero.lit .l-col{--r:190vmax;transition:--r 8s linear(0,.1 6%,1)}
+.l-shot.lit .l-col{--r:110vmax;transition:--r 6s linear(0,.12 7%,1)}
+.l-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.08) 30%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.86) 100%)}
+.l-hero-in{padding:0 var(--pad) 72px;max-width:1100px;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease) .5s,transform .9s var(--ease) .5s}
+.l-hero.sharp .l-hero-in{opacity:1;transform:none}
+.l-hero h2{margin:0;line-height:0}
+.l-hero h2 svg{display:block;height:auto;aspect-ratio:var(--ar);width:min(100%,calc(clamp(34px,5.4vw,78px) * var(--ar)))}
+.l-hero p{margin:22px 0 0;font-size:22px;line-height:1.4;max-width:34ch;color:#fff}
+.l-foc{filter:blur(calc(var(--b,0) * 1px));opacity:calc(1 - var(--b,0) * .055)}
+.l-values{padding:22vh var(--pad) 20vh;max-width:1200px}
+.l-values p{margin:0;font-size:clamp(34px,5vw,72px);line-height:1.08;letter-spacing:-.022em;padding:.14em 0}
+.l-values p:last-of-type{color:var(--k)}
+.l-flow{display:grid;gap:16vh;padding-bottom:20vh}
+.l-shot{position:relative;margin:0}
+.l-frame{position:relative;overflow:hidden;background:#111}
+.l-shot img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.08 - var(--in,0) * .08));will-change:transform}
+.l-shot.full .l-frame{height:86vh}
+.l-shot.left,.l-shot.right{width:58vw}
+.l-shot.left{margin-left:var(--pad)}
+.l-shot.right{margin-left:auto;margin-right:var(--pad)}
+.l-shot.left .l-frame,.l-shot.right .l-frame{aspect-ratio:3/2}
+.l-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72))}
+.l-shot figcaption{position:absolute;left:var(--pad);bottom:28px;font-size:clamp(44px,8vw,128px);line-height:1;font-weight:600;font-variation-settings:"wght" 600;letter-spacing:-.03em;color:#fff;transform:translateY(calc((1 - var(--in,0)) * 40px))}
+.l-shot.left figcaption,.l-shot.right figcaption{left:28px;bottom:20px;font-size:clamp(40px,6vw,96px)}
+.l-close{padding:8vh var(--pad) 18vh;border-top:1px solid rgba(255,255,255,.22);display:grid;gap:32px;justify-items:start}
+.l-close p{margin:0;max-width:18ch}
+.l-close .go{color:var(--k)}
+.l-close .go span{display:inline-block;transition:transform .35s var(--ease)}
+.l-close .go:hover span,.l-close .go:focus-visible span{transform:translateX(8px)}
+@media (max-width:760px){
+  .l-hero-in{padding-bottom:56px}
+  .l-hero p{font-size:18px;margin-top:16px}
+  .l-values{padding:16vh var(--pad) 14vh}
+  .l-flow{gap:11vh;padding-bottom:14vh}
+  .l-shot.full .l-frame{height:62vh}
+  .l-shot.left,.l-shot.right{width:auto;margin:0 var(--pad)}
+  .l-shot figcaption,.l-shot.left figcaption,.l-shot.right figcaption{left:16px;bottom:14px}
+  .l-shot.full figcaption{left:var(--pad)}
+}
+@media (min-width:761px) and (max-width:1000px){.top nav ul{gap:20px}}
+@media (prefers-reduced-motion:reduce){
+  .l-foc{filter:none;opacity:1}
+  .l-pic{filter:none}
+  .l-hero-in{opacity:1;transform:none}
+  .l-shot img,.l-shot figcaption{transform:none}
+  .l-col,.l-pic,.l-hero-in,.l-reel{transition:none}
+}
+.shot-all .l-hero{height:800px}.shot-all .l-shot.full .l-frame{height:700px}.shot-all .l-values{padding-block:160px}.shot-all .l-flow{gap:120px;padding-bottom:160px}
+</style>
 </head>
-
 <body>
-    <header class="header">
-        <nav class="nav-left">
-            <a href="#home">home</a>
-            <a href="#collective">collective</a>
-            <a href="#work">work</a>
-            <a href="#studio">studio</a>
-            <a href="#contact">contact</a>
-        </nav>
-        <div class="logo">
-            <img src="assets/logo.png" alt="onSpace collective logo" class="logo-image">
-        </div>
-        <div class="nav-right">
-            <div class="social-icons">
-                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
-            </div>
-        </div>
-    </header>
+<!-- Final label logos (brand/label-logos/svg, color-dark). The label name takes its colour from --cyan, --violet and --yellow in :root, so a colour change is made there only. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg-visions" viewBox="0 0 489.22 50.8"><g fill="#FFFFFF"><path d="M 40.684,20.648 L 40.684,7.09 L 27.13,7.09 Z M 40.684,20.648"/><path d="M 35.255,26.082 L 35.255,12.523 L 21.645,12.523 Z M 35.255,26.082"/><path d="M 46.173,15.164 L 46.173,1.605 L 32.614,1.605 Z M 46.173,15.164"/><path d="M 5.446,20.648 L 5.446,7.09 L 19.059,7.09 Z M 5.446,20.648"/><path d="M 10.934,26.082 L 10.934,12.523 L 24.493,12.523 Z M 10.934,26.082"/><path d="M 0.013,15.164 L 0.013,1.605 L 13.571,1.605 Z M 0.013,15.164"/><path d="M 40.684,28.719 L 40.684,42.277 L 27.13,42.277 Z M 40.684,28.719"/><path d="M 35.255,23.285 L 35.255,36.844 L 21.645,36.844 Z M 35.255,23.285"/><path d="M 46.173,34.207 L 46.173,47.766 L 32.614,47.766 Z M 46.173,34.207"/><path d="M 5.446,28.719 L 5.446,42.277 L 19.059,42.277 Z M 5.446,28.719"/><path d="M 10.934,23.285 L 10.934,36.844 L 24.493,36.844 Z M 10.934,23.285"/><path d="M 0.013,34.207 L 0.013,47.766 L 13.571,47.766 Z M 0.013,34.207"/></g>
+<g fill="#FFFFFF"><path d="M 80.489,8.59 C 77.54,8.59 74.794,9.266 72.415,10.66 C 70.036,12.059 68.118,13.973 66.774,16.355 C 65.427,18.734 64.755,21.477 64.755,24.426 C 64.755,27.375 65.427,30.066 66.774,32.5 C 68.118,34.879 70.036,36.797 72.415,38.191 C 74.794,39.59 77.54,40.262 80.489,40.262 C 83.438,40.262 86.13,39.59 88.509,38.191 C 90.888,36.797 92.805,34.879 94.149,32.5 C 95.497,30.121 96.169,27.375 96.169,24.426 C 96.169,21.477 95.497,18.785 94.149,16.355 C 92.805,13.973 90.888,12.059 88.509,10.66 C 86.13,9.266 83.438,8.59 80.489,8.59 Z M 80.434,33.277 C 78.833,33.277 77.333,32.863 76.091,32.137 C 74.794,31.359 73.759,30.273 73.036,28.93 C 72.309,27.582 71.895,26.082 71.895,24.426 C 71.895,22.77 72.259,21.219 73.036,19.926 C 73.759,18.578 74.794,17.492 76.141,16.715 C 77.434,15.941 78.934,15.578 80.54,15.578 C 82.145,15.578 83.645,15.992 84.888,16.715 C 86.18,17.492 87.216,18.578 87.938,19.926 C 88.665,21.27 89.079,22.77 89.079,24.426 C 89.079,26.082 88.716,27.637 87.938,28.93 C 87.216,30.273 86.18,31.359 84.833,32.137 C 83.54,32.914 82.04,33.277 80.434,33.277 Z M 80.434,33.277"/><path d="M 118.263,8.59 C 116.036,8.59 113.966,9.109 112.208,10.094 C 110.966,10.816 109.829,11.852 108.638,13.352 L 108.638,9.316 L 101.649,9.316 L 101.649,39.59 L 108.638,39.59 L 108.638,22.926 C 108.638,21.477 108.638,19.719 109.567,18.27 C 111.38,15.578 114.794,15.578 115.884,15.578 C 118.106,15.578 120.02,16.301 121.161,17.543 C 122.247,18.734 122.766,20.391 122.766,22.77 L 122.766,39.539 L 129.7,39.539 L 129.7,20.391 C 129.7,18.062 129.231,15.992 128.251,14.18 C 127.317,12.422 125.923,11.023 124.216,10.039 C 122.454,9.059 120.434,8.59 118.212,8.59 Z M 118.263,8.59"/><path d="M 146.313,8.59 C 139.43,8.59 135.345,12.059 135.345,17.805 C 135.345,22.77 138.708,25.773 145.954,27.223 L 147.505,27.531 C 151.024,28.258 152.266,29.137 152.266,30.949 C 152.266,33.016 150.454,34.258 147.399,34.258 C 143.571,34.258 141.399,32.449 140.778,28.672 L 134.309,30.43 C 135.239,36.641 140.001,40.211 147.399,40.211 C 154.802,40.211 159.044,36.535 159.044,30.379 C 159.044,24.219 154.595,22.254 147.864,20.961 L 146.313,20.648 C 144.141,20.234 142.122,19.562 142.122,17.391 C 142.122,15.578 143.622,14.543 146.313,14.543 C 149.262,14.543 150.97,15.941 151.54,18.785 L 158.059,16.664 C 156.716,11.594 152.317,8.59 146.313,8.59 Z M 146.313,8.59"/><path d="M 180.778,8.59 C 178.243,8.59 175.915,9.266 173.895,10.609 C 172.809,11.336 171.825,12.316 170.841,13.559 L 170.841,9.266 L 163.856,9.266 L 163.856,50.766 L 170.841,50.766 L 170.841,35.191 C 171.876,36.484 172.86,37.469 173.895,38.191 C 175.915,39.539 178.192,40.262 180.778,40.262 C 183.364,40.262 185.899,39.59 188.024,38.191 C 190.196,36.797 191.903,34.879 193.145,32.5 C 194.387,30.121 195.059,27.375 195.059,24.426 C 195.059,21.477 194.438,18.785 193.145,16.355 C 191.903,13.973 190.145,12.059 188.024,10.66 C 185.848,9.266 183.419,8.59 180.778,8.59 Z M 179.38,33.277 C 177.778,33.277 176.274,32.863 175.036,32.137 C 173.739,31.359 172.704,30.273 171.981,28.93 C 171.255,27.582 170.841,26.082 170.841,24.426 C 170.841,22.77 171.204,21.219 171.981,19.926 C 172.704,18.578 173.739,17.492 175.036,16.715 C 176.329,15.941 177.778,15.578 179.38,15.578 C 180.985,15.578 182.485,15.992 183.727,16.715 C 185.02,17.492 186.055,18.578 186.782,19.926 C 187.505,21.27 187.919,22.77 187.919,24.426 C 187.919,26.082 187.559,27.582 186.782,28.93 C 186.055,30.273 185.02,31.359 183.727,32.137 C 182.434,32.914 180.985,33.277 179.38,33.277 Z M 179.38,33.277"/><path d="M 201.993,8.539 L 201.993,14.852 L 217.309,14.852 L 217.052,18.992 L 209.391,18.992 C 207.376,18.992 205.563,19.406 203.907,20.285 C 202.251,21.168 200.958,22.355 199.973,23.859 C 199.095,25.254 198.524,27.48 198.524,29.602 C 198.524,31.723 199.095,33.898 199.923,35.293 C 200.852,36.797 202.145,38.039 203.802,38.863 C 205.458,39.746 207.321,40.16 209.341,40.16 C 211.356,40.16 213.22,39.746 214.825,38.863 C 216.067,38.246 217.102,37.312 218.137,36.07 L 218.137,39.484 L 228.071,39.484 L 228.071,32.965 L 224.45,32.965 L 224.45,8.59 L 201.938,8.59 Z M 210.79,34.258 C 209.755,34.258 208.927,34.105 208.305,33.742 C 207.427,33.223 205.927,32.035 205.927,29.551 C 205.927,27.273 207.22,25.824 208.305,25.309 C 209.083,24.945 209.911,24.789 210.841,24.789 L 217.36,24.789 L 217.36,29.602 C 217.36,30.586 217.052,31.516 216.532,32.137 C 216.016,32.809 215.239,33.379 214.255,33.742 C 213.274,34.105 212.134,34.258 210.841,34.258 Z M 210.79,34.258"/><path d="M 246.032,8.59 C 243.134,8.59 240.442,9.266 238.063,10.66 C 235.68,12.059 233.766,13.973 232.423,16.355 C 231.075,18.734 230.403,21.477 230.403,24.426 C 230.403,27.375 231.075,30.066 232.423,32.5 C 233.766,34.879 235.68,36.797 238.063,38.191 C 240.442,39.59 243.134,40.262 246.032,40.262 C 248.567,40.262 251.001,39.746 253.122,38.711 C 255.294,37.676 257.106,36.176 258.505,34.312 C 259.954,32.395 260.884,30.223 261.403,27.895 L 254.052,27.895 C 253.38,29.551 252.345,30.895 250.946,31.879 C 249.501,32.863 247.895,33.379 246.032,33.379 C 244.481,33.379 242.977,33.016 241.684,32.242 C 240.391,31.516 239.356,30.43 238.579,29.031 C 237.856,27.688 237.442,26.133 237.442,24.48 C 237.442,22.824 237.805,21.27 238.579,19.926 C 239.305,18.578 240.391,17.492 241.684,16.715 C 242.977,15.992 244.427,15.578 246.032,15.578 C 247.895,15.578 249.501,16.094 250.946,17.078 C 252.345,18.062 253.43,19.406 254.052,21.062 L 261.403,21.062 C 260.934,18.684 260.005,16.508 258.555,14.645 C 257.106,12.781 255.294,11.281 253.173,10.246 C 251.001,9.211 248.618,8.695 246.083,8.695 Z M 246.032,8.59"/><path d="M 281.274,8.59 C 278.38,8.59 275.688,9.266 273.305,10.66 C 270.927,12.059 269.012,13.973 267.665,16.355 C 266.321,18.734 265.649,21.477 265.649,24.426 C 265.649,27.375 266.321,30.066 267.665,32.5 C 269.012,34.879 270.927,36.797 273.305,38.191 C 275.688,39.59 278.43,40.262 281.329,40.262 C 284.899,40.262 288.055,39.277 290.747,37.363 C 293.438,35.449 295.352,32.914 296.489,29.914 L 288.934,29.914 C 288.313,31.051 287.333,32.035 285.985,32.758 C 284.641,33.484 283.087,33.898 281.38,33.898 C 279.673,33.898 278.223,33.484 276.93,32.656 C 275.634,31.828 274.598,30.688 273.825,29.293 C 273.462,28.617 273.204,27.844 272.997,27.016 L 296.802,27.016 C 296.903,26.34 296.958,25.461 296.958,24.48 C 296.958,21.527 296.286,18.785 294.938,16.406 C 293.595,13.973 291.677,12.059 289.298,10.715 C 286.919,9.316 284.227,8.645 281.274,8.645 Z M 289.454,21.527 L 273.048,21.527 C 273.255,20.648 273.512,20.078 273.77,19.512 C 274.497,18.113 275.583,16.977 276.876,16.148 C 278.173,15.32 279.673,14.906 281.274,14.906 C 282.88,14.906 284.278,15.32 285.571,16.043 C 286.864,16.82 287.899,17.906 288.626,19.25 C 288.985,19.926 289.298,20.648 289.454,21.477 Z M 289.454,21.527"/></g>
+<path fill="#FFFFFF" d="M 315.376,45.848 L 317.755,45.848 L 317.755,3.727 L 315.376,3.727 Z M 315.376,45.848"/>
+<g fill="currentColor" fill-rule="nonzero"><path d="M 333.451,11.852 L 340.49,11.852 L 348.564,32.602 L 346.646,32.602 L 354.72,11.852 L 361.603,11.852 L 350.685,37.727 L 344.318,37.727 L 333.4,11.852 Z"/><path d="M 365.014,6.676 C 364.287,5.953 363.873,5.02 363.873,3.883 C 363.873,2.742 364.236,1.863 365.014,1.137 C 365.736,0.414 366.67,0 367.807,0 C 368.947,0 369.877,0.363 370.604,1.137 C 371.326,1.863 371.74,2.793 371.74,3.883 C 371.74,4.969 371.381,5.953 370.604,6.676 C 369.877,7.398 368.947,7.812 367.807,7.812 C 366.67,7.812 365.736,7.453 365.014,6.676 Z M 364.701,11.852 L 370.912,11.852 L 370.912,37.727 L 364.701,37.727 Z"/><path d="M 379.92,37.207 C 378.471,36.484 377.331,35.449 376.503,34.207 C 375.674,32.914 375.26,31.566 375.26,30.066 L 381.522,30.066 C 381.522,30.945 381.835,31.672 382.456,32.293 C 383.077,32.859 383.854,33.172 384.835,33.172 C 385.663,33.172 386.389,32.914 387.01,32.445 C 387.631,31.98 387.889,31.359 387.889,30.637 C 387.889,29.809 387.526,29.082 386.749,28.566 C 385.975,28.047 384.889,27.582 383.491,27.219 C 381.213,26.652 379.299,25.77 377.85,24.527 C 376.401,23.289 375.674,21.527 375.674,19.199 C 375.674,17.594 376.088,16.145 376.917,14.957 C 377.745,13.715 378.831,12.832 380.229,12.211 C 381.628,11.594 383.128,11.281 384.733,11.281 C 386.44,11.281 387.991,11.645 389.389,12.367 C 390.788,13.094 391.874,14.023 392.651,15.266 C 393.428,16.508 393.842,17.801 393.842,19.25 L 387.577,19.25 C 387.577,18.527 387.319,17.852 386.749,17.336 C 386.182,16.82 385.51,16.508 384.628,16.508 C 383.854,16.508 383.178,16.715 382.663,17.18 C 382.143,17.648 381.885,18.164 381.885,18.785 C 381.885,19.664 382.299,20.391 383.077,20.906 C 383.854,21.426 384.991,21.891 386.491,22.254 C 388.874,22.82 390.737,23.754 392.131,24.941 C 393.53,26.184 394.202,27.895 394.202,30.168 C 394.202,31.879 393.788,33.328 392.96,34.516 C 392.131,35.758 390.995,36.691 389.545,37.363 C 388.096,38.035 386.491,38.398 384.733,38.398 C 382.971,38.398 381.37,38.035 379.92,37.258 Z"/><path d="M 398.812,6.676 C 398.086,5.953 397.672,5.02 397.672,3.883 C 397.672,2.742 398.035,1.863 398.812,1.137 C 399.535,0.414 400.469,0 401.605,0 C 402.746,0 403.676,0.363 404.402,1.137 C 405.125,1.863 405.539,2.793 405.539,3.883 C 405.539,4.969 405.18,5.953 404.402,6.676 C 403.676,7.398 402.746,7.812 401.605,7.812 C 400.469,7.812 399.535,7.453 398.812,6.676 Z M 398.5,11.852 L 404.711,11.852 L 404.711,37.727 L 398.5,37.727 Z"/><path d="M 415.89,36.535 C 413.769,35.344 412.113,33.742 410.921,31.672 C 409.73,29.602 409.109,27.324 409.109,24.789 C 409.109,22.254 409.73,19.922 410.921,17.906 C 412.113,15.887 413.769,14.23 415.89,13.039 C 418.011,11.852 420.394,11.281 423.031,11.281 C 425.671,11.281 428,11.852 430.121,13.039 C 432.242,14.23 433.898,15.836 435.089,17.906 C 436.281,19.977 436.902,22.254 436.902,24.789 C 436.902,27.324 436.281,29.652 435.089,31.672 C 433.898,33.742 432.242,35.344 430.121,36.535 C 428,37.727 425.671,38.293 423.031,38.293 C 420.394,38.293 418.011,37.727 415.89,36.535 Z M 426.863,31.359 C 428,30.688 428.929,29.809 429.55,28.668 C 430.226,27.531 430.535,26.238 430.535,24.789 C 430.535,23.34 430.226,22.098 429.55,20.906 C 428.878,19.77 428,18.836 426.863,18.215 C 425.722,17.543 424.429,17.234 423.031,17.234 C 421.636,17.234 420.339,17.543 419.152,18.215 C 418.011,18.887 417.082,19.77 416.46,20.906 C 415.785,22.047 415.476,23.34 415.476,24.789 C 415.476,26.238 415.785,27.48 416.46,28.668 C 417.132,29.809 418.011,30.738 419.152,31.359 C 420.289,31.98 421.582,32.344 422.98,32.344 C 424.378,32.344 425.671,32.031 426.863,31.359 Z"/><path d="M 441.292,11.852 L 447.503,11.852 L 447.503,37.727 L 441.292,37.727 Z M 458.268,18.887 C 457.179,17.75 455.679,17.234 453.866,17.234 C 452.573,17.234 451.436,17.492 450.503,18.008 C 449.573,18.527 448.796,19.25 448.28,20.184 C 447.761,21.113 447.503,22.254 447.503,23.496 L 444.71,22.199 C 445.069,19.922 445.741,17.957 446.725,16.352 C 447.761,14.695 449.054,13.453 450.608,12.574 C 452.159,11.695 453.921,11.281 455.936,11.281 C 457.956,11.281 459.718,11.695 461.268,12.523 C 462.819,13.352 464.011,14.543 464.839,16.094 C 465.667,17.648 466.132,19.406 466.132,21.371 L 466.132,37.777 L 459.975,37.777 L 459.975,23.391 C 459.975,21.527 459.405,20.027 458.319,18.941 Z"/><path d="M 474.942,37.207 C 473.493,36.484 472.352,35.449 471.524,34.207 C 470.696,32.914 470.282,31.566 470.282,30.066 L 476.543,30.066 C 476.543,30.945 476.856,31.672 477.477,32.293 C 478.098,32.859 478.875,33.172 479.856,33.172 C 480.684,33.172 481.411,32.914 482.032,32.445 C 482.653,31.98 482.911,31.359 482.911,30.637 C 482.911,29.809 482.547,29.082 481.77,28.566 C 480.997,28.047 479.911,27.582 478.512,27.219 C 476.235,26.652 474.321,25.77 472.872,24.527 C 471.422,23.289 470.696,21.527 470.696,19.199 C 470.696,17.594 471.11,16.145 471.938,14.957 C 472.766,13.715 473.852,12.832 475.25,12.211 C 476.649,11.594 478.149,11.281 479.754,11.281 C 481.461,11.281 483.012,11.645 484.411,12.367 C 485.809,13.094 486.895,14.023 487.672,15.266 C 488.45,16.508 488.864,17.801 488.864,19.25 L 482.598,19.25 C 482.598,18.527 482.34,17.852 481.77,17.336 C 481.204,16.82 480.532,16.508 479.649,16.508 C 478.875,16.508 478.2,16.715 477.684,17.18 C 477.165,17.648 476.907,18.164 476.907,18.785 C 476.907,19.664 477.321,20.391 478.098,20.906 C 478.875,21.426 480.012,21.891 481.512,22.254 C 483.895,22.82 485.758,23.754 487.153,24.941 C 488.551,26.184 489.223,27.895 489.223,30.168 C 489.223,31.879 488.809,33.328 487.981,34.516 C 487.153,35.758 486.016,36.691 484.567,37.363 C 483.118,38.035 481.512,38.398 479.754,38.398 C 477.993,38.398 476.391,38.035 474.942,37.258 Z"/></g></symbol><symbol id="lg-encounters" viewBox="0 0 604.04 50.8"><g fill="#FFFFFF"><path d="M 40.684,20.648 L 40.684,7.09 L 27.13,7.09 Z M 40.684,20.648"/><path d="M 35.255,26.082 L 35.255,12.523 L 21.645,12.523 Z M 35.255,26.082"/><path d="M 46.173,15.164 L 46.173,1.605 L 32.614,1.605 Z M 46.173,15.164"/><path d="M 5.446,20.648 L 5.446,7.09 L 19.059,7.09 Z M 5.446,20.648"/><path d="M 10.934,26.082 L 10.934,12.523 L 24.493,12.523 Z M 10.934,26.082"/><path d="M 0.013,15.164 L 0.013,1.605 L 13.571,1.605 Z M 0.013,15.164"/><path d="M 40.684,28.719 L 40.684,42.277 L 27.13,42.277 Z M 40.684,28.719"/><path d="M 35.255,23.285 L 35.255,36.844 L 21.645,36.844 Z M 35.255,23.285"/><path d="M 46.173,34.207 L 46.173,47.766 L 32.614,47.766 Z M 46.173,34.207"/><path d="M 5.446,28.719 L 5.446,42.277 L 19.059,42.277 Z M 5.446,28.719"/><path d="M 10.934,23.285 L 10.934,36.844 L 24.493,36.844 Z M 10.934,23.285"/><path d="M 0.013,34.207 L 0.013,47.766 L 13.571,47.766 Z M 0.013,34.207"/></g>
+<g fill="#FFFFFF"><path d="M 80.489,8.59 C 77.54,8.59 74.794,9.266 72.415,10.66 C 70.036,12.059 68.118,13.973 66.774,16.355 C 65.427,18.734 64.755,21.477 64.755,24.426 C 64.755,27.375 65.427,30.066 66.774,32.5 C 68.118,34.879 70.036,36.797 72.415,38.191 C 74.794,39.59 77.54,40.262 80.489,40.262 C 83.438,40.262 86.13,39.59 88.509,38.191 C 90.888,36.797 92.805,34.879 94.149,32.5 C 95.497,30.121 96.169,27.375 96.169,24.426 C 96.169,21.477 95.497,18.785 94.149,16.355 C 92.805,13.973 90.888,12.059 88.509,10.66 C 86.13,9.266 83.438,8.59 80.489,8.59 Z M 80.434,33.277 C 78.833,33.277 77.333,32.863 76.091,32.137 C 74.794,31.359 73.759,30.273 73.036,28.93 C 72.309,27.582 71.895,26.082 71.895,24.426 C 71.895,22.77 72.259,21.219 73.036,19.926 C 73.759,18.578 74.794,17.492 76.141,16.715 C 77.434,15.941 78.934,15.578 80.54,15.578 C 82.145,15.578 83.645,15.992 84.888,16.715 C 86.18,17.492 87.216,18.578 87.938,19.926 C 88.665,21.27 89.079,22.77 89.079,24.426 C 89.079,26.082 88.716,27.637 87.938,28.93 C 87.216,30.273 86.18,31.359 84.833,32.137 C 83.54,32.914 82.04,33.277 80.434,33.277 Z M 80.434,33.277"/><path d="M 118.263,8.59 C 116.036,8.59 113.966,9.109 112.208,10.094 C 110.966,10.816 109.829,11.852 108.638,13.352 L 108.638,9.316 L 101.649,9.316 L 101.649,39.59 L 108.638,39.59 L 108.638,22.926 C 108.638,21.477 108.638,19.719 109.567,18.27 C 111.38,15.578 114.794,15.578 115.884,15.578 C 118.106,15.578 120.02,16.301 121.161,17.543 C 122.247,18.734 122.766,20.391 122.766,22.77 L 122.766,39.539 L 129.7,39.539 L 129.7,20.391 C 129.7,18.062 129.231,15.992 128.251,14.18 C 127.317,12.422 125.923,11.023 124.216,10.039 C 122.454,9.059 120.434,8.59 118.212,8.59 Z M 118.263,8.59"/><path d="M 146.313,8.59 C 139.43,8.59 135.345,12.059 135.345,17.805 C 135.345,22.77 138.708,25.773 145.954,27.223 L 147.505,27.531 C 151.024,28.258 152.266,29.137 152.266,30.949 C 152.266,33.016 150.454,34.258 147.399,34.258 C 143.571,34.258 141.399,32.449 140.778,28.672 L 134.309,30.43 C 135.239,36.641 140.001,40.211 147.399,40.211 C 154.802,40.211 159.044,36.535 159.044,30.379 C 159.044,24.219 154.595,22.254 147.864,20.961 L 146.313,20.648 C 144.141,20.234 142.122,19.562 142.122,17.391 C 142.122,15.578 143.622,14.543 146.313,14.543 C 149.262,14.543 150.97,15.941 151.54,18.785 L 158.059,16.664 C 156.716,11.594 152.317,8.59 146.313,8.59 Z M 146.313,8.59"/><path d="M 180.778,8.59 C 178.243,8.59 175.915,9.266 173.895,10.609 C 172.809,11.336 171.825,12.316 170.841,13.559 L 170.841,9.266 L 163.856,9.266 L 163.856,50.766 L 170.841,50.766 L 170.841,35.191 C 171.876,36.484 172.86,37.469 173.895,38.191 C 175.915,39.539 178.192,40.262 180.778,40.262 C 183.364,40.262 185.899,39.59 188.024,38.191 C 190.196,36.797 191.903,34.879 193.145,32.5 C 194.387,30.121 195.059,27.375 195.059,24.426 C 195.059,21.477 194.438,18.785 193.145,16.355 C 191.903,13.973 190.145,12.059 188.024,10.66 C 185.848,9.266 183.419,8.59 180.778,8.59 Z M 179.38,33.277 C 177.778,33.277 176.274,32.863 175.036,32.137 C 173.739,31.359 172.704,30.273 171.981,28.93 C 171.255,27.582 170.841,26.082 170.841,24.426 C 170.841,22.77 171.204,21.219 171.981,19.926 C 172.704,18.578 173.739,17.492 175.036,16.715 C 176.329,15.941 177.778,15.578 179.38,15.578 C 180.985,15.578 182.485,15.992 183.727,16.715 C 185.02,17.492 186.055,18.578 186.782,19.926 C 187.505,21.27 187.919,22.77 187.919,24.426 C 187.919,26.082 187.559,27.582 186.782,28.93 C 186.055,30.273 185.02,31.359 183.727,32.137 C 182.434,32.914 180.985,33.277 179.38,33.277 Z M 179.38,33.277"/><path d="M 201.993,8.539 L 201.993,14.852 L 217.309,14.852 L 217.052,18.992 L 209.391,18.992 C 207.376,18.992 205.563,19.406 203.907,20.285 C 202.251,21.168 200.958,22.355 199.973,23.859 C 199.095,25.254 198.524,27.48 198.524,29.602 C 198.524,31.723 199.095,33.898 199.923,35.293 C 200.852,36.797 202.145,38.039 203.802,38.863 C 205.458,39.746 207.321,40.16 209.341,40.16 C 211.356,40.16 213.22,39.746 214.825,38.863 C 216.067,38.246 217.102,37.312 218.137,36.07 L 218.137,39.484 L 228.071,39.484 L 228.071,32.965 L 224.45,32.965 L 224.45,8.59 L 201.938,8.59 Z M 210.79,34.258 C 209.755,34.258 208.927,34.105 208.305,33.742 C 207.427,33.223 205.927,32.035 205.927,29.551 C 205.927,27.273 207.22,25.824 208.305,25.309 C 209.083,24.945 209.911,24.789 210.841,24.789 L 217.36,24.789 L 217.36,29.602 C 217.36,30.586 217.052,31.516 216.532,32.137 C 216.016,32.809 215.239,33.379 214.255,33.742 C 213.274,34.105 212.134,34.258 210.841,34.258 Z M 210.79,34.258"/><path d="M 246.032,8.59 C 243.134,8.59 240.442,9.266 238.063,10.66 C 235.68,12.059 233.766,13.973 232.423,16.355 C 231.075,18.734 230.403,21.477 230.403,24.426 C 230.403,27.375 231.075,30.066 232.423,32.5 C 233.766,34.879 235.68,36.797 238.063,38.191 C 240.442,39.59 243.134,40.262 246.032,40.262 C 248.567,40.262 251.001,39.746 253.122,38.711 C 255.294,37.676 257.106,36.176 258.505,34.312 C 259.954,32.395 260.884,30.223 261.403,27.895 L 254.052,27.895 C 253.38,29.551 252.345,30.895 250.946,31.879 C 249.501,32.863 247.895,33.379 246.032,33.379 C 244.481,33.379 242.977,33.016 241.684,32.242 C 240.391,31.516 239.356,30.43 238.579,29.031 C 237.856,27.688 237.442,26.133 237.442,24.48 C 237.442,22.824 237.805,21.27 238.579,19.926 C 239.305,18.578 240.391,17.492 241.684,16.715 C 242.977,15.992 244.427,15.578 246.032,15.578 C 247.895,15.578 249.501,16.094 250.946,17.078 C 252.345,18.062 253.43,19.406 254.052,21.062 L 261.403,21.062 C 260.934,18.684 260.005,16.508 258.555,14.645 C 257.106,12.781 255.294,11.281 253.173,10.246 C 251.001,9.211 248.618,8.695 246.083,8.695 Z M 246.032,8.59"/><path d="M 281.274,8.59 C 278.38,8.59 275.688,9.266 273.305,10.66 C 270.927,12.059 269.012,13.973 267.665,16.355 C 266.321,18.734 265.649,21.477 265.649,24.426 C 265.649,27.375 266.321,30.066 267.665,32.5 C 269.012,34.879 270.927,36.797 273.305,38.191 C 275.688,39.59 278.43,40.262 281.329,40.262 C 284.899,40.262 288.055,39.277 290.747,37.363 C 293.438,35.449 295.352,32.914 296.489,29.914 L 288.934,29.914 C 288.313,31.051 287.333,32.035 285.985,32.758 C 284.641,33.484 283.087,33.898 281.38,33.898 C 279.673,33.898 278.223,33.484 276.93,32.656 C 275.634,31.828 274.598,30.688 273.825,29.293 C 273.462,28.617 273.204,27.844 272.997,27.016 L 296.802,27.016 C 296.903,26.34 296.958,25.461 296.958,24.48 C 296.958,21.527 296.286,18.785 294.938,16.406 C 293.595,13.973 291.677,12.059 289.298,10.715 C 286.919,9.316 284.227,8.645 281.274,8.645 Z M 289.454,21.527 L 273.048,21.527 C 273.255,20.648 273.512,20.078 273.77,19.512 C 274.497,18.113 275.583,16.977 276.876,16.148 C 278.173,15.32 279.673,14.906 281.274,14.906 C 282.88,14.906 284.278,15.32 285.571,16.043 C 286.864,16.82 287.899,17.906 288.626,19.25 C 288.985,19.926 289.298,20.648 289.454,21.477 Z M 289.454,21.527"/></g>
+<path fill="#FFFFFF" d="M 315.376,45.848 L 317.755,45.848 L 317.755,3.727 L 315.376,3.727 Z M 315.376,45.848"/>
+<g fill="currentColor" fill-rule="nonzero"><path d="M 341.532,36.591 C 339.411,35.399 337.755,33.798 336.512,31.727 C 335.27,29.657 334.7,27.38 334.7,24.845 C 334.7,22.309 335.321,19.977 336.512,17.962 C 337.7,15.942 339.356,14.286 341.532,13.095 C 343.653,11.907 346.032,11.337 348.571,11.337 C 351.106,11.337 353.485,11.907 355.606,13.095 C 357.731,14.286 359.387,15.892 360.626,18.013 C 361.817,20.083 362.438,22.411 362.438,24.946 C 362.438,25.774 362.438,26.501 362.282,27.122 L 340.083,27.122 L 340.083,22.411 L 357.317,22.411 L 356.075,24.895 L 356.075,24.481 C 356.02,22.981 355.661,21.688 354.985,20.497 C 354.313,19.356 353.434,18.427 352.294,17.806 C 351.157,17.134 349.915,16.821 348.516,16.821 C 347.122,16.821 345.825,17.184 344.637,17.856 C 343.497,18.528 342.567,19.513 341.946,20.704 C 341.274,21.946 340.962,23.29 340.962,24.845 C 340.962,26.395 341.274,27.794 341.946,28.985 C 342.618,30.227 343.497,31.157 344.637,31.829 C 345.774,32.501 347.067,32.864 348.516,32.864 C 349.966,32.864 351.415,32.556 352.606,31.88 C 353.798,31.259 354.677,30.431 355.192,29.45 L 361.868,29.45 C 360.887,32.087 359.231,34.212 356.798,35.868 C 354.419,37.52 351.622,38.349 348.516,38.349 C 345.93,38.349 343.552,37.782 341.43,36.591 Z"/><path d="M 366.938,11.852 L 373.149,11.852 L 373.149,37.727 L 366.938,37.727 Z M 383.915,18.887 C 382.825,17.75 381.325,17.234 379.513,17.234 C 378.22,17.234 377.083,17.492 376.149,18.008 C 375.22,18.527 374.442,19.25 373.927,20.184 C 373.407,21.113 373.149,22.254 373.149,23.496 L 370.356,22.199 C 370.716,19.922 371.388,17.957 372.372,16.352 C 373.407,14.695 374.7,13.453 376.255,12.574 C 377.805,11.695 379.567,11.281 381.583,11.281 C 383.602,11.281 385.364,11.695 386.915,12.523 C 388.466,13.352 389.657,14.543 390.485,16.094 C 391.313,17.648 391.778,19.406 391.778,21.371 L 391.778,37.777 L 385.622,37.777 L 385.622,23.391 C 385.622,21.527 385.052,20.027 383.966,18.941 Z"/><path d="M 402.76,36.591 C 400.639,35.399 398.983,33.794 397.741,31.724 C 396.498,29.657 395.928,27.38 395.928,24.841 C 395.928,22.306 396.549,19.977 397.741,17.958 C 398.932,15.942 400.588,14.286 402.76,13.095 C 404.881,11.903 407.264,11.337 409.799,11.337 C 412.077,11.337 414.147,11.802 416.061,12.681 C 417.975,13.559 419.58,14.856 420.823,16.458 C 422.065,18.063 422.944,19.927 423.358,21.997 L 416.838,21.997 C 416.268,20.599 415.334,19.462 414.092,18.579 C 412.85,17.7 411.401,17.286 409.799,17.286 C 408.401,17.286 407.159,17.599 405.971,18.27 C 404.83,18.892 403.901,19.821 403.28,20.962 C 402.604,22.153 402.295,23.446 402.295,24.841 C 402.295,26.239 402.604,27.532 403.28,28.724 C 403.952,29.915 404.83,30.794 405.971,31.415 C 407.108,32.036 408.401,32.399 409.799,32.399 C 411.401,32.399 412.85,31.985 414.092,31.102 C 415.334,30.274 416.268,29.138 416.838,27.688 L 423.358,27.688 C 422.944,29.759 422.116,31.571 420.823,33.227 C 419.526,34.884 417.975,36.122 416.061,37.005 C 414.147,37.884 412.077,38.349 409.799,38.349 C 407.213,38.349 404.881,37.778 402.76,36.591 Z"/><path d="M 432.469,36.535 C 430.348,35.344 428.692,33.742 427.5,31.672 C 426.309,29.602 425.688,27.324 425.688,24.789 C 425.688,22.254 426.309,19.922 427.5,17.906 C 428.692,15.887 430.348,14.23 432.469,13.039 C 434.59,11.852 436.973,11.281 439.61,11.281 C 442.25,11.281 444.578,11.852 446.7,13.039 C 448.821,14.23 450.477,15.836 451.668,17.906 C 452.86,19.977 453.481,22.254 453.481,24.789 C 453.481,27.324 452.86,29.652 451.668,31.672 C 450.477,33.742 448.821,35.344 446.7,36.535 C 444.578,37.727 442.25,38.293 439.61,38.293 C 436.973,38.293 434.59,37.727 432.469,36.535 Z M 443.442,31.359 C 444.578,30.688 445.508,29.809 446.129,28.668 C 446.805,27.531 447.114,26.238 447.114,24.789 C 447.114,23.34 446.805,22.098 446.129,20.906 C 445.457,19.77 444.578,18.836 443.442,18.215 C 442.301,17.543 441.008,17.234 439.61,17.234 C 438.215,17.234 436.918,17.543 435.731,18.215 C 434.59,18.887 433.66,19.77 433.039,20.906 C 432.364,22.047 432.055,23.34 432.055,24.789 C 432.055,26.238 432.364,27.48 433.039,28.668 C 433.711,29.809 434.59,30.738 435.731,31.359 C 436.868,31.98 438.16,32.344 439.559,32.344 C 440.957,32.344 442.25,32.031 443.442,31.359 Z"/><path d="M 462.476,37.106 C 460.976,36.278 459.84,35.142 459.062,33.642 C 458.285,32.142 457.871,30.38 457.871,28.36 L 457.871,11.802 L 464.031,11.802 L 464.031,26.501 C 464.031,28.259 464.547,29.657 465.582,30.692 C 466.617,31.727 467.965,32.243 469.672,32.243 C 470.914,32.243 471.949,31.985 472.879,31.52 C 473.812,31.052 474.484,30.329 475,29.45 C 475.519,28.567 475.777,27.536 475.777,26.345 L 478.519,27.173 C 478.156,29.501 477.539,31.52 476.554,33.177 C 475.57,34.829 474.328,36.071 472.828,36.954 C 471.328,37.833 469.621,38.247 467.652,38.247 C 465.687,38.247 464.031,37.833 462.531,37.005 Z M 475.726,11.852 L 481.883,11.852 L 481.883,37.727 L 475.726,37.727 Z"/><path d="M 487.883,11.852 L 494.093,11.852 L 494.093,37.727 L 487.883,37.727 Z M 504.859,18.887 C 503.769,17.75 502.269,17.234 500.457,17.234 C 499.164,17.234 498.027,17.492 497.093,18.008 C 496.164,18.527 495.386,19.25 494.871,20.184 C 494.351,21.113 494.093,22.254 494.093,23.496 L 491.3,22.199 C 491.66,19.922 492.332,17.957 493.316,16.352 C 494.351,14.695 495.644,13.453 497.199,12.574 C 498.75,11.695 500.511,11.281 502.527,11.281 C 504.547,11.281 506.308,11.695 507.859,12.523 C 509.41,13.352 510.601,14.543 511.429,16.094 C 512.258,17.648 512.722,19.406 512.722,21.371 L 512.722,37.777 L 506.566,37.777 L 506.566,23.391 C 506.566,21.527 505.996,20.027 504.91,18.941 Z"/><path d="M 516.442,11.852 L 533.935,11.852 L 533.935,17.493 L 516.442,17.493 Z M 521.153,4.247 L 527.36,4.247 L 527.36,35.04 L 524.567,32.087 L 533.935,32.087 L 533.935,37.727 L 521.153,37.727 Z"/><path d="M 543.367,36.591 C 541.245,35.399 539.589,33.798 538.347,31.727 C 537.105,29.657 536.535,27.38 536.535,24.845 C 536.535,22.309 537.156,19.977 538.347,17.962 C 539.535,15.942 541.191,14.286 543.367,13.095 C 545.488,11.907 547.867,11.337 550.406,11.337 C 552.941,11.337 555.32,11.907 557.441,13.095 C 559.566,14.286 561.222,15.892 562.46,18.013 C 563.652,20.083 564.273,22.411 564.273,24.946 C 564.273,25.774 564.273,26.501 564.117,27.122 L 541.917,27.122 L 541.917,22.411 L 559.152,22.411 L 557.91,24.895 L 557.91,24.481 C 557.855,22.981 557.495,21.688 556.82,20.497 C 556.148,19.356 555.269,18.427 554.128,17.806 C 552.992,17.134 551.749,16.821 550.351,16.821 C 548.956,16.821 547.66,17.184 546.472,17.856 C 545.331,18.528 544.402,19.513 543.781,20.704 C 543.109,21.946 542.796,23.29 542.796,24.845 C 542.796,26.395 543.109,27.794 543.781,28.985 C 544.453,30.227 545.331,31.157 546.472,31.829 C 547.609,32.501 548.902,32.864 550.351,32.864 C 551.8,32.864 553.249,32.556 554.441,31.88 C 555.632,31.259 556.511,30.431 557.027,29.45 L 563.703,29.45 C 562.722,32.087 561.066,34.212 558.632,35.868 C 556.253,37.52 553.456,38.349 550.351,38.349 C 547.765,38.349 545.386,37.782 543.265,36.591 Z"/><path d="M 568.773,11.852 L 574.98,11.852 L 574.98,37.727 L 568.773,37.727 Z M 574.152,17.079 C 575.085,15.27 576.328,13.923 577.777,12.942 C 579.226,11.958 580.882,11.493 582.691,11.493 L 582.691,17.856 C 581.089,17.856 579.691,18.169 578.499,18.79 C 577.308,19.411 576.429,20.29 575.859,21.427 C 575.292,22.567 574.98,23.86 574.98,25.36 L 572.187,23.446 C 572.55,21.063 573.222,18.997 574.152,17.184 Z"/><path d="M 589.761,37.207 C 588.312,36.484 587.171,35.449 586.343,34.207 C 585.515,32.914 585.101,31.566 585.101,30.066 L 591.363,30.066 C 591.363,30.945 591.675,31.672 592.296,32.293 C 592.917,32.859 593.695,33.172 594.675,33.172 C 595.503,33.172 596.23,32.914 596.851,32.445 C 597.472,31.98 597.73,31.359 597.73,30.637 C 597.73,29.809 597.366,29.082 596.589,28.566 C 595.816,28.047 594.73,27.582 593.331,27.219 C 591.054,26.652 589.14,25.77 587.691,24.527 C 586.241,23.289 585.515,21.527 585.515,19.199 C 585.515,17.594 585.929,16.145 586.757,14.957 C 587.585,13.715 588.671,12.832 590.07,12.211 C 591.468,11.594 592.968,11.281 594.573,11.281 C 596.28,11.281 597.831,11.645 599.23,12.367 C 600.628,13.094 601.714,14.023 602.491,15.266 C 603.269,16.508 603.683,17.801 603.683,19.25 L 597.417,19.25 C 597.417,18.527 597.159,17.852 596.589,17.336 C 596.023,16.82 595.351,16.508 594.468,16.508 C 593.695,16.508 593.019,16.715 592.503,17.18 C 591.984,17.648 591.726,18.164 591.726,18.785 C 591.726,19.664 592.14,20.391 592.917,20.906 C 593.695,21.426 594.831,21.891 596.331,22.254 C 598.714,22.82 600.577,23.754 601.972,24.941 C 603.37,26.184 604.042,27.895 604.042,30.168 C 604.042,31.879 603.628,33.328 602.8,34.516 C 601.972,35.758 600.835,36.691 599.386,37.363 C 597.937,38.035 596.331,38.398 594.573,38.398 C 592.812,38.398 591.21,38.035 589.761,37.258 Z"/></g></symbol><symbol id="lg-insights" viewBox="0 0 512.06 50.8"><g fill="#FFFFFF"><path d="M 40.684,20.648 L 40.684,7.09 L 27.13,7.09 Z M 40.684,20.648"/><path d="M 35.255,26.082 L 35.255,12.523 L 21.645,12.523 Z M 35.255,26.082"/><path d="M 46.173,15.164 L 46.173,1.605 L 32.614,1.605 Z M 46.173,15.164"/><path d="M 5.446,20.648 L 5.446,7.09 L 19.059,7.09 Z M 5.446,20.648"/><path d="M 10.934,26.082 L 10.934,12.523 L 24.493,12.523 Z M 10.934,26.082"/><path d="M 0.013,15.164 L 0.013,1.605 L 13.571,1.605 Z M 0.013,15.164"/><path d="M 40.684,28.719 L 40.684,42.277 L 27.13,42.277 Z M 40.684,28.719"/><path d="M 35.255,23.285 L 35.255,36.844 L 21.645,36.844 Z M 35.255,23.285"/><path d="M 46.173,34.207 L 46.173,47.766 L 32.614,47.766 Z M 46.173,34.207"/><path d="M 5.446,28.719 L 5.446,42.277 L 19.059,42.277 Z M 5.446,28.719"/><path d="M 10.934,23.285 L 10.934,36.844 L 24.493,36.844 Z M 10.934,23.285"/><path d="M 0.013,34.207 L 0.013,47.766 L 13.571,47.766 Z M 0.013,34.207"/></g>
+<g fill="#FFFFFF"><path d="M 80.489,8.59 C 77.54,8.59 74.794,9.266 72.415,10.66 C 70.036,12.059 68.118,13.973 66.774,16.355 C 65.427,18.734 64.755,21.477 64.755,24.426 C 64.755,27.375 65.427,30.066 66.774,32.5 C 68.118,34.879 70.036,36.797 72.415,38.191 C 74.794,39.59 77.54,40.262 80.489,40.262 C 83.438,40.262 86.13,39.59 88.509,38.191 C 90.888,36.797 92.805,34.879 94.149,32.5 C 95.497,30.121 96.169,27.375 96.169,24.426 C 96.169,21.477 95.497,18.785 94.149,16.355 C 92.805,13.973 90.888,12.059 88.509,10.66 C 86.13,9.266 83.438,8.59 80.489,8.59 Z M 80.434,33.277 C 78.833,33.277 77.333,32.863 76.091,32.137 C 74.794,31.359 73.759,30.273 73.036,28.93 C 72.309,27.582 71.895,26.082 71.895,24.426 C 71.895,22.77 72.259,21.219 73.036,19.926 C 73.759,18.578 74.794,17.492 76.141,16.715 C 77.434,15.941 78.934,15.578 80.54,15.578 C 82.145,15.578 83.645,15.992 84.888,16.715 C 86.18,17.492 87.216,18.578 87.938,19.926 C 88.665,21.27 89.079,22.77 89.079,24.426 C 89.079,26.082 88.716,27.637 87.938,28.93 C 87.216,30.273 86.18,31.359 84.833,32.137 C 83.54,32.914 82.04,33.277 80.434,33.277 Z M 80.434,33.277"/><path d="M 118.263,8.59 C 116.036,8.59 113.966,9.109 112.208,10.094 C 110.966,10.816 109.829,11.852 108.638,13.352 L 108.638,9.316 L 101.649,9.316 L 101.649,39.59 L 108.638,39.59 L 108.638,22.926 C 108.638,21.477 108.638,19.719 109.567,18.27 C 111.38,15.578 114.794,15.578 115.884,15.578 C 118.106,15.578 120.02,16.301 121.161,17.543 C 122.247,18.734 122.766,20.391 122.766,22.77 L 122.766,39.539 L 129.7,39.539 L 129.7,20.391 C 129.7,18.062 129.231,15.992 128.251,14.18 C 127.317,12.422 125.923,11.023 124.216,10.039 C 122.454,9.059 120.434,8.59 118.212,8.59 Z M 118.263,8.59"/><path d="M 146.313,8.59 C 139.43,8.59 135.345,12.059 135.345,17.805 C 135.345,22.77 138.708,25.773 145.954,27.223 L 147.505,27.531 C 151.024,28.258 152.266,29.137 152.266,30.949 C 152.266,33.016 150.454,34.258 147.399,34.258 C 143.571,34.258 141.399,32.449 140.778,28.672 L 134.309,30.43 C 135.239,36.641 140.001,40.211 147.399,40.211 C 154.802,40.211 159.044,36.535 159.044,30.379 C 159.044,24.219 154.595,22.254 147.864,20.961 L 146.313,20.648 C 144.141,20.234 142.122,19.562 142.122,17.391 C 142.122,15.578 143.622,14.543 146.313,14.543 C 149.262,14.543 150.97,15.941 151.54,18.785 L 158.059,16.664 C 156.716,11.594 152.317,8.59 146.313,8.59 Z M 146.313,8.59"/><path d="M 180.778,8.59 C 178.243,8.59 175.915,9.266 173.895,10.609 C 172.809,11.336 171.825,12.316 170.841,13.559 L 170.841,9.266 L 163.856,9.266 L 163.856,50.766 L 170.841,50.766 L 170.841,35.191 C 171.876,36.484 172.86,37.469 173.895,38.191 C 175.915,39.539 178.192,40.262 180.778,40.262 C 183.364,40.262 185.899,39.59 188.024,38.191 C 190.196,36.797 191.903,34.879 193.145,32.5 C 194.387,30.121 195.059,27.375 195.059,24.426 C 195.059,21.477 194.438,18.785 193.145,16.355 C 191.903,13.973 190.145,12.059 188.024,10.66 C 185.848,9.266 183.419,8.59 180.778,8.59 Z M 179.38,33.277 C 177.778,33.277 176.274,32.863 175.036,32.137 C 173.739,31.359 172.704,30.273 171.981,28.93 C 171.255,27.582 170.841,26.082 170.841,24.426 C 170.841,22.77 171.204,21.219 171.981,19.926 C 172.704,18.578 173.739,17.492 175.036,16.715 C 176.329,15.941 177.778,15.578 179.38,15.578 C 180.985,15.578 182.485,15.992 183.727,16.715 C 185.02,17.492 186.055,18.578 186.782,19.926 C 187.505,21.27 187.919,22.77 187.919,24.426 C 187.919,26.082 187.559,27.582 186.782,28.93 C 186.055,30.273 185.02,31.359 183.727,32.137 C 182.434,32.914 180.985,33.277 179.38,33.277 Z M 179.38,33.277"/><path d="M 201.993,8.539 L 201.993,14.852 L 217.309,14.852 L 217.052,18.992 L 209.391,18.992 C 207.376,18.992 205.563,19.406 203.907,20.285 C 202.251,21.168 200.958,22.355 199.973,23.859 C 199.095,25.254 198.524,27.48 198.524,29.602 C 198.524,31.723 199.095,33.898 199.923,35.293 C 200.852,36.797 202.145,38.039 203.802,38.863 C 205.458,39.746 207.321,40.16 209.341,40.16 C 211.356,40.16 213.22,39.746 214.825,38.863 C 216.067,38.246 217.102,37.312 218.137,36.07 L 218.137,39.484 L 228.071,39.484 L 228.071,32.965 L 224.45,32.965 L 224.45,8.59 L 201.938,8.59 Z M 210.79,34.258 C 209.755,34.258 208.927,34.105 208.305,33.742 C 207.427,33.223 205.927,32.035 205.927,29.551 C 205.927,27.273 207.22,25.824 208.305,25.309 C 209.083,24.945 209.911,24.789 210.841,24.789 L 217.36,24.789 L 217.36,29.602 C 217.36,30.586 217.052,31.516 216.532,32.137 C 216.016,32.809 215.239,33.379 214.255,33.742 C 213.274,34.105 212.134,34.258 210.841,34.258 Z M 210.79,34.258"/><path d="M 246.032,8.59 C 243.134,8.59 240.442,9.266 238.063,10.66 C 235.68,12.059 233.766,13.973 232.423,16.355 C 231.075,18.734 230.403,21.477 230.403,24.426 C 230.403,27.375 231.075,30.066 232.423,32.5 C 233.766,34.879 235.68,36.797 238.063,38.191 C 240.442,39.59 243.134,40.262 246.032,40.262 C 248.567,40.262 251.001,39.746 253.122,38.711 C 255.294,37.676 257.106,36.176 258.505,34.312 C 259.954,32.395 260.884,30.223 261.403,27.895 L 254.052,27.895 C 253.38,29.551 252.345,30.895 250.946,31.879 C 249.501,32.863 247.895,33.379 246.032,33.379 C 244.481,33.379 242.977,33.016 241.684,32.242 C 240.391,31.516 239.356,30.43 238.579,29.031 C 237.856,27.688 237.442,26.133 237.442,24.48 C 237.442,22.824 237.805,21.27 238.579,19.926 C 239.305,18.578 240.391,17.492 241.684,16.715 C 242.977,15.992 244.427,15.578 246.032,15.578 C 247.895,15.578 249.501,16.094 250.946,17.078 C 252.345,18.062 253.43,19.406 254.052,21.062 L 261.403,21.062 C 260.934,18.684 260.005,16.508 258.555,14.645 C 257.106,12.781 255.294,11.281 253.173,10.246 C 251.001,9.211 248.618,8.695 246.083,8.695 Z M 246.032,8.59"/><path d="M 281.274,8.59 C 278.38,8.59 275.688,9.266 273.305,10.66 C 270.927,12.059 269.012,13.973 267.665,16.355 C 266.321,18.734 265.649,21.477 265.649,24.426 C 265.649,27.375 266.321,30.066 267.665,32.5 C 269.012,34.879 270.927,36.797 273.305,38.191 C 275.688,39.59 278.43,40.262 281.329,40.262 C 284.899,40.262 288.055,39.277 290.747,37.363 C 293.438,35.449 295.352,32.914 296.489,29.914 L 288.934,29.914 C 288.313,31.051 287.333,32.035 285.985,32.758 C 284.641,33.484 283.087,33.898 281.38,33.898 C 279.673,33.898 278.223,33.484 276.93,32.656 C 275.634,31.828 274.598,30.688 273.825,29.293 C 273.462,28.617 273.204,27.844 272.997,27.016 L 296.802,27.016 C 296.903,26.34 296.958,25.461 296.958,24.48 C 296.958,21.527 296.286,18.785 294.938,16.406 C 293.595,13.973 291.677,12.059 289.298,10.715 C 286.919,9.316 284.227,8.645 281.274,8.645 Z M 289.454,21.527 L 273.048,21.527 C 273.255,20.648 273.512,20.078 273.77,19.512 C 274.497,18.113 275.583,16.977 276.876,16.148 C 278.173,15.32 279.673,14.906 281.274,14.906 C 282.88,14.906 284.278,15.32 285.571,16.043 C 286.864,16.82 287.899,17.906 288.626,19.25 C 288.985,19.926 289.298,20.648 289.454,21.477 Z M 289.454,21.527"/></g>
+<path fill="#FFFFFF" d="M 315.376,45.848 L 317.755,45.848 L 317.755,3.727 L 315.376,3.727 Z M 315.376,45.848"/>
+<g fill="currentColor" fill-rule="nonzero"><path d="M 336.611,6.676 C 335.884,5.953 335.47,5.02 335.47,3.883 C 335.47,2.742 335.833,1.863 336.611,1.137 C 337.333,0.414 338.267,0 339.404,0 C 340.544,0 341.474,0.363 342.2,1.137 C 342.923,1.863 343.337,2.793 343.337,3.883 C 343.337,4.969 342.978,5.953 342.2,6.676 C 341.474,7.398 340.544,7.812 339.404,7.812 C 338.267,7.812 337.333,7.453 336.611,6.676 Z M 336.298,11.852 L 342.509,11.852 L 342.509,37.727 L 336.298,37.727 Z"/><path d="M 348.507,11.852 L 354.718,11.852 L 354.718,37.727 L 348.507,37.727 Z M 365.484,18.887 C 364.394,17.75 362.894,17.234 361.081,17.234 C 359.788,17.234 358.652,17.492 357.718,18.008 C 356.788,18.527 356.011,19.25 355.495,20.184 C 354.976,21.113 354.718,22.254 354.718,23.496 L 351.925,22.199 C 352.285,19.922 352.956,17.957 353.941,16.352 C 354.976,14.695 356.269,13.453 357.824,12.574 C 359.374,11.695 361.136,11.281 363.152,11.281 C 365.171,11.281 366.933,11.695 368.484,12.523 C 370.035,13.352 371.226,14.543 372.054,16.094 C 372.882,17.648 373.347,19.406 373.347,21.371 L 373.347,37.777 L 367.191,37.777 L 367.191,23.391 C 367.191,21.527 366.62,20.027 365.535,18.941 Z"/><path d="M 382.157,37.207 C 380.708,36.484 379.567,35.449 378.739,34.207 C 377.911,32.914 377.497,31.566 377.497,30.066 L 383.759,30.066 C 383.759,30.945 384.071,31.672 384.692,32.293 C 385.313,32.859 386.091,33.172 387.071,33.172 C 387.899,33.172 388.626,32.914 389.247,32.445 C 389.868,31.98 390.126,31.359 390.126,30.637 C 390.126,29.809 389.763,29.082 388.985,28.566 C 388.212,28.047 387.126,27.582 385.728,27.219 C 383.45,26.652 381.536,25.77 380.087,24.527 C 378.638,23.289 377.911,21.527 377.911,19.199 C 377.911,17.594 378.325,16.145 379.153,14.957 C 379.981,13.715 381.067,12.832 382.466,12.211 C 383.864,11.594 385.364,11.281 386.97,11.281 C 388.677,11.281 390.228,11.645 391.626,12.367 C 393.024,13.094 394.11,14.023 394.888,15.266 C 395.665,16.508 396.079,17.801 396.079,19.25 L 389.813,19.25 C 389.813,18.527 389.556,17.852 388.985,17.336 C 388.419,16.82 387.747,16.508 386.864,16.508 C 386.091,16.508 385.415,16.715 384.899,17.18 C 384.38,17.648 384.122,18.164 384.122,18.785 C 384.122,19.664 384.536,20.391 385.313,20.906 C 386.091,21.426 387.228,21.891 388.728,22.254 C 391.11,22.82 392.974,23.754 394.368,24.941 C 395.767,26.184 396.438,27.895 396.438,30.168 C 396.438,31.879 396.024,33.328 395.196,34.516 C 394.368,35.758 393.231,36.691 391.782,37.363 C 390.333,38.035 388.728,38.398 386.97,38.398 C 385.208,38.398 383.606,38.035 382.157,37.258 Z"/><path d="M 401.049,6.676 C 400.323,5.953 399.908,5.02 399.908,3.883 C 399.908,2.742 400.272,1.863 401.049,1.137 C 401.772,0.414 402.705,0 403.842,0 C 404.983,0 405.912,0.363 406.639,1.137 C 407.362,1.863 407.776,2.793 407.776,3.883 C 407.776,4.969 407.416,5.953 406.639,6.676 C 405.912,7.398 404.983,7.812 403.842,7.812 C 402.705,7.812 401.772,7.453 401.049,6.676 Z M 400.737,11.852 L 406.948,11.852 L 406.948,37.727 L 400.737,37.727 Z"/><path d="M 417.557,36.536 C 415.643,35.348 414.088,33.743 413.002,31.672 C 411.916,29.602 411.346,27.325 411.346,24.79 C 411.346,22.254 411.916,19.926 413.002,17.907 C 414.088,15.891 415.643,14.235 417.557,13.043 C 419.471,11.852 421.646,11.282 424.025,11.282 C 426.404,11.282 428.322,11.852 430.08,13.043 C 431.838,14.235 433.185,15.836 434.17,17.907 C 435.15,19.977 435.619,22.305 435.619,24.84 C 435.619,27.379 435.15,29.707 434.17,31.778 C 433.185,33.848 431.838,35.45 430.08,36.641 C 428.322,37.832 426.303,38.399 424.025,38.399 C 421.748,38.399 419.525,37.832 417.557,36.641 Z M 428.994,31.364 C 430.131,30.688 431.064,29.809 431.685,28.672 C 432.357,27.532 432.666,26.239 432.666,24.79 C 432.666,23.34 432.357,22.098 431.685,20.911 C 431.01,19.77 430.131,18.84 428.994,18.219 C 427.853,17.543 426.56,17.235 425.162,17.235 C 423.768,17.235 422.471,17.543 421.283,18.219 C 420.146,18.891 419.213,19.77 418.592,20.911 C 417.92,22.047 417.607,23.34 417.607,24.79 C 417.607,26.239 417.92,27.481 418.592,28.672 C 419.264,29.809 420.146,30.743 421.283,31.364 C 422.42,31.985 423.713,32.344 425.111,32.344 C 426.51,32.344 427.803,32.036 428.994,31.364 Z M 432.721,11.852 L 438.877,11.852 L 438.877,38.327 A 13.1,9.6 0 0,1 425.777,47.927 A 13.1,9.6 0 0,1 412.677,38.327 L 419.049,38.327 A 7.044,6.2 0 0,0 425.677,42.427 A 7.044,6.2 0 0,0 432.721,36.227 Z"/><path d="M 444.517,1.192 L 450.728,1.192 L 450.728,37.727 L 444.517,37.727 Z M 461.493,18.887 C 460.404,17.75 458.904,17.234 457.091,17.234 C 455.798,17.234 454.661,17.492 453.728,18.008 C 452.798,18.527 452.021,19.25 451.505,20.184 C 450.986,21.113 450.728,22.254 450.728,23.496 L 447.935,22.199 C 448.294,19.922 448.966,17.957 449.95,16.352 C 450.986,14.695 452.279,13.453 453.833,12.574 C 455.384,11.695 457.146,11.281 459.161,11.281 C 461.181,11.281 462.943,11.695 464.493,12.523 C 466.044,13.352 467.236,14.543 468.064,16.094 C 468.892,17.648 469.357,19.406 469.357,21.371 L 469.357,37.777 L 463.2,37.777 L 463.2,23.391 C 463.2,21.527 462.63,20.027 461.544,18.941 Z"/><path d="M 473.077,11.852 L 490.569,11.852 L 490.569,17.493 L 473.077,17.493 Z M 477.788,4.247 L 483.995,4.247 L 483.995,35.04 L 481.202,32.087 L 490.569,32.087 L 490.569,37.727 L 477.788,37.727 Z"/><path d="M 497.779,37.207 C 496.33,36.484 495.189,35.449 494.361,34.207 C 493.533,32.914 493.119,31.566 493.119,30.066 L 499.381,30.066 C 499.381,30.945 499.693,31.672 500.314,32.293 C 500.935,32.859 501.713,33.172 502.693,33.172 C 503.521,33.172 504.248,32.914 504.869,32.445 C 505.49,31.98 505.748,31.359 505.748,30.637 C 505.748,29.809 505.385,29.082 504.607,28.566 C 503.834,28.047 502.748,27.582 501.349,27.219 C 499.072,26.652 497.158,25.77 495.709,24.527 C 494.26,23.289 493.533,21.527 493.533,19.199 C 493.533,17.594 493.947,16.145 494.775,14.957 C 495.603,13.715 496.689,12.832 498.088,12.211 C 499.486,11.594 500.986,11.281 502.592,11.281 C 504.299,11.281 505.849,11.645 507.248,12.367 C 508.646,13.094 509.732,14.023 510.51,15.266 C 511.287,16.508 511.701,17.801 511.701,19.25 L 505.435,19.25 C 505.435,18.527 505.178,17.852 504.607,17.336 C 504.041,16.82 503.369,16.508 502.486,16.508 C 501.713,16.508 501.037,16.715 500.521,17.18 C 500.002,17.648 499.744,18.164 499.744,18.785 C 499.744,19.664 500.158,20.391 500.935,20.906 C 501.713,21.426 502.849,21.891 504.349,22.254 C 506.732,22.82 508.595,23.754 509.99,24.941 C 511.388,26.184 512.06,27.895 512.06,30.168 C 512.06,31.879 511.646,33.328 510.818,34.516 C 509.99,35.758 508.853,36.691 507.404,37.363 C 505.955,38.035 504.349,38.398 502.592,38.398 C 500.83,38.398 499.228,38.035 497.779,37.258 Z"/></g></symbol></defs></svg>
 
-    <main class="main-content">
-        <div class="hero-section">
-            <div class="overlay-text">where vision is LIVED</div>
-            <div class="hero-image-container">
-                <img src="assets/hero-image.jpg" alt="onSpace collective" class="hero-image">
-            </div>
-        </div>
-    </main>
+<a class="skip" href="#content">Skip to content</a>
 
-    <footer class="mobile-social-footer">
-        <div class="social-icons">
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
-        </div>
-    </footer>
+<header class="top">
+  <a class="brand" href="#home"><img src="assets/site/logo-white.png" width="566" height="163" alt="onspace collective, home"></a>
+  <nav aria-label="Main"><ul>
+    <li><a class="link" data-nav="about" href="#about">About</a></li>
+    <li><a class="link" data-nav="visions" href="#visions">Visions</a></li>
+    <li><a class="link" data-nav="encounters" href="#encounters">Encounters</a></li>
+    <li><a class="link" data-nav="insights" href="#insights">Insights</a></li>
+    <li><a class="link" data-nav="contact" href="#contact">Contact</a></li>
+  </ul></nav>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+</header>
+<div class="sheet" id="sheet">
+  <a href="#home">Home</a><a href="#about">About</a><a href="#visions">Visions</a><a href="#encounters">Encounters</a><a href="#insights">Insights</a><a href="#contact">Contact</a>
+</div>
+
+<main id="content">
+
+<!-- ================= HOME ================= -->
+<div class="view" data-view="home">
+  <div class="run" id="run">
+    <section class="stage" id="stage" data-focus="words" aria-label="Introduction">
+      <div class="plate" id="plate" aria-hidden="true"><div class="breath"><i class="soft"></i><i class="crisp" id="crisp"></i></div></div>
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="lead" id="lead"><div class="lead-in">
+        <h1><span>where vision</span><span>is LIVED</span></h1>
+        <p>A Creative Project Group working across borders</p>
+        <p>London. Seoul. Everywhere in between.</p>
+      </div></div>
+      <div class="hint t-label" id="hint" aria-hidden="true"><b></b>Scroll</div>
+    </section>
+  </div>
+
+  <section class="lab" id="lab-visions" data-lab="visions" data-base="assets/site/lab/visions/" style="--k:var(--cyan)" aria-label="onSpace Visions">
+    <div class="l-hero">
+      <div class="l-pic" aria-hidden="true" style="--tiny:url('assets/site/lab/visions/hero-tiny.webp')"><img src="assets/site/lab/visions/hero-800.webp" srcset="assets/site/lab/visions/hero-800.webp 800w, assets/site/lab/visions/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="l-reel" aria-hidden="true" data-clips="[{&quot;src&quot;: &quot;c01.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 536}, {&quot;src&quot;: &quot;c02.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c03.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c04.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 684}, {&quot;src&quot;: &quot;c05.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 536}, {&quot;src&quot;: &quot;c06.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c07.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c08.mp4&quot;, &quot;w&quot;: 864, &quot;h&quot;: 1080}, {&quot;src&quot;: &quot;c09.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c10.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 866}, {&quot;src&quot;: &quot;c11.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 544}, {&quot;src&quot;: &quot;c13.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 680}]"><canvas width="32" height="18"></canvas><video muted playsinline preload="none"></video><video muted playsinline preload="none"></video></div>
+      <div class="l-hero-in">
+        <h2><svg viewBox="0 0 489.22 50.8" role="img" aria-label="onSpace Visions" style="--ar:9.63;color:var(--cyan)"><use href="#lg-visions"/></svg></h2>
+        <p>Commercials, fashion films, social content and AI film, from concept to final cut.</p>
+      </div>
+    </div>
+    <div class="l-values">
+      <p class="l-foc">Technology moves on.</p><p class="l-foc">Trends change.</p><p class="l-foc">The idea is still what matters.</p>
+    </div>
+    <div class="l-flow">
+    <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/visions/f1-800.webp" srcset="assets/site/lab/visions/f1-800.webp 800w, assets/site/lab/visions/f1.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy" style="object-position:50% 30%"></div><figcaption>Sport</figcaption></figure>
+    <figure class="l-shot left l-foc"><div class="l-frame"><img src="assets/site/lab/visions/f2-800.webp" srcset="assets/site/lab/visions/f2-800.webp 800w, assets/site/lab/visions/f2.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="2400" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>On set</figcaption></figure>
+    <figure class="l-shot right l-foc"><div class="l-frame"><img src="assets/site/lab/visions/f3-800.webp" srcset="assets/site/lab/visions/f3-800.webp 800w, assets/site/lab/visions/f3.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="900" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Live</figcaption></figure>
+    <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/visions/f4-800.webp" srcset="assets/site/lab/visions/f4-800.webp 800w, assets/site/lab/visions/f4.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" style="object-position:50% 40%"></div><figcaption>Broadcast</figcaption></figure>
+    </div>
+    <div class="l-close">
+      <p class="t-display">Bring us the idea. We take it from concept to final cut.</p>
+      <a class="link go" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+  <section class="lab" id="lab-encounters" data-lab="encounters" data-base="assets/site/lab/encounters/" style="--k:var(--violet)" aria-label="onSpace Encounters">
+    <div class="l-hero">
+      <div class="l-pic" aria-hidden="true" style="--tiny:url('assets/site/lab/encounters/hero-tiny.webp')"><img src="assets/site/lab/encounters/hero-800.webp" srcset="assets/site/lab/encounters/hero-800.webp 800w, assets/site/lab/encounters/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="l-reel" aria-hidden="true" data-clips="[{&quot;src&quot;: &quot;c01.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c02.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c03.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c04.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c05.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c06.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}, {&quot;src&quot;: &quot;c07.mp4&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 720}]"><canvas width="32" height="18"></canvas><video muted playsinline preload="none"></video><video muted playsinline preload="none"></video></div>
+      <div class="l-hero-in">
+        <h2><svg viewBox="0 0 604.04 50.8" role="img" aria-label="onSpace Encounters" style="--ar:11.891;color:var(--violet)"><use href="#lg-encounters"/></svg></h2>
+        <p>Exhibitions, theatre, musicals and classical concerts, developed for audiences in the UK and Korea.</p>
+      </div>
+    </div>
+    <div class="l-values">
+      <p class="l-foc">What is familiar to me</p><p class="l-foc">becomes inspiration to someone else,</p><p class="l-foc">and the material for something new.</p>
+    </div>
+    <div class="l-flow">
+    <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/encounters/f1-800.webp" srcset="assets/site/lab/encounters/f1-800.webp 800w, assets/site/lab/encounters/f1.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy" style="object-position:50% 40%"></div><figcaption>Stage</figcaption></figure>
+    <figure class="l-shot left l-foc"><div class="l-frame"><img src="assets/site/lab/encounters/f2-800.webp" srcset="assets/site/lab/encounters/f2-800.webp 800w, assets/site/lab/encounters/f2.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Gallery</figcaption></figure>
+    <figure class="l-shot right l-foc"><div class="l-frame"><img src="assets/site/lab/encounters/f3-800.webp" srcset="assets/site/lab/encounters/f3-800.webp 800w, assets/site/lab/encounters/f3.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1060" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Music</figcaption></figure>
+    <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/encounters/f4-800.webp" srcset="assets/site/lab/encounters/f4-800.webp 800w, assets/site/lab/encounters/f4.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy" style="object-position:50% 45%"></div><figcaption>Showcase</figcaption></figure>
+    </div>
+    <div class="l-close">
+      <p class="t-display">Two cities, one audience at a time.</p>
+      <a class="link go" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+  <section class="lab" id="lab-insights" data-lab="insights" data-base="assets/site/lab/insights/" style="--k:var(--yellow)" aria-label="onSpace Insights">
+    <div class="l-hero">
+      <div class="l-pic" aria-hidden="true" style="--tiny:url('assets/site/lab/insights/hero-tiny.webp')"><img src="assets/site/lab/insights/hero-800.webp" srcset="assets/site/lab/insights/hero-800.webp 800w, assets/site/lab/insights/hero.webp 1920w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 50%"></div>
+      <div class="l-hero-in">
+        <h2><svg viewBox="0 0 512.06 50.8" role="img" aria-label="onSpace Insights" style="--ar:10.08;color:var(--yellow)"><use href="#lg-insights"/></svg></h2>
+        <p>Training and consulting in content strategy and production, for companies and creators.</p>
+      </div>
+    </div>
+    <div class="l-values">
+      <p class="l-foc">You have the idea.</p><p class="l-foc">You are not sure where to start.</p><p class="l-foc">That is where we come in.</p>
+    </div>
+    <div class="l-flow">
+    <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/insights/f1-800.webp" srcset="assets/site/lab/insights/f1-800.webp 800w, assets/site/lab/insights/f1.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Tools</figcaption></figure>
+    <figure class="l-shot left l-foc"><div class="l-frame"><img src="assets/site/lab/insights/f2-800.webp" srcset="assets/site/lab/insights/f2-800.webp 800w, assets/site/lab/insights/f2.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1060" alt="" loading="lazy" style="object-position:40% 50%"></div><figcaption>Practice</figcaption></figure>
+    <figure class="l-shot right l-foc"><div class="l-frame"><img src="assets/site/lab/insights/f3-800.webp" srcset="assets/site/lab/insights/f3-800.webp 800w, assets/site/lab/insights/f3.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>Craft</figcaption></figure>
+    <figure class="l-shot full l-foc"><div class="l-frame"><img src="assets/site/lab/insights/f4-800.webp" srcset="assets/site/lab/insights/f4-800.webp 800w, assets/site/lab/insights/f4.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 60%"></div><figcaption>Start</figcaption></figure>
+    </div>
+    <div class="l-close">
+      <p class="t-display">Start with a conversation.</p>
+      <a class="link go" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+  <section class="close" id="close" aria-labelledby="closeH">
+    <div class="plate" aria-hidden="true"><i class="soft"></i><i class="crisp"></i></div>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="close-in">
+      <h2 class="t-display" id="closeH">We bring creative individuals together as one team, and make ideas happen.</h2>
+      <a class="btn" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="view light" data-view="about">
+  <section class="wrap">
+    <div class="page-head"><h1 class="t-display">About</h1></div>
+    <div class="grid about-intro">
+      <p class="t-h2">onSpace Collective is a creative project group based in London and Seoul, developing and producing projects around the world. We make fashion campaigns, TV commercials, social content and AI animation. We develop exhibitions and performances for audiences in the UK and Korea. We train and advise companies and individuals on making content of their own. Every project has a dedicated team, responsible from concept through direction to delivery.</p>
+    </div>
+    <div class="grid pair">
+      <h2 class="t-h2">Mission</h2>
+      <div class="body"><p class="t-h1">We bring creative individuals together as one team, and make ideas happen.</p></div>
+      <h2 class="t-h2">Vision</h2>
+      <div class="body"><p class="t-h1">A world where every creative vision finds the people and the space to be lived.</p></div>
+    </div>
+    <div class="grid pair">
+      <h2 class="t-h2">Why LIVED</h2>
+      <div class="body">
+        <p>Henri Lefebvre was interested in how people reshape a space around their own needs until it becomes theirs. Space is made not only on the drawing board, but in the experience and imagination of those who live in it.</p>
+        <p>onSpace Collective believes the same is true of creative work. A skill, a form, a place or a story that is familiar to one person takes on new meaning in the hands of another. We set up those encounters, and hope that what comes out of them is made new again in the lives of its audience. That is what we mean by "where vision is LIVED".</p>
+      </div>
+    </div>
+  </section>
+  <section class="manifesto" aria-label="Manifesto">
+    <div class="wrap focus-set by-scroll" id="maniSet">
+      <p class="t-h1 focusable">Experience and knowledge, skill and imagination meet here.</p>
+      <p class="t-h1 focusable">What is familiar to me becomes inspiration to someone else,</p>
+      <p class="t-h1 focusable">and the material for something new.</p>
+      <p class="t-h1 focusable gap">Creative individuals meet, and become a team.</p>
+      <p class="t-h1 focusable">What we make together earns its place in the world,</p>
+      <p class="t-h1 focusable">and carries us on to the next idea.</p>
+      <p class="t-h1 focusable gap">We make it with respect, with honesty,</p>
+      <p class="t-h1 focusable">and to a standard we can stand behind.</p>
+      <p class="t-h1 focusable">That is how vision is lived.</p>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="grid pair" style="border-top:0">
+      <h2 class="t-h2">Values</h2>
+      <ul class="body values">
+        <li><strong>Creativity</strong><p>We find the new in the familiar.</p></li>
+        <li><strong>Authenticity</strong><p>We make what we believe in.</p></li>
+        <li><strong>Dignity</strong><p>We value the ability and the ideas of everyone we work with.</p></li>
+        <li><strong>Integrity</strong><p>We only put out work we can stand behind.</p></li>
+      </ul>
+    </div>
+    <div class="grid pair">
+      <h2 class="t-h2">How we work</h2>
+      <ul class="body steps">
+        <li><b>Concept</b><span>We start from the people we want to work with, and propose a plan built around what that team can do.</span></li>
+        <li><b>Direction</b><span>One dedicated team carries the project, so the idea that was agreed is the idea that gets made.</span></li>
+        <li><b>Delivery</b><span>We hand over work we can stand behind, whatever the budget.</span></li>
+      </ul>
+    </div>
+    <div class="grid pair">
+      <h2 class="t-h2">Founder</h2>
+      <div class="body">
+        <p class="t-h1">Jo Min</p>
+        <p style="margin-top:16px"><a class="link go" href="/jo">Portfolio <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="view light" data-view="contact">
+  <section class="wrap">
+    <div class="page-head"><h1 class="t-display">Contact</h1></div>
+    <form class="grid contact-body" id="form" novalidate data-to="jo.min@onspace.uk">
+      <fieldset class="kinds">
+        <legend class="t-h2">What is it about?</legend>
+        <label style="--k:var(--cyan)"><input type="radio" name="kind" id="kind-production" value="production" aria-label="Production"><strong>Production <i aria-hidden="true"></i></strong><span class="muted">Commercials, fashion films, social content, AI film. <span class="nb">onSpace Visions</span></span></label>
+        <label style="--k:var(--violet)"><input type="radio" name="kind" id="kind-culture" value="culture" aria-label="Exhibitions and performances"><strong>Exhibitions and performances <i aria-hidden="true"></i></strong><span class="muted">Exhibitions, theatre, musicals, classical concerts. <span class="nb">onSpace Encounters</span></span></label>
+        <label style="--k:var(--yellow)"><input type="radio" name="kind" id="kind-training" value="training" aria-label="Training and consulting"><strong>Training and consulting <i aria-hidden="true"></i></strong><span class="muted">Content strategy and production. <span class="nb">onSpace Insights</span></span></label>
+      </fieldset>
+      <div class="form">
+        <label class="field"><span>Your name</span><input type="text" id="f-name" aria-label="Your name" autocomplete="name"></label>
+        <label class="field"><span>Email</span><input type="email" id="f-email" aria-label="Email" autocomplete="email"></label>
+        <label class="field"><span>Tell us about the project</span><textarea id="f-message" aria-label="Tell us about the project"></textarea></label>
+        <button class="btn" type="submit">Write the email <span aria-hidden="true">&rarr;</span></button>
+        <p class="sent" id="sent" role="status"></p>
+      </div>
+      <div class="legal">
+        <p class="muted">The button opens your own email app with the message filled in. Nothing is stored on this site.</p>
+        <p>Or write to <a class="link" id="mailLink" href="mailto:jo.min@onspace.uk">jo.min@onspace.uk</a></p>
+      </div>
+    </form>
+  </section>
+</div>
+
+</main>
+
+<footer id="foot">
+  <span>London. Seoul. Everywhere in between.</span>
+  <span>onspace.uk</span>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const main = $('main'), foot = $('#foot'), sheet = $('#sheet'), menuBtn = $('#menuBtn');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const q = new URLSearchParams(location.search), shot = q.get('shot');   // only for still captures
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const span = (v, a, b) => clamp((v - a) / (b - a));
+
+  /* ---------- routing: plain #names, changed with a pull of focus ---------- */
+  const LINES = {
+    visions: 'Commercials, fashion films, social content and AI film, from concept to final cut.',
+    encounters: 'Exhibitions, theatre, musicals and classical concerts, developed for audiences in the UK and Korea.',
+    insights: 'Training and consulting in content strategy and production, for companies and creators.'
+  };
+  let current = null;
+  const LABKEYS = ['visions', 'encounters', 'insights'];
+  function toAnchor(a, smooth) {                        // a label is a place on Home, not a page of its own
+    const el = a && $('#lab-' + a), y = el ? el.getBoundingClientRect().top + scrollY : 0;
+    scrollTo({ top: y, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function parse() {
+    const h = q.get('v') || (location.hash || '#home').slice(1);
+    if (LABKEYS.includes(h)) return { view: 'home', anchor: h };
+    if (h === 'collective') return { view: 'about' };            // an address from the earlier site
+    return { view: ['home', 'about', 'contact'].includes(h) ? h : 'home' };
+  }
+  const bar = $('.top');
+  function tone() {                                     // the header takes a backing once content can pass under it, in the colour of what is behind
+    const solid = current === 'home' ? run.getBoundingClientRect().bottom < 96 : scrollY > 16;
+    const under = document.elementsFromPoint(innerWidth / 2, 32).find(e => !bar.contains(e) && !sheet.contains(e));
+    const dark = !under || !!under.closest('.manifesto') || !under.closest('.light');
+    bar.classList.toggle('solid', solid); bar.classList.toggle('over-light', !dark);
+  }
+  function show(r) {
+    $$('.view').forEach(v => v.classList.toggle('on', v.dataset.view === r.view));
+    const light = $('.view.on').classList.contains('light');
+    document.documentElement.style.background = light ? '#fff' : '#000';
+    foot.className = light ? 'light' : '';
+    $$('[data-nav]').forEach(a => a.dataset.nav === r.view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    scrollTo(0, 0);
+    current = r.view;
+    if (r.view === 'home' && r.anchor) toAnchor(r.anchor, false);
+    onScroll();
+  }
+  function route() {
+    const r = parse();
+    sheet.classList.toggle('open', false); bar.classList.toggle('sheet-open', false); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu';
+    if (current === r.view) { if (r.view === 'home') toAnchor(r.anchor, true); return; }
+    if (current === null || reduce) { show(r); return; }
+    main.classList.add('pull');
+    setTimeout(() => { show(r); requestAnimationFrame(() => main.classList.remove('pull')); }, 320);
+  }
+  addEventListener('hashchange', route);
+  document.addEventListener('click', e => {             // the same link again: the address does not change, so move by hand
+    const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute('href') !== location.hash) return;
+    const h = location.hash.slice(1); if (current === 'home' && (h === 'home' || LABKEYS.includes(h))) { toAnchor(LABKEYS.includes(h) ? h : '', true); sheet.classList.remove('open'); bar.classList.remove('sheet-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu'; }
+  });
+  menuBtn.addEventListener('click', () => { const o = sheet.classList.toggle('open'); bar.classList.toggle('sheet-open', o); menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.textContent = o ? 'Close' : 'Menu'; });
+
+  /* ---------- first screen: focus on the tape follows the pointer, rests on the words ---------- */
+  const stage = $('#stage'), run = $('#run'), plate = $('#plate'), crisp = $('#crisp');
+  const lead = $('#lead'), hint = $('#hint');
+  const f = { x: innerWidth * .62, y: innerHeight * .4, tx: innerWidth * .62, ty: innerHeight * .4, r: 0, tr: 0 };
+  let restTimer = 0, p = 0, through = false;
+  const maxR = () => Math.max(innerWidth, innerHeight) * (innerWidth < 760 ? .4 : .28);
+  function focusTape(x, y, hold) {
+    if (p > .12) return;
+    f.tx = x; f.ty = y; f.tr = maxR(); stage.dataset.focus = 'tape';
+    clearTimeout(restTimer); restTimer = setTimeout(focusWords, hold);
+  }
+  function focusWords() { f.tr = 0; stage.dataset.focus = 'words'; }
+  /* left alone, the lens keeps working: it racks from the words to a mark on the tape, drifts, and comes back */
+  const SPOTS = [[.68, .38], [.5, .64], [.82, .6]];
+  let idleT = 0, driftT = 0, spot = 0;
+  function idle(wait) {
+    clearTimeout(idleT); clearTimeout(driftT); if (reduce) return;
+    idleT = setTimeout(() => {
+      if (current === 'home' && p <= .12 && !document.hidden) {
+        const [x, y] = SPOTS[spot++ % SPOTS.length];
+        focusTape(innerWidth * x, innerHeight * y, 2800);
+        driftT = setTimeout(() => { f.tx += innerWidth * .09; f.ty -= innerHeight * .05; }, 500);
+      }
+      idle(6200);
+    }, wait);
+  }
+  if (!reduce) {
+    if (fine) stage.addEventListener('pointermove', e => { focusTape(e.clientX, e.clientY, 1100); idle(4500); });
+    stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { focusTape(e.clientX, e.clientY, 2200); idle(5500); } });
+    stage.addEventListener('pointerleave', focusWords);
+  }
+  function onScroll() {
+    tone();
+    if (current !== 'home') { $$('[data-nav]').forEach(a => LABKEYS.includes(a.dataset.nav) && a.removeAttribute('aria-current')); return; }
+    const total = run.offsetHeight - innerHeight;
+    const raw = clamp(-run.getBoundingClientRect().top / total);
+    p = shot === 'mid' ? .5 : shot === 'end' ? 1 : raw * .5;   // the tape grows and thins out while the first label comes up over it
+    labScroll();
+    if (p > .12 && p < .62) {                           // passing through: the whole tape comes sharp while it grows
+      clearTimeout(restTimer); through = true; stage.dataset.focus = 'tape';
+      f.tx = innerWidth * .5; f.ty = innerHeight * .45; f.tr = Math.max(innerWidth, innerHeight) * 1.1;
+    } else if (through || p >= .62) { through = false; focusWords(); }
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  function frame() {
+    if (current === 'home' && run.getBoundingClientRect().bottom > 0) {
+      f.x += (f.tx - f.x) * (reduce ? 1 : .09); f.y += (f.ty - f.y) * (reduce ? 1 : .09); f.r += (f.tr - f.r) * (reduce ? 1 : .07);
+      const b = crisp.getBoundingClientRect(), sc = b.width / crisp.offsetWidth || 1;
+      crisp.style.setProperty('--fx', ((f.x - b.left) / sc).toFixed(1) + 'px');
+      crisp.style.setProperty('--fy', ((f.y - b.top) / sc).toFixed(1) + 'px');
+      crisp.style.setProperty('--fr', (f.r / sc).toFixed(1) + 'px');
+      const t = span(p, .08, .8), e = t * t * (3 - 2 * t);
+      plate.style.setProperty('--s', (1 + e * (reduce ? 0 : 1.6)).toFixed(4));
+      plate.style.opacity = (1 - span(p, .3, .72)).toFixed(3);
+      lead.style.opacity = (1 - span(p, .02, .22)).toFixed(3);
+      lead.style.transform = `translateY(${(-40 * span(p, .02, .22)).toFixed(1)}px)`;
+      hint.style.opacity = (1 - span(p, 0, .1)).toFixed(3);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- closing screen: the same lens, on the same tape ---------- */
+  const close = $('#close'), closeCrisp = $('.crisp', close);
+  if (fine && !reduce) close.addEventListener('pointermove', e => {
+    const b = closeCrisp.getBoundingClientRect(), sc = b.width / closeCrisp.offsetWidth || 1;
+    close.style.setProperty('--fx', ((e.clientX - b.left) / sc).toFixed(0) + 'px');
+    close.style.setProperty('--fy', ((e.clientY - b.top) / sc).toFixed(0) + 'px');
+  });
+
+  /* ---------- without a mouse, focus goes to whatever is nearest the middle of the screen ---------- */
+  if (!fine) $$('.focus-set').forEach(s => s.classList.add('by-scroll'));
+  const mk = m => new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('infocus', e.isIntersecting)), { rootMargin: m });
+  const ioLine = mk('-40% 0px -40% 0px'), ioCard = mk('-25% 0px -25% 0px');
+  $$('.focus-set.by-scroll .focusable').forEach(el => (el.matches('.manifesto p') ? ioLine : ioCard).observe(el));
+
+  /* ---------- contact: the form writes the email in the visitor's own mail app; nothing is sent from, or kept on, this page ---------- */
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.currentTarget, kind = $('input[name="kind"]:checked', f), name = $('#f-name').value.trim(), mail = $('#f-email').value.trim(), msg = $('#f-message').value.trim();
+    if (!msg) { $('#sent').textContent = 'Please tell us a little about the project first.'; $('#f-message').focus(); return; }
+    const subject = 'Enquiry via onspace.uk' + (kind ? ': ' + kind.getAttribute('aria-label') : '');
+    const body = msg + '\n\n' + [name, mail].filter(Boolean).join('\n');
+    location.href = 'mailto:' + f.dataset.to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    $('#sent').textContent = 'Your email app should open with the message ready to send. If it does not, write to ' + f.dataset.to + '.';
+  });
+
+  if (shot === 'tape') { f.tx = f.x = innerWidth * .66; f.ty = f.y = innerHeight * .42; f.tr = f.r = maxR(); stage.dataset.focus = 'tape'; }
+  if (shot === 'all') document.documentElement.classList.add('shot-all');
+  if (reduce) { f.tx = f.x = innerWidth * .7; f.ty = f.y = innerHeight * .4; f.tr = f.r = maxR() * .8; }   // no movement: one mark on the tape simply stays sharp
+  else if (!shot) idle(1500);
+
+  /* ---------- the three labels on Home (from label-pages/scroll-v3) ----------
+     Each label: a first screen whose cuts play one after another in their own shape, black and white at rest,
+     colour spreading from the pointer; then the lines and pictures, sharp at the middle of the screen.
+     Films are fetched only when their label comes near, and play only while its first screen is in view. */
+  const labs = $$('.lab').map(sec => {
+    const hero = $('.l-hero', sec), pic = $('.l-pic', sec), reel = $('.l-reel', sec), items = $$('.l-foc', sec), lshots = $$('.l-shot', sec), base = sec.dataset.base;
+    for (const box of [pic, ...lshots.map(x => $('.l-frame', x))]) {   // a colour copy of each still, shown only inside the circle
+      const im = $('img', box), col = document.createElement('div'), cp = im.cloneNode();
+      col.className = 'l-col'; col.setAttribute('aria-hidden', 'true'); col.append(cp); im.after(col);
+    }
+    [hero, ...lshots].forEach(el => {
+      const at = e => { for (const c of $$('.l-col', el)) { const b = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - b.left) + 'px'); c.style.setProperty('--my', (e.clientY - b.top) + 'px'); } };
+      el.addEventListener('pointermove', e => { at(e); if (e.pointerType === 'mouse') el.classList.add('lit'); });
+      el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') el.classList.remove('lit'); });
+      el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest('a')) { at(e); el.classList.add('lit'); } });
+    });
+    if (reduce || shot) hero.classList.add('sharp');
+    else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { hero.classList.add('sharp'); o.disconnect(); } }, { threshold: .3 }).observe(hero);
+    if (reel && !reduce && !shot) {
+      const clips = JSON.parse(reel.dataset.clips), amb = $('canvas', reel), ax = amb.getContext('2d'), vs = $$('video', reel);
+      const mk = () => { const c = document.createElement('canvas'); c.className = 'cut'; return c; };
+      const g = mk(), k = mk(), col = document.createElement('div'), gx = g.getContext('2d'), kx = k.getContext('2d');
+      amb.className = 'amb'; g.classList.add('g'); col.className = 'l-col'; col.append(k); reel.append(g, col);
+      let cur = 0, n = 0, live = false, started = false, shown = null, waiting = null, ambT = 0;
+      const place = () => {                                    // whole picture first; fill the screen only when little is lost
+        const c = shown && shown.clip; if (!c) return;
+        const W = hero.clientWidth, H = hero.clientHeight;
+        const s = Math.min(Math.max(W / c.w, H / c.h), Math.min(W / c.w, H / c.h) * 1.08), w = c.w * s, h = c.h * s;
+        for (const el of [g, k, ...vs]) { el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.left = (W - w) / 2 + 'px'; el.style.top = (H - h) * (W < H ? .34 : .5) + 'px'; }
+      };
+      const paint = v => {
+        if (v !== shown) { shown = v; g.width = k.width = v.clip.w; g.height = k.height = v.clip.h; place(); }
+        gx.drawImage(v, 0, 0, g.width, g.height); kx.drawImage(v, 0, 0, k.width, k.height);
+        reel.classList.add('on');
+      };
+      const load = (v, i) => { v.clip = clips[i % clips.length]; v.preload = 'auto'; v.src = base + v.clip.src; v.load(); };
+      const onFrame = v => {                                   // only frames the browser has really decoded for this cut reach the screen
+        if (v === waiting && v.currentTime > 0) { const old = vs[cur]; cur = vs.indexOf(v); waiting = null; n++; load(old, n + 1); }
+        if (v === vs[cur] && v.readyState > 1 && !v.seeking) paint(v);
+      };
+      vs.forEach(v => {
+        v.style.width = '40%'; v.style.height = '40%';      /* a real size, hidden under the canvases: Safari only starts a muted film it counts as visible */
+        v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+        if (v.requestVideoFrameCallback) { const loop = () => { onFrame(v); v.requestVideoFrameCallback(loop); }; v.requestVideoFrameCallback(loop); }
+        else { let last = -1; const loop = () => { if (live && v.currentTime !== last) { last = v.currentTime; onFrame(v); } requestAnimationFrame(loop); }; loop(); }
+        v.addEventListener('ended', () => { if (v !== vs[cur] || waiting) return; waiting = vs[1 - cur]; if (live) play(waiting); });
+      });
+      const start = () => { if (started) return; started = true; load(vs[0], 0); load(vs[1], 1); };
+      /* if the browser refuses to start on its own (Low Power Mode, a strict autoplay setting), start on the next touch, click, key or scroll */
+      let armed = false;
+      const EVS = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+      const again = () => { EVS.forEach(ev => removeEventListener(ev, again, true)); armed = false; if (live) play(waiting || vs[cur]); };
+      const play = v => { v.muted = true; const pr = v.play(); if (pr) pr.catch(() => { if (armed || !live) return; armed = true; EVS.forEach(ev => addEventListener(ev, again, { capture: true, passive: true })); }); };
+      const run2 = on => {
+        live = on; clearInterval(ambT);
+        const v = waiting || vs[cur];
+        if (on) { start(); play(v); ambT = setInterval(() => { if (shown) ax.drawImage(g, 0, 0, amb.width, amb.height); }, 120); }
+        else if (started) vs.forEach(x => x.pause());
+      };
+      addEventListener('resize', place);
+      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { start(); o.disconnect(); } }, { rootMargin: '100% 0px' }).observe(hero);   // fetch when one screen away
+      new IntersectionObserver(([e]) => run2(e.isIntersecting && !document.hidden)).observe(hero);
+      document.addEventListener('visibilitychange', () => { const r = hero.getBoundingClientRect(); run2(!document.hidden && current === 'home' && r.bottom > 0 && r.top < innerHeight); });
+    }
+    return { sec, hero, pic, reel, items, lshots, key: sec.dataset.lab };
+  });
+  function labScroll() {
+    const vh = innerHeight, mid = vh / 2;
+    for (const L of labs) {
+      const sr = L.sec.getBoundingClientRect(), inside = sr.top <= mid && sr.bottom > mid;
+      $$('[data-nav="' + L.key + '"]').forEach(a => inside ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+      if (reduce || sr.bottom < -200 || sr.top > vh + 200) continue;
+      const y = -L.hero.getBoundingClientRect().top, away = clamp(y / (vh * .9));   // leaving the first screen: focus drifts off the picture
+      L.hero.classList.toggle('away', y > 4);
+      for (const m of [L.pic, L.reel]) { if (!m) continue; if (y > 4) m.style.setProperty('--blur', (away * 18).toFixed(2)); else m.style.removeProperty('--blur'); }
+      L.pic.style.setProperty('--s', away.toFixed(3));
+      for (const el of L.items) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) continue;
+        const c = (r.top + r.height / 2 - vh / 2) / vh;        // 0 at the middle of the screen
+        const reach = el.classList.contains('l-shot') ? Math.max(.34, r.height / vh * .5) : .2;
+        el.style.setProperty('--b', (shot ? 0 : clamp((Math.abs(c) - reach) / .3) * 10).toFixed(2));
+      }
+      for (const el of L.lshots) el.style.setProperty('--in', (shot ? 1 : clamp((vh - el.getBoundingClientRect().top) / (vh * .9))).toFixed(3));
+    }
+  }
+  route(); frame();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

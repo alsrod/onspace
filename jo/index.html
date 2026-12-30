@@ -165,6 +165,9 @@ details ul{padding:0 0 18px;color:var(--light);display:grid;gap:4px}
 .ways a:hover span{transform:translate(4px,-4px)}
 .ways a:hover{color:var(--k)}
 .ways .wait{color:var(--mid)}
+.ways #mailAddr{color:var(--light);transform:none!important;font-size:17px}
+.ways .copy{display:block;margin:-6px 0 14px;font-size:14px;color:var(--light);padding:4px 0;border-bottom:1px solid var(--line)}
+.ways .copy:hover{color:var(--k)}
 .ways .pend{display:none}
 .review .ways .pend{display:block}
 footer{display:flex;justify-content:space-between;gap:16px;padding:24px var(--pad);border-top:1px solid var(--line);font-size:14px;color:var(--light)}
@@ -346,6 +349,7 @@ dialog[open]{animation:rise .45s var(--ease)}
       <p class="who">Kyung Jo Min<span>London, UK</span></p>
     </div>
     <ul class="ways">
+      <li id="mailRow" hidden><a id="mailLink" href="#contact">Email <span id="mailAddr"></span></a><button id="mailCopy" class="copy" type="button">Copy address</button></li>
       <li><a href="https://www.linkedin.com/in/kyungjomin/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
       <li><a href="https://www.onspace.uk/" target="_blank" rel="noopener">onSpace Collective <span aria-hidden="true">&nearr;</span></a></li>
     </ul>
@@ -552,6 +556,15 @@ dialog[open]{animation:rise .45s var(--ease)}
   }
   const go = () => requestAnimationFrame(() => { hero.classList.add('sharp'); frame(); });
   if (heroImg.complete) go(); else { heroImg.addEventListener('load', go); setTimeout(go, 1500); }
+
+  /* email: opens the visitor's own mail app; the address is also shown as text and can be copied */
+  if (D.email) {
+    $('#mailRow').hidden = false; const w = $('#mailWait'); if (w) w.remove();
+    $('#mailLink').href = 'mailto:' + D.email + '?subject=' + encodeURIComponent('Enquiry via onspace.uk/jo'); $('#mailAddr').textContent = D.email;
+    const cp = $('#mailCopy');
+    cp.onclick = async () => { let ok = false; try { await navigator.clipboard.writeText(D.email); ok = true; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#mailAddr')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { ok = document.execCommand('copy'); } catch (e2) {} }
+      cp.textContent = ok ? 'Copied' : 'Select the address above to copy'; setTimeout(() => { cp.textContent = 'Copy address'; }, 2200); };
+  }
 
   /* a link straight to one project, e.g. /jo#nexon-icons-match, opens it; so does refresh */
   const fromHash = () => { const h = location.hash.slice(1); if (projects.some(p => p.id === h)) openCase(h, false); };

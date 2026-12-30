@@ -1,5 +1,6 @@
 /* One list of work for every /jo page. A role page (/jo/sport, /jo/commercial …) is a view over this list: it never copies it. */
 window.JO = {
+  email: '',   // public contact address. Empty: the email row is not shown.
   showreelUrl: 'https://youtube.com/playlist?list=PLzCYVTiv1wF4hMPZVNRIDEE5q3BUYDDr-',
 
   projects: [

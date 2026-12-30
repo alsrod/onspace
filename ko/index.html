@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>onSpace Collective</title>
 <meta name="description" content="경험과 지식, 기술과 상상력이 모이는 곳. 런던과 서울에서, 세계로. onSpace Collective는 런던과 서울에 기반을 두고 프로젝트를 기획하고 제작하는 크리에이티브 프로젝트 그룹입니다.">
+<script>try{if(sessionStorage.getItem("onspace-arrive")==="dive")document.documentElement.classList.add("arriving")}catch(e){}</script>
 <link rel="canonical" href="https://www.onspace.uk/ko">
 <link rel="alternate" hreflang="en" href="https://www.onspace.uk/">
 <link rel="alternate" hreflang="ko" href="https://www.onspace.uk/ko">
@@ -110,6 +111,8 @@ ul{list-style:none}
 :root:has(.stage[data-focus="lang"]) .langs a{opacity:1}
 .stage[data-focus="lang"] .lead-in{filter:blur(8px);opacity:.45}
 footer{padding-bottom:76px}
+.lead-in{transform-origin:0 100%}
+html.arriving #stage .plate,html.arriving #stage .lead-in,html.arriving .langs{opacity:0}
 @media (max-width:760px){:root:has(.stage[data-focus="lang"]) .langs{transform:translate(calc(-50vw + var(--pad) - 10px + 50%),calc(-50vh + max(18px,env(safe-area-inset-bottom)) + 50%)) scale(1.6)}
 @supports (height:1dvh){:root:has(.stage[data-focus="lang"]) .langs{transform:translate(calc(-50vw + var(--pad) - 10px + 50%),calc(-50dvh + max(18px,env(safe-area-inset-bottom)) + 50%)) scale(1.6)}}}
 @media (prefers-reduced-motion:reduce){.langs,.langs::before{transition:none}}
@@ -833,7 +836,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
     if (h === 'collective') return { view: 'about' };            // an address from the earlier site
     return { view: ['home', 'about', 'contact'].includes(h) ? h : 'home' };
   }
-  const bar = $('.top'), MENU = menuBtn.textContent;
+  const bar = $('.top');
   function tone() {                                     // the header takes a backing once content can pass under it, in the colour of what is behind
     const solid = current === 'home' ? run.getBoundingClientRect().bottom < 96 : scrollY > 16;
     const under = document.elementsFromPoint(innerWidth / 2, 32).find(e => !bar.contains(e) && !sheet.contains(e));
@@ -866,11 +869,57 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   });
   /* the other language opens on the screen being read, not back at the top of Home */
   const remember = v => { try { localStorage.setItem('onspace-lang', v); } catch (e) {} };
+  const flag = v => { try { sessionStorage.setItem('onspace-arrive', v); } catch (e) {} };
+  const langsEl = $('#langs'), dvPlate = $('#stage .plate'), dvLead = $('#stage .lead-in');
+  const IN = 'cubic-bezier(.7,0,.84,0)', OUT = 'cubic-bezier(.16,1,.3,1)';
+  let diving = false;
+  /* choosing a language: the chosen word rushes past, the picture is pulled inwards, and the tagline lands in focus */
+  function fly(a) {
+    const m = getComputedStyle(langsEl).transform, base = m === 'none' ? '' : m + ' ';
+    $$('a,i', langsEl).forEach(x => x !== a && x.animate({ opacity: [getComputedStyle(x).opacity, 0] }, { duration: 160, fill: 'forwards' }));
+    return langsEl.animate([{ transform: base + 'scale(1)', opacity: 1 }, { transform: base + 'scale(7)', opacity: 0 }], { duration: 520, easing: IN, fill: 'forwards' });
+  }
+  function landSwitch() {          /* the small switch turns up at the bottom once the move has ended */
+    langsEl.getAnimations({ subtree: true }).forEach(x => x.cancel());
+    langsEl.style.transition = 'none';
+    endChoose();
+    void langsEl.offsetWidth;
+    langsEl.animate({ opacity: [0, 0, 1] }, { duration: 1200, easing: 'ease' });
+    requestAnimationFrame(() => requestAnimationFrame(() => { langsEl.style.transition = ''; }));
+  }
+  function arrive() {
+    document.documentElement.classList.remove('arriving');
+    if (reduce) return;
+    dvPlate.animate([{ scale: .86, opacity: 0, filter: 'blur(10px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)' }], { duration: 800, easing: OUT });
+    dvLead.animate([{ scale: .9, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 800, easing: OUT });
+  }
+  function dive(a, then) {
+    if (reduce) { then(); return; }
+    diving = true; fly(a);
+    dvLead.animate({ opacity: [getComputedStyle(dvLead).opacity, 0] }, { duration: 300, fill: 'forwards' });
+    dvPlate.animate([{ scale: 1, opacity: 1 }, { scale: 2.6, opacity: 0 }], { duration: 520, easing: IN, fill: 'forwards' }).finished.then(then, () => {});
+  }
+  function clearDive() { for (const el of [dvPlate, dvLead]) el.getAnimations().forEach(x => x.cancel()); diving = false; }
+  function flyOut() {              /* scrolling on without choosing: the word leaves the same way, the scroll itself does the zoom */
+    if (diving) return;
+    if (reduce) { endChoose(); return; }
+    diving = true;
+    fly($('a[aria-current]', langsEl)).finished.then(() => { landSwitch(); diving = false; }, () => {});
+  }
+  addEventListener('pageshow', e => { if (e.persisted && diving) { clearDive(); landSwitch(); } });
   $$('a[data-lang]').forEach(a => a.addEventListener('click', e => {
+    if (diving) { e.preventDefault(); return; }
     remember(a.lang);
-    if (a.getAttribute('aria-current')) { e.preventDefault(); endChoose(); sheet.classList.remove('open'); bar.classList.remove('sheet-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = MENU; return; }
-    const lab = current === 'home' && $('.top nav [aria-current="page"]');
-    a.href = a.dataset.lang + (current !== 'home' ? '#' + current : lab ? '#' + lab.dataset.nav : '');
+    const here = a.getAttribute('aria-current');
+    if (here && !choosing) { e.preventDefault(); return; }
+    if (!here) {
+      const lab = current === 'home' && $('.top nav [aria-current="page"]');
+      a.href = a.dataset.lang + (current !== 'home' ? '#' + current : lab ? '#' + lab.dataset.nav : '');
+    }
+    if (!choosing) { flag('skip'); return; }
+    e.preventDefault();
+    if (here) dive(a, () => { clearDive(); landSwitch(); arrive(); });
+    else dive(a, () => { flag(reduce ? 'skip' : 'dive'); location.href = a.href; });
   }));
   menuBtn.addEventListener('click', () => { const o = sheet.classList.toggle('open'); bar.classList.toggle('sheet-open', o); menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.textContent = o ? 'Close' : 'Menu'; });
 
@@ -908,7 +957,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   }
   function onScroll() {
     tone();
-    if (choosing && scrollY > 8) endChoose();
+    if (choosing && scrollY > 8) flyOut();
     if (current !== 'home') { labs.forEach(L => L.setLive && L.setLive(false)); $$('[data-nav]').forEach(a => LABKEYS.includes(a.dataset.nav) && a.removeAttribute('aria-current')); return; }
     const total = run.offsetHeight - innerHeight;
     const raw = clamp(-run.getBoundingClientRect().top / total);
@@ -968,9 +1017,13 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   if (reduce) { f.tx = f.x = innerWidth * .7; f.ty = f.y = innerHeight * .4; f.tr = f.r = maxR() * .8; }   // no movement: one mark on the tape simply stays sharp
   else if (!shot) idle(1500);
   {
-    let stored = null; try { stored = localStorage.getItem('onspace-lang'); } catch (e) {}
+    /* every fresh opening of the first screen starts with the choice; coming from the other language does not */
+    let came = null; try { came = sessionStorage.getItem('onspace-arrive'); sessionStorage.removeItem('onspace-arrive'); } catch (e) {}
+    const top = !location.hash || location.hash === '#home';
     if (document.documentElement.lang === 'ko') remember('ko');
-    else if (!stored && !shot && !q.get('v') && (!location.hash || location.hash === '#home')) { choosing = true; f.tr = 0; stage.dataset.focus = 'lang'; }
+    else if (!came && !shot && !q.get('v') && top) { choosing = true; f.tr = 0; stage.dataset.focus = 'lang'; }
+    if (came === 'dive' && top) { arrive(); langsEl.animate({ opacity: [0, 0, 1] }, { duration: 1200, easing: 'ease' }); }
+    document.documentElement.classList.remove('arriving');
   }
 
   /* ---------- the three labels on Home (from label-pages/scroll-v3) ----------

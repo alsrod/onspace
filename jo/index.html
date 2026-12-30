@@ -75,7 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .reel.on{opacity:1}
 .reel .amb{position:absolute;left:-10%;top:-10%;width:120%;height:120%;filter:blur(40px) brightness(.5) grayscale(1);transition:filter 1s var(--ease)}
 .hero.lit .reel .amb{filter:blur(40px) brightness(.5) grayscale(0);transition:filter 3s var(--ease) 1.5s}
-.reel video{position:absolute;opacity:0}
+.reel video{position:absolute;left:0;top:0}                 /* kept on screen, under the canvases: Safari only autoplays a muted video it counts as visible */
 .reel .cut{position:absolute}
 .reel .g{filter:grayscale(1)}
 @property --r{syntax:'<length>';inherits:false;initial-value:0px}
@@ -512,7 +512,7 @@ dialog[open]{animation:rise .45s var(--ease)}
       const c = shown && shown.clip; if (!c) return;
       const W = hero.clientWidth, H = hero.clientHeight;
       const s = Math.min(Math.max(W / c.w, H / c.h), Math.min(W / c.w, H / c.h) * 1.08), w = c.w * s, h = c.h * s;
-      for (const el of [g, k]) { el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.left = (W - w) / 2 + 'px'; el.style.top = (H - h) * (W < H ? .3 : .42) + 'px'; }
+      for (const el of [g, k, ...vs]) { el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.left = (W - w) / 2 + 'px'; el.style.top = (H - h) * (W < H ? .3 : .42) + 'px'; }
     };
     const paint = v => {
       if (v !== shown) { shown = v; g.width = k.width = v.clip.w; g.height = k.height = v.clip.h; place(); }
@@ -525,16 +525,19 @@ dialog[open]{animation:rise .45s var(--ease)}
       if (v === vs[cur] && v.readyState > 1 && !v.seeking) paint(v);
     };
     vs.forEach(v => {
-      v.style.width = '4px'; v.style.height = '4px';
+      v.style.width = '40%'; v.style.height = '40%';      /* a real size, hidden under the canvases, so Safari treats it as a visible muted video */
       if (v.requestVideoFrameCallback) { const loop = () => { onFrame(v); v.requestVideoFrameCallback(loop); }; v.requestVideoFrameCallback(loop); }
       else { let last = -1; const loop = () => { if (v.currentTime !== last) { last = v.currentTime; onFrame(v); } requestAnimationFrame(loop); }; loop(); }
-      v.addEventListener('ended', () => { if (v !== vs[cur] || waiting) return; waiting = vs[1 - cur]; waiting.play().catch(() => {}); });
+      v.addEventListener('ended', () => { if (v !== vs[cur] || waiting) return; waiting = vs[1 - cur]; start(waiting); });
     });
+    /* if the browser refuses to start on its own (Low Power Mode, a strict autoplay setting), start on the first touch, click, key or scroll */
+    const start = v => { v.muted = true; const pr = v.play(); if (pr) pr.catch(() => { const again = () => { for (const ev of evs) removeEventListener(ev, again, true); (waiting || vs[cur]).play().catch(() => {}); }; const evs = ['pointerdown', 'touchstart', 'keydown', 'scroll']; for (const ev of evs) addEventListener(ev, again, { capture: true, passive: true }); }); };
+    vs.forEach(v => { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); });
     load(vs[0], 0); load(vs[1], 1);
-    vs[0].play().catch(() => {});
+    start(vs[0]);
     setInterval(() => { if (live && shown) ax.drawImage(g, 0, 0, amb.width, amb.height); }, 120);
     addEventListener('resize', place);
-    new IntersectionObserver(([e]) => { live = e.isIntersecting; const v = waiting || vs[cur]; live ? v.play().catch(() => {}) : v.pause(); }).observe(hero);
+    new IntersectionObserver(([e]) => { live = e.isIntersecting; const v = waiting || vs[cur]; live ? start(v) : v.pause(); }).observe(hero);
   }
   const go = () => requestAnimationFrame(() => { hero.classList.add('sharp'); frame(); });
   if (heroImg.complete) go(); else { heroImg.addEventListener('load', go); setTimeout(go, 1500); }

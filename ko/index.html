@@ -95,24 +95,24 @@ ul{list-style:none}
 .top nav .link,.sheet a{transition:color .3s var(--ease)}
 .top nav .link[data-nav="visions"]:is(:hover,:focus-visible,[aria-current="page"]),.top nav .link[data-nav="encounters"]:is(:hover,:focus-visible,[aria-current="page"]),.top nav .link[data-nav="insights"]:is(:hover,:focus-visible,[aria-current="page"]),.sheet a:is([href="#visions"],[href="#encounters"],[href="#insights"]):is(:hover,:focus-visible,:active){color:var(--k)}
 /* language: chosen on the first screen, and from the menu on every other screen */
-.langs{display:flex;gap:14px;align-items:baseline;margin-top:28px;font-size:18px}
-.langs a{position:relative;padding:6px 0;color:var(--light);transition:color .3s var(--ease)}
-.langs a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
-.langs a[aria-current="true"],.langs a:hover,.langs a:focus-visible{color:#fff}
+.langs{position:fixed;right:var(--pad);bottom:max(18px,env(safe-area-inset-bottom));z-index:58;margin:0;display:flex;gap:9px;align-items:baseline;font-size:13px;letter-spacing:.04em;white-space:nowrap;padding:0 10px;margin-right:-10px;color:#fff;background:rgba(0,0,0,.86);transform-origin:50% 50%;transition:transform .9s var(--ease),background-color .4s var(--ease),color .3s var(--ease)}
+.top.over-light ~ .langs{color:#000;background:rgba(255,255,255,.92)}
+.top.sheet-open ~ .langs{color:#fff;background:transparent}
+.langs::before{content:"";position:absolute;inset:-34px -64px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.66),rgba(0,0,0,0));opacity:0;transition:opacity .9s var(--ease)}
+.langs a{position:relative;padding:8px 0;opacity:.6;transition:opacity .3s var(--ease)}
+.langs a::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.langs a[aria-current="true"],.langs a:hover,.langs a:focus-visible{opacity:1}
 .langs a[aria-current="true"]::after,.langs a:hover::after,.langs a:focus-visible::after{transform:scaleX(1)}
-.langs i{font-style:normal;color:var(--mid)}
-.lang-sw{display:flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.06em}
-.lang-sw a{padding:8px 0;opacity:.55;transition:opacity .3s var(--ease)}
-.lang-sw a[aria-current="true"],.lang-sw a:hover,.lang-sw a:focus-visible{opacity:1}
-.lang-sw i{font-style:normal;opacity:.4}
-.langs{transform-origin:0 100%;transition:transform .8s var(--ease)}
+.langs i{font-style:normal;opacity:.45}
+:root:has(.stage[data-focus="lang"]) .langs{background:transparent;transform:translate(calc(-50vw + var(--pad) - 10px + 50%),calc(-50vh + max(18px,env(safe-area-inset-bottom)) + 50%)) scale(1.9)}
+@supports (height:1dvh){:root:has(.stage[data-focus="lang"]) .langs{transform:translate(calc(-50vw + var(--pad) - 10px + 50%),calc(-50dvh + max(18px,env(safe-area-inset-bottom)) + 50%)) scale(1.9)}}
+:root:has(.stage[data-focus="lang"]) .langs::before{opacity:1}
+:root:has(.stage[data-focus="lang"]) .langs a{opacity:1}
 .stage[data-focus="lang"] .lead-in{filter:blur(8px);opacity:.45}
-.stage[data-focus="lang"] .langs{transform:scale(1.3)}
-.stage[data-focus="lang"] .langs a{color:#fff}
-@media (prefers-reduced-motion:reduce){.langs{transition:none}}
-.sheet .lang-sw{margin-top:20px;font-size:16px;gap:12px}
-.sheet .lang-sw a{display:inline;font-size:16px;font-weight:400;font-variation-settings:"wght" 400;padding:8px 0}
-@media (max-width:760px){.langs{margin-top:20px;font-size:16px}}
+footer{padding-bottom:76px}
+@media (max-width:760px){:root:has(.stage[data-focus="lang"]) .langs{transform:translate(calc(-50vw + var(--pad) - 10px + 50%),calc(-50vh + max(18px,env(safe-area-inset-bottom)) + 50%)) scale(1.6)}
+@supports (height:1dvh){:root:has(.stage[data-focus="lang"]) .langs{transform:translate(calc(-50vw + var(--pad) - 10px + 50%),calc(-50dvh + max(18px,env(safe-area-inset-bottom)) + 50%)) scale(1.6)}}}
+@media (prefers-reduced-motion:reduce){.langs,.langs::before{transition:none}}
 .sheet{position:fixed;inset:0;background:var(--black);z-index:55;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 48px;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
 .sheet.open{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
 .sheet a{display:block;font-size:40px;line-height:1.15;font-weight:600;font-variation-settings:"wght" 600;padding:8px 0}
@@ -599,15 +599,14 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
     <li><a class="link" data-nav="encounters" href="#encounters">Encounters</a></li>
     <li><a class="link" data-nav="insights" href="#insights">Insights</a></li>
     <li><a class="link" data-nav="contact" href="#contact">문의</a></li>
-    <li class="lang-sw"><a data-lang="/" href="/" lang="en" hreflang="en" aria-label="English">EN</a><i aria-hidden="true">|</i><a aria-current="true" data-lang="/ko/" href="/ko/" lang="ko" hreflang="ko" aria-label="한국어">KO</a></li>
   </ul></nav>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet">메뉴</button>
 </header>
 <div class="sheet" id="sheet">
   <a href="#home">홈</a><a href="#about">소개</a><a href="#visions">Visions</a><a href="#encounters">Encounters</a><a href="#insights">Insights</a><a href="#contact">문의</a>
-  <p class="lang-sw"><a data-lang="/" href="/" lang="en" hreflang="en">English</a><i aria-hidden="true">|</i><a aria-current="true" data-lang="/ko/" href="/ko/" lang="ko" hreflang="ko">한국어</a></p>
 </div>
 
+<p class="langs" id="langs"><a data-lang="/" href="/" lang="en" hreflang="en">English</a><i aria-hidden="true">/</i><a aria-current="true" data-lang="/ko/" href="/ko/" lang="ko" hreflang="ko">한국어</a></p>
 <main id="content">
 
 <!-- ================= HOME ================= -->
@@ -627,9 +626,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
         <h1><span>where vision</span><span>is LIVED</span></h1>
         <p>경험과 지식, 기술과 상상력이 모이는 곳.</p>
         <p>런던과 서울에서, 세계로.</p>
-      </div>
-      <p class="langs"><a data-lang="/" href="/" lang="en" hreflang="en">English</a><i aria-hidden="true">/</i><a aria-current="true" data-lang="/ko/" href="/ko/" lang="ko" hreflang="ko">한국어</a></p>
-      </div>
+      </div></div>
       <div class="hint t-label" id="hint" aria-hidden="true"><b></b>Scroll</div>
     </section>
   </div>
@@ -639,7 +636,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
       <p class="l-foc">기술은 계속 바뀝니다.</p><p class="l-foc">유행도 지나갑니다.</p><p class="l-foc">끝까지 남는 것은 아이디어입니다.</p>
     </div>
     <div class="l-flow">
-    <figure class="l-shot full l-foc"><div class="l-frame"><img src="/assets/site/lab/visions/f1-800.webp" srcset="/assets/site/lab/visions/f1-800.webp 800w, /assets/site/lab/visions/f1.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy" style="object-position:50% 30%"></div><figcaption>스포츠</figcaption></figure>
+    <figure class="l-shot full l-foc"><div class="l-frame" style="width:100%;height:auto;aspect-ratio:3/2;max-height:86vh"><img src="/assets/site/lab/visions/f1-800.webp" srcset="/assets/site/lab/visions/f1-800.webp 800w, /assets/site/lab/visions/f1.webp 1600w" sizes="100vw" width="1600" height="1068" alt="" loading="lazy" style="object-position:50% 12%"></div><figcaption>스포츠</figcaption></figure>
     <figure class="l-shot left l-foc"><div class="l-frame"><img src="/assets/site/lab/visions/f2-800.webp" srcset="/assets/site/lab/visions/f2-800.webp 800w, /assets/site/lab/visions/f2.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="2400" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>촬영 현장</figcaption></figure>
     <figure class="l-shot right l-foc"><div class="l-frame"><img src="/assets/site/lab/visions/f3-800.webp" srcset="/assets/site/lab/visions/f3-800.webp 800w, /assets/site/lab/visions/f3.webp 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="900" alt="" loading="lazy" style="object-position:50% 50%"></div><figcaption>라이브</figcaption></figure>
     <figure class="l-shot full l-foc"><div class="l-frame"><img src="/assets/site/lab/visions/f4-800.webp" srcset="/assets/site/lab/visions/f4-800.webp 800w, /assets/site/lab/visions/f4.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" style="object-position:50% 40%"></div><figcaption>방송</figcaption></figure>

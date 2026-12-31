@@ -76,7 +76,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .reel .amb{position:absolute;left:-10%;top:-10%;width:120%;height:120%;filter:blur(40px) brightness(.5) grayscale(1);transition:filter 1s var(--ease)}
 .hero.lit .reel .amb{filter:blur(40px) brightness(.5) grayscale(0);transition:filter 3s var(--ease) 1.5s}
 .reel video{position:absolute;left:0;top:0}                 /* kept on screen, under the canvases: Safari only autoplays a muted video it counts as visible */
-.reel .cut{position:absolute}
+.reel .cut{position:absolute;left:0;top:0}
 .reel .g{filter:grayscale(1)}
 @property --r{syntax:'<length>';inherits:false;initial-value:0px}
 .col{position:absolute;inset:0;pointer-events:none;--r:0px;transition:--r .6s var(--ease);
@@ -173,7 +173,7 @@ details ul{padding:0 0 18px;color:var(--light);display:grid;gap:4px}
 .ways .pend{display:none}
 .review .ways .pend{display:block}
 footer{display:flex;justify-content:space-between;gap:16px;padding:24px var(--pad);border-top:1px solid var(--line);font-size:14px;color:var(--light)}
-footer a{display:inline-flex;align-items:center;gap:12px}
+footer a{display:inline-flex;align-items:center;gap:12px;min-height:28px;padding:5px 0}
 footer img{height:18px;width:auto;opacity:.85}
 
 /* work detail and lightbox */
@@ -204,6 +204,7 @@ dialog[open]{animation:rise .45s var(--ease)}
 .info .cr{margin-top:8px;font-size:15px;display:grid;gap:6px}
 .info .cr span{color:var(--light)}
 .info .out{margin-top:26px;display:grid;gap:4px;justify-items:start}
+.info .out a,.pager .link{min-height:28px}
 .info .out a{color:var(--white)}
 .pager{display:flex;justify-content:space-between;gap:24px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
 
@@ -274,7 +275,7 @@ dialog[open]{animation:rise .45s var(--ease)}
 <body>
 <a class="skip" href="#work">Skip to selected work</a>
 <header class="top" id="top">
-  <a class="brand" href="#hero">Kyung Jo Min</a>
+  <a class="brand" href="#hero" tabindex="-1">Kyung Jo Min</a>
   <nav aria-label="Sections"><ul>
     <li><a class="link" href="#work">Work</a></li>
     <li><a class="link" href="#about">About</a></li>
@@ -386,13 +387,13 @@ dialog[open]{animation:rise .45s var(--ease)}
   $('#flow').innerHTML = withPic.map((p, i) => {
     const tall = p.ratio[1] > p.ratio[0], shape = tall ? shapes[i % 6] === 'full' ? 'right' : shapes[i % 6] : shapes[i % 6];
     const sizes = shape === 'full' ? '100vw' : tall ? '(max-width:760px) 72vw, 34vw' : '(max-width:760px) 92vw, 58vw';
-    return `<button class="shot focusable ${shape}${tall ? ' tall' : ''}" data-id="${p.id}" style="--ar:${p.ratio[0]}/${p.ratio[1]}" aria-label="${esc(p.title)}. ${esc(p.roles)}. Open project">
+    return `<button class="shot focusable ${shape}${tall ? ' tall' : ''}" data-id="${p.id}" style="--ar:${p.ratio[0]}/${p.ratio[1]}">
       <span class="frame"><img src="${A}${p.thumbnail}-800.webp" srcset="${A}${p.thumbnail}-800.webp 800w, ${A}${p.thumbnail}.webp 1600w" sizes="${sizes}" width="${p.ratio[0]}" height="${p.ratio[1]}" alt="" loading="lazy" decoding="async">
       <span class="play">${p.film ? '<i></i>Watch film' : p.gallery ? p.gallery.length + ' photographs' : 'Open project'}</span></span>
       <span class="meta"><span class="n">${num(p)}</span><span class="h3"><u>${esc(p.title)}</u></span><span class="role">${esc(p.roles)}</span><span class="cat">${esc(line(p))}</span></span>
     </button>`;
   }).join('');
-  $('#rows').innerHTML = textOnly.map(p => `<button class="row focusable" data-id="${p.id}" aria-label="${esc(p.title)}. ${esc(p.roles)}. Open project">
+  $('#rows').innerHTML = textOnly.map(p => `<button class="row focusable" data-id="${p.id}">
       <span class="n">${num(p)}</span><span class="h3">${esc(p.title)}</span><span class="role">${esc(p.roles)}</span><span class="cat">${esc([p.category, p.year].filter(Boolean).join(' · '))}</span>
     </button>`).join('');
   if (!textOnly.length) $('#rows').remove();
@@ -479,11 +480,11 @@ dialog[open]{animation:rise .45s var(--ease)}
   colour(hero, heroImg);
   const shots = $$('.shot'); for (const s of shots) colour(s, s.querySelector('img'));
   const items = $$('.focusable');
-  let ticking = false;
+  let ticking = false; const brand = top.querySelector('.brand');
   function frame() {
     ticking = false;
     const vh = innerHeight, y = scrollY;
-    top.classList.toggle('solid', y > vh * .7);
+    const solid = y > vh * .7; top.classList.toggle('solid', solid); brand.tabIndex = solid ? 0 : -1;   /* the name in the header is invisible on the first screen, so it is not a tab stop there */
     if (reduce) return;
     const away = clamp(y / (vh * .9));
     hero.classList.toggle('away', y > 4);
@@ -512,7 +513,7 @@ dialog[open]{animation:rise .45s var(--ease)}
       const c = shown && shown.clip; if (!c) return;
       const W = hero.clientWidth, H = hero.clientHeight;
       const s = Math.min(Math.max(W / c.w, H / c.h), Math.min(W / c.w, H / c.h) * 1.08), w = c.w * s, h = c.h * s;
-      for (const el of [g, k, ...vs]) { el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.left = (W - w) / 2 + 'px'; el.style.top = (H - h) * (W < H ? .3 : .42) + 'px'; }
+      for (const el of [g, k, ...vs]) { el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.transform = `translate(${((W - w) / 2).toFixed(1)}px, ${((H - h) * (W < H ? .3 : .42)).toFixed(1)}px)`; }   /* moved with transform: a cut of another shape must not count as the page shifting */
     };
     const paint = v => {
       if (v !== shown) { shown = v; g.width = k.width = v.clip.w; g.height = k.height = v.clip.h; place(); }

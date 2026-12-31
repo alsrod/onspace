@@ -97,7 +97,7 @@ ul{list-style:none}
 .top nav .link[data-nav="visions"]:is(:hover,:focus-visible,[aria-current="page"]),.top nav .link[data-nav="encounters"]:is(:hover,:focus-visible,[aria-current="page"]),.top nav .link[data-nav="insights"]:is(:hover,:focus-visible,[aria-current="page"]),.sheet a:is([href="#visions"],[href="#encounters"],[href="#insights"]):is(:hover,:focus-visible,:active){color:var(--k)}
 /* language: chosen on the first screen, and from the menu on every other screen */
 .langs{position:fixed;right:var(--pad);bottom:max(18px,env(safe-area-inset-bottom));z-index:58;margin:0;display:flex;gap:9px;align-items:baseline;font-size:13px;letter-spacing:.04em;white-space:nowrap;padding:0 10px;margin-right:-10px;color:#fff;background:rgba(0,0,0,.86);transform-origin:50% 50%;transition:transform .9s var(--ease),background-color .4s var(--ease),color .3s var(--ease)}
-.top.over-light ~ .langs{color:#000;background:rgba(255,255,255,.92)}
+.langs.on-light{color:#000;background:rgba(255,255,255,.92)}
 .top.sheet-open ~ .langs{color:#fff;background:transparent}
 .langs::before{content:"";position:absolute;inset:-34px -64px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.66),rgba(0,0,0,0));opacity:0;transition:opacity .9s var(--ease)}
 .langs a{position:relative;padding:8px 0;opacity:.6;transition:opacity .3s var(--ease)}
@@ -894,6 +894,16 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   addEventListener('hashchange', () => { setTimeout(cueShow, 0); setTimeout(cueShow, 500); });
   addEventListener('click', () => setTimeout(cueShow, 500));
   setTimeout(cueShow, 0);
+  const langTone = () => {                              // the switch takes the colour of what is behind the switch itself, not of what is behind the header
+    const r = langsEl.getBoundingClientRect();
+    const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find(e => !langsEl.contains(e) && !cue.contains(e) && !e.closest('.top') && !e.closest('.sheet'));
+    langsEl.classList.toggle('on-light', !!under && !under.closest('.manifesto') && !!under.closest('.light'));
+  };
+  addEventListener('scroll', langTone, { passive: true });
+  addEventListener('resize', langTone);
+  addEventListener('hashchange', () => { setTimeout(langTone, 0); setTimeout(langTone, 500); });
+  addEventListener('click', () => { setTimeout(langTone, 500); setTimeout(langTone, 1200); });
+  setTimeout(langTone, 0); setTimeout(langTone, 1500);
   /* choosing a language is a pull of focus: the chosen word swells out of focus, the picture melts into bokeh, then focus finds the tagline, overshoots a touch and settles */
   function fly(a) {
     const m = getComputedStyle(langsEl).transform, base = m === 'none' ? '' : m + ' ';

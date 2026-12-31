@@ -109,15 +109,16 @@ ul{list-style:none}
 :root:has(.stage[data-focus="lang"]) .langs::before{opacity:1}
 :root:has(.stage[data-focus="lang"]) .langs a{opacity:1}
 .stage[data-focus="lang"] .lead-in{filter:blur(8px);opacity:.45}
-footer{padding-bottom:76px}
+#foot{padding-bottom:112px}
 button.hint{appearance:none;border:0;background:none;font:inherit;cursor:pointer;position:fixed;left:50%;right:auto;bottom:max(12px,env(safe-area-inset-bottom));z-index:58;margin:0;padding:10px 18px;transform:translateX(-50%);display:block;color:#fff;mix-blend-mode:difference;font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:opacity .6s var(--ease)}
 .hint .roll{display:block;height:1.5em;line-height:1.5em;overflow:hidden}
-.hint .roll span{display:block;animation:roll 2s cubic-bezier(.65,0,.35,1) infinite}
-.hint .roll i{display:block;font-style:normal}
-@keyframes roll{0%,12%{transform:translateY(-50%)}72%,100%{transform:translateY(0)}}
+.hint .roll span{display:block;animation:roll 3.6s cubic-bezier(.65,0,.35,1) infinite}
+.hint .roll i{display:block;font-style:normal;text-align:center}
+.hint .roll .arr{letter-spacing:.42em;margin-right:-.42em}
+@keyframes roll{0%,10%{transform:translateY(-66.667%)}40%,60%{transform:translateY(-33.333%)}90%,100%{transform:translateY(0)}}
 :root:has(.stage[data-focus="lang"]) .hint,.top.sheet-open ~ .hint,.hint.off{opacity:0!important;pointer-events:none}
 @media (max-width:760px){button.hint{font-size:14px;letter-spacing:.12em;text-transform:uppercase}}
-@media (prefers-reduced-motion:reduce){.hint .roll span{animation:none}}
+@media (prefers-reduced-motion:reduce){.hint .roll span{animation:none;transform:translateY(-66.667%)}}
 #stage[data-focus="tape"] .lead-in{filter:none;opacity:1}
 .lead-in{transform-origin:0 100%}
 html.arriving #stage .plate{scale:1.035;filter:blur(18px)}
@@ -610,7 +611,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   <a href="#home">Home</a><a href="#about">About</a><a href="#visions">Visions</a><a href="#encounters">Encounters</a><a href="#insights">Insights</a><a href="#contact">Contact</a>
 </div>
 
-<button type="button" class="hint t-label" id="hint" aria-label="Scroll down"><span class="roll"><span><i>Scroll</i><i>Scroll</i></span></span></button>
+<button type="button" class="hint t-label" id="hint" aria-label="Scroll down"><span class="roll"><span><i>Scroll</i><i class="arr" aria-hidden="true">&darr;&darr;&darr;</i><i aria-hidden="true">Scroll</i></span></span></button>
 <p class="langs" id="langs"><a aria-current="true" data-lang="/" href="/" lang="en" hreflang="en">English</a><i aria-hidden="true">/</i><a data-lang="/ko/" href="/ko/" lang="ko" hreflang="ko">한국어</a></p>
 <main id="content">
 

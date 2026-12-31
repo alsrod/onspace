@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>onSpace Collective</title>
+<title>onSpace Collective | 런던과 서울에서, 세계로</title>
 <meta name="description" content="경험과 지식, 기술과 상상력이 모이는 곳. 런던과 서울에서, 세계로. onSpace Collective는 런던과 서울에 기반을 두고 프로젝트를 기획하고 제작하는 크리에이티브 프로젝트 그룹입니다.">
 <script>try{if(sessionStorage.getItem("onspace-arrive")==="dive")document.documentElement.classList.add("arriving")}catch(e){}</script>
 <link rel="canonical" href="https://www.onspace.uk/ko">
@@ -96,7 +96,7 @@ ul{list-style:none}
 .top nav .link,.sheet a{transition:color .3s var(--ease)}
 .top nav .link[data-nav="visions"]:is(:hover,:focus-visible,[aria-current="page"]),.top nav .link[data-nav="encounters"]:is(:hover,:focus-visible,[aria-current="page"]),.top nav .link[data-nav="insights"]:is(:hover,:focus-visible,[aria-current="page"]),.sheet a:is([href="#visions"],[href="#encounters"],[href="#insights"]):is(:hover,:focus-visible,:active){color:var(--k)}
 /* language: chosen on the first screen, and from the menu on every other screen */
-.langs{position:fixed;right:var(--pad);bottom:max(18px,env(safe-area-inset-bottom));z-index:58;margin:0;display:flex;gap:9px;align-items:baseline;font-size:13px;letter-spacing:.04em;white-space:nowrap;padding:0 10px;margin-right:-10px;color:#fff;background:rgba(0,0,0,.86);transform-origin:50% 50%;transition:transform .9s var(--ease),background-color .4s var(--ease),color .3s var(--ease)}
+.langs{position:fixed;right:var(--pad);bottom:max(18px,env(safe-area-inset-bottom));z-index:58;margin:0;display:flex;gap:9px;align-items:baseline;font-size:13px;letter-spacing:.04em;white-space:nowrap;padding:0 10px;margin-right:-10px;color:#fff;background:rgba(0,0,0,.86);transform-origin:50% 50%;transition:transform .9s var(--ease),background-color .4s var(--ease),color .3s var(--ease),opacity .3s var(--ease)}
 .langs.on-light{color:#000;background:rgba(255,255,255,.92)}
 .top.sheet-open ~ .langs{color:#fff;background:transparent}
 .langs::before{content:"";position:absolute;inset:-34px -64px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.66),rgba(0,0,0,0));opacity:0;transition:opacity .9s var(--ease)}
@@ -121,6 +121,11 @@ button.hint{appearance:none;border:0;background:none;font:inherit;cursor:pointer
 @media (max-width:760px){button.hint{font-size:14px;letter-spacing:.12em;text-transform:uppercase}}
 @media (prefers-reduced-motion:reduce){.hint .roll span{animation:none;transform:translateY(-66.667%)}}
 #stage[data-focus="tape"] .lead-in{filter:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.stage[data-focus="lang"] .lead-in{filter:none;opacity:1}}
+:root:has(input:focus,textarea:focus,select:focus) .langs{opacity:0;pointer-events:none}
+.pair .body .lived-lead{font-size:28px;line-height:1.3;font-weight:500;font-variation-settings:"wght" 500;letter-spacing:-.01em;text-wrap:balance;margin-bottom:24px}
+@media (max-width:760px){.pair .body .lived-lead{font-size:22px}}
+@media (min-width:761px){.gate-out .l-close p{font-size:clamp(64px,6vw,112px);max-width:16ch}}
 .lead-in{transform-origin:0 100%}
 html.arriving #stage .plate{scale:1.035;filter:blur(18px)}
 html.arriving #stage .lead-in,html.arriving .langs{opacity:0}
@@ -550,7 +555,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
 .l-shot figcaption{position:absolute;left:var(--pad);bottom:28px;font-size:clamp(44px,8vw,128px);line-height:1;font-weight:600;font-variation-settings:"wght" 600;letter-spacing:-.03em;color:#fff;transform:translateY(calc((1 - var(--in,0)) * 40px))}
 .l-shot.left figcaption,.l-shot.right figcaption{left:28px;bottom:20px;font-size:clamp(40px,6vw,96px)}
 /* from one label to the next: the screen stays where it is, the line that closes one label is pulled in and out of focus, and the next first screen comes up through it */
-.gate{position:relative;height:230vh}
+.gate{position:relative;height:190vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--black);isolation:isolate}
 .gate-out{position:absolute;inset:0;display:flex;align-items:center;transform-origin:28% 50%;transform:scale(var(--gs,1));filter:blur(calc(var(--gb,0) * 1px));opacity:var(--go,1);will-change:transform,opacity}
 .gate-out .l-close{border-top:0;padding:0 var(--pad);width:100%}
@@ -589,6 +594,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
 :lang(ko) .l-hero p{max-width:22em}
 :lang(ko) [lang="en"]{word-break:normal}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.onspace.uk/#org", "name": "onSpace Collective", "url": "https://www.onspace.uk/", "logo": "https://www.onspace.uk/assets/logo.png", "slogan": "where vision is LIVED", "description": "경험과 지식, 기술과 상상력이 모이는 곳. 런던과 서울에서, 세계로. onSpace Collective는 런던과 서울에 기반을 두고 프로젝트를 기획하고 제작하는 크리에이티브 프로젝트 그룹입니다."}, {"@type": "WebSite", "@id": "https://www.onspace.uk/ko#site", "url": "https://www.onspace.uk/ko", "name": "onSpace Collective", "inLanguage": "ko", "publisher": {"@id": "https://www.onspace.uk/#org"}}]}</script>
 </head>
 <body>
 <!-- Final label logos (brand/label-logos/svg, color-dark). The label name takes its colour from --cyan, --violet and --yellow in :root, so a colour change is made there only. -->
@@ -728,7 +734,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
 <!-- ================= ABOUT ================= -->
 <div class="view light" data-view="about">
   <section class="wrap">
-    <div class="page-head"><h1 class="t-display">About</h1></div>
+    <div class="page-head"><h2 class="t-display">About</h2></div>
     <div class="grid about-intro">
       <p class="t-h2">onSpace Collective는 런던과 서울에 기반을 두고 프로젝트를 기획하고 제작하는 크리에이티브 프로젝트 그룹입니다. 패션 캠페인과 TV 광고, 소셜 콘텐츠, AI 애니메이션을 만들고, 전시와 공연을 기획해 두 나라의 관객에게 소개하며, 기업과 개인의 콘텐츠 제작을 교육하고 자문합니다. 기획부터 연출, 제작까지 프로젝트마다 전담팀을 꾸려 책임집니다.</p>
     </div>
@@ -741,7 +747,8 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
     <div class="grid pair">
       <h2 class="t-h2">Why LIVED</h2>
       <div class="body">
-        <p>앙리 르페브르는 사람들이 자기 필요에 맞게 바꾸어 자기 것으로 만든 공간을 전유된 공간이라 불렀습니다. 공간은 설계도 위에서만이 아니라, 그곳을 살아가는 사람들의 경험과 상상 속에서도 만들어집니다.</p>
+        <p class="lived-lead">앙리 르페브르는 사람들이 자기 필요에 맞게 바꾸어 자기 것으로 만든 공간을 전유된 공간이라 불렀습니다.</p>
+        <p>공간은 설계도 위에서만이 아니라, 그곳을 살아가는 사람들의 경험과 상상 속에서도 만들어집니다.</p>
         <p>onSpace Collective는 창작도 그렇다고 믿습니다. 누군가에게 익숙한 기술과 형식, 장소와 이야기는 다른 누군가의 손에서 새로운 의미를 얻습니다. 우리는 그런 만남을 기획하고, 결과물이 관객의 삶 속에서 다시 새롭게 쓰이기를 바랍니다. where vision is LIVED는 그 바람을 담은 말입니다.</p>
       </div>
     </div>
@@ -789,7 +796,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
 <!-- ================= CONTACT ================= -->
 <div class="view light" data-view="contact">
   <section class="wrap">
-    <div class="page-head"><h1 class="t-display">Contact</h1></div>
+    <div class="page-head"><h2 class="t-display">Contact</h2></div>
     <form class="grid contact-body" id="form" novalidate data-to="jo.min@onspace.uk">
       <fieldset class="kinds">
         <legend class="t-h2">어떤 일로 연락하시나요?</legend>
@@ -904,6 +911,20 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
   addEventListener('hashchange', () => { setTimeout(langTone, 0); setTimeout(langTone, 500); });
   addEventListener('click', () => { setTimeout(langTone, 500); setTimeout(langTone, 1200); });
   setTimeout(langTone, 0); setTimeout(langTone, 1500);
+  /* leaving the first screen by the menu ends the choice at once: the switch goes to its corner instead of sitting on the next page */
+  const quitChoose = () => { if (!choosing) return; clearDive(); landSwitch(); };
+  menuBtn.addEventListener('click', quitChoose);
+  /* About and Contact come into focus the way the first screen does; each screen has its own title */
+  const baseTitle = document.title, siteName = baseTitle.split(' | ')[0];
+  const focusIn = () => { if (reduce || choosing || shot || document.documentElement.dataset.dived) return; main.animate([{ opacity: 0, filter: 'blur(14px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 700, easing: SOFT }); };
+  const named = () => { document.title = !current || current === 'home' ? baseTitle : current.charAt(0).toUpperCase() + current.slice(1) + ' | ' + siteName; };
+  addEventListener('hashchange', () => {
+    const h = location.hash.slice(1);
+    if (h && h !== 'home') quitChoose();
+    setTimeout(named, 0); setTimeout(named, 400);
+  });
+  setTimeout(() => { named(); focusIn(); }, 0);
+  addEventListener('pageshow', e => { if (e.persisted) main.classList.remove('pull'); });
   /* choosing a language is a pull of focus: the chosen word swells out of focus, the picture melts into bokeh, then focus finds the tagline, overshoots a touch and settles */
   function fly(a) {
     const m = getComputedStyle(langsEl).transform, base = m === 'none' ? '' : m + ' ';
@@ -947,7 +968,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
       const lab = current === 'home' && $('.top nav [aria-current="page"]');
       a.href = a.dataset.lang + (current !== 'home' ? '#' + current : lab ? '#' + lab.dataset.nav : '');
     }
-    if (!choosing) { flag('skip'); return; }
+    if (!choosing) { flag('skip'); if (!reduce) { e.preventDefault(); main.classList.add('pull'); setTimeout(() => { location.href = a.href; }, 300); } return; }
     e.preventDefault();
     if (here) dive(a, () => { clearDive(); landSwitch(); arrive(); });
     else dive(a, () => { flag(reduce ? 'skip' : 'dive'); location.href = a.href; });
@@ -1052,7 +1073,7 @@ h1,h2,h3,.t-display,.t-h1,.t-h2,.manifesto p{text-wrap:balance}
     const top = !location.hash || location.hash === '#home';
     if (document.documentElement.lang === 'ko') remember('ko');
     else if (!came && !shot && !q.get('v') && top) { choosing = true; f.tr = 0; stage.dataset.focus = 'lang'; }
-    if (came === 'dive' && top) { arrive(); langsEl.animate({ opacity: [0, 0, 1] }, { duration: 1800, easing: 'ease' }); }
+    if (came === 'dive' && top) { document.documentElement.dataset.dived = '1'; arrive(); langsEl.animate({ opacity: [0, 0, 1] }, { duration: 1800, easing: 'ease' }); }
     document.documentElement.classList.remove('arriving');
   }
 
